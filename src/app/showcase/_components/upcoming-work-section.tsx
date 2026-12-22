@@ -1,3 +1,5 @@
+import { SiteContainer } from "@/components/ui";
+
 const upcomingStories = [
   {
     title: "Customer self-service portal",
@@ -33,8 +35,8 @@ const upcomingStories = [
 
 export function UpcomingWorkSection() {
   return (
-    <section className="bg-[#fafbfd] py-16 lg:py-24">
-      <div className="container">
+    <section className="section bg-[#fafbfd]">
+      <SiteContainer>
         <div className="mb-8 flex flex-col items-start justify-between gap-3 sm:mb-[30px] sm:flex-row sm:items-end sm:gap-[30px]">
           <div>
             <p className="eyebrow">MORE WORK, SHARED SOON</p>
@@ -80,7 +82,7 @@ export function UpcomingWorkSection() {
             </article>
           ))}
         </div>
-      </div>
+      </SiteContainer>
     </section>
   );
 }

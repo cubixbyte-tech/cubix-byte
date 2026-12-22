@@ -1,10 +1,10 @@
 import { ArrowUpRight } from "lucide-react";
-import { ButtonLink } from "@/components/ui";
+import { ButtonLink, SiteContainer } from "@/components/ui";
 
 export function LocationSection() {
   return (
     <section className="pb-24 pt-[30px] max-md:pb-16 max-md:pt-2.5">
-      <div className="container grid items-center gap-8 overflow-hidden rounded-[17px] bg-[radial-gradient(ellipse_at_77%_35%,rgba(29,82,163,0.25),transparent_32%),#081426] p-11 text-white md:grid-cols-[0.8fr_1.2fr] md:gap-[30px] max-md:p-7 max-sm:p-5">
+      <SiteContainer className="grid items-center gap-8 overflow-hidden rounded-[17px] bg-[radial-gradient(ellipse_at_77%_35%,rgba(29,82,163,0.25),transparent_32%),#081426] p-11 text-white md:grid-cols-[0.8fr_1.2fr] md:gap-[30px] max-md:p-7 max-sm:p-5">
         <div>
           <p className="eyebrow eyebrow-light">OUR HOME BASE</p>
           <h2>
@@ -60,7 +60,7 @@ export function LocationSection() {
             />
           </svg>
         </div>
-      </div>
+      </SiteContainer>
     </section>
   );
 }

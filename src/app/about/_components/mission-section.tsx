@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { SiteContainer } from "@/components/ui";
 
 export function MissionSection() {
   return (
     <section className="section">
-      <div className="container grid gap-8 md:grid-cols-[0.85fr_1.15fr] md:gap-20">
+      <SiteContainer className="grid gap-8 md:grid-cols-[0.85fr_1.15fr] md:gap-20">
         <div>
           <p className="eyebrow">WHY WE’RE HERE</p>
           <h2 className="m-0 max-w-[420px]">
@@ -27,7 +28,7 @@ export function MissionSection() {
             The way we work <ArrowRight size={17} aria-hidden="true" />
           </Link>
         </div>
-      </div>
+      </SiteContainer>
     </section>
   );
 }

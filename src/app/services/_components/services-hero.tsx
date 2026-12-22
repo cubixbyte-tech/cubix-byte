@@ -1,5 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
-import { ButtonLink, Eyebrow } from "@/components/ui";
+import { ButtonLink, Eyebrow, SiteContainer } from "@/components/ui";
 
 export function ServicesHero() {
   return (
@@ -8,7 +8,7 @@ export function ServicesHero() {
         aria-hidden="true"
         className="pointer-events-none absolute -top-32 right-[max(calc((100vw-1280px)/2),0px)] size-[340px] rounded-full border border-blue-900/[0.09] shadow-[0_0_0_38px_rgba(52,102,194,0.025),0_0_0_76px_rgba(52,102,194,0.02)]"
       />
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 lg:px-12">
+      <SiteContainer className="relative z-10">
         <Eyebrow>OUR SERVICES</Eyebrow>
         <h1 className="type-page-title max-w-4xl text-ink">
           Good software starts with the right problem.
@@ -26,7 +26,7 @@ export function ServicesHero() {
             See How We’d Approach Your Project
           </ButtonLink>
         </div>
-      </div>
+      </SiteContainer>
     </section>
   );
 }

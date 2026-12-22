@@ -1,10 +1,11 @@
 import { Check } from "lucide-react";
 import { offerings } from "../data";
+import { SiteContainer } from "@/components/ui";
 
 export function ServiceOfferingsSection() {
   return (
-    <section className="bg-wash py-16 lg:py-24">
-      <div className="mx-auto grid w-full max-w-7xl gap-5 px-6 lg:px-12">
+    <section className="section bg-wash">
+      <SiteContainer className="grid gap-5">
         {offerings.map(
           ({
             number,
@@ -96,7 +97,7 @@ export function ServiceOfferingsSection() {
             </article>
           ),
         )}
-      </div>
+      </SiteContainer>
     </section>
   );
 }

@@ -224,30 +224,6 @@
     line-height: 1.65;
   }
 }
-.container {
-  width: min(var(--site-content-width), calc(100% - 48px));
-  margin-inline: auto;
-}
-@media (min-width: 1024px) {
-  .container {
-    width: min(var(--site-content-width), calc(100% - 96px));
-  }
-}
-@media (max-width: 1000px) {
-  .container {
-    width: min(900px, calc(100% - 40px));
-  }
-}
-@media (max-width: 760px) {
-  .container {
-    width: min(620px, calc(100% - 36px));
-  }
-}
-@media (max-width: 420px) {
-  .container {
-    width: calc(100% - 32px);
-  }
-}
 .skip-link {
   position: fixed;
   z-index: 99;

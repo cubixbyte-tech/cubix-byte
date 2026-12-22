@@ -2,8 +2,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, LoaderCircle, Mail } from "lucide-react";
-import { Button, Eyebrow } from "@/components/ui";
-import { buttonClassNames } from "@/components/ui/button-classes";
+import { Button, ButtonLink, Eyebrow } from "@/components/ui";
 
 const needs = [
   "A new product or MVP",
@@ -116,9 +115,9 @@ export function Estimator({ compact = false }: { compact?: boolean }) {
             We haven&apos;t received anything yet. Open your email app to review
             and send your project details to our team.
           </p>
-          <a className={buttonClassNames("primary")} href={mailto}>
+          <ButtonLink href={mailto}>
             <Mail size={17} aria-hidden="true" /> Open email to send
-          </a>
+          </ButtonLink>
           <button
             className="mt-[9px] min-h-11 border-0 bg-transparent p-0 text-[11px] font-bold text-brand"
             type="button"

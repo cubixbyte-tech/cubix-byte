@@ -1,9 +1,10 @@
 import { MapPin } from "lucide-react";
+import { SiteContainer } from "@/components/ui";
 
 export function AboutHero() {
   return (
     <section className="page-hero bg-[radial-gradient(ellipse_at_83%_45%,rgba(227,235,255,0.7),transparent_34%),#fbfcfe]">
-      <div className="container page-hero-inner">
+      <SiteContainer className="page-hero-inner">
         <p className="eyebrow">ABOUT CUBIXBYTE</p>
         <h1 className="type-page-title">
           Build with care.
@@ -27,7 +28,7 @@ export function AboutHero() {
             </b>
           </span>
         </div>
-      </div>
+      </SiteContainer>
     </section>
   );
 }

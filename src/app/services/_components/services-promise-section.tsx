@@ -1,10 +1,10 @@
 import { ArrowRight } from "lucide-react";
-import { ButtonLink, Eyebrow } from "@/components/ui";
+import { ButtonLink, Eyebrow, SiteContainer } from "@/components/ui";
 
 export function ServicesPromiseSection() {
   return (
     <section className="bg-ink py-16 text-white lg:py-24">
-      <div className="mx-auto grid w-full max-w-7xl gap-6 px-6 lg:grid-cols-[1fr_0.8fr_auto] lg:items-center lg:gap-10 lg:px-12">
+      <SiteContainer className="grid gap-6 lg:grid-cols-[1fr_0.8fr_auto] lg:items-center lg:gap-10">
         <div>
           <Eyebrow light>NOT SURE WHICH SERVICE FITS?</Eyebrow>
           <h2 className="type-section-title mb-0">
@@ -23,7 +23,7 @@ export function ServicesPromiseSection() {
           Request a Private Consultation{" "}
           <ArrowRight size={17} aria-hidden="true" />
         </ButtonLink>
-      </div>
+      </SiteContainer>
     </section>
   );
 }

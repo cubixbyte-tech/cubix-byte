@@ -1,10 +1,10 @@
 import { ArrowRight, Check, Code2, Compass } from "lucide-react";
-import { ButtonLink } from "@/components/ui";
+import { ButtonLink, SiteContainer } from "@/components/ui";
 
 export function LeadershipSection() {
   return (
     <section className="section bg-slate-50">
-      <div className="container">
+      <SiteContainer>
         <div className="mb-7 flex items-end justify-between gap-9 max-md:flex-col max-md:items-start max-md:gap-4">
           <div>
             <p className="eyebrow">THE PEOPLE BEHIND THE WORK</p>
@@ -72,7 +72,7 @@ export function LeadershipSection() {
             <ArrowRight size={16} aria-hidden="true" />
           </ButtonLink>
         </div>
-      </div>
+      </SiteContainer>
     </section>
   );
 }

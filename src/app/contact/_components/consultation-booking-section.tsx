@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Check, Mail, MapPin } from "lucide-react";
+import { SiteContainer } from "@/components/ui";
 import { ConsultationScheduler } from "./consultation-scheduler";
 
 export function ConsultationBookingSection() {
@@ -8,7 +9,7 @@ export function ConsultationBookingSection() {
       className="section bg-neutral-50"
       id="consultation-request"
     >
-      <div className="container grid items-start gap-[50px] lg:grid-cols-[0.78fr_1fr] max-md:gap-7">
+      <SiteContainer className="grid items-start gap-[50px] lg:grid-cols-[0.78fr_1fr] max-md:gap-7">
         <div className="lg:sticky lg:top-[100px]">
           <p className="eyebrow">YOUR NEXT STEP</p>
           <h2 className="m-0 max-w-[465px]">Choose a preferred time. Tell us what matters.</h2>
@@ -52,7 +53,7 @@ export function ConsultationBookingSection() {
           </Link>
         </div>
         <ConsultationScheduler />
-      </div>
+      </SiteContainer>
     </section>
   );
 }

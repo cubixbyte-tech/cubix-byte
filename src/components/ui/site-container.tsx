@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import styles from "./site-container.module.css";
 
 export function SiteContainer({
   children,
@@ -8,7 +9,7 @@ export function SiteContainer({
   className?: string;
 }) {
   return (
-    <div className={`mx-auto w-full max-w-site px-4 sm:px-5 lg:px-12 ${className}`}>
+    <div className={`${styles.container} ${className}`}>
       {children}
     </div>
   );

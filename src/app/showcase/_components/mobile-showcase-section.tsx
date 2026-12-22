@@ -1,9 +1,10 @@
 import { ArrowRight, Check } from "lucide-react";
+import { SiteContainer } from "@/components/ui";
 
 export function MobileShowcaseSection() {
   return (
-    <section className="overflow-hidden bg-white py-16 lg:py-24">
-      <div className="container grid items-center gap-7 lg:grid-cols-2 lg:gap-[70px]">
+    <section className="section overflow-hidden bg-white">
+      <SiteContainer className="grid items-center gap-7 lg:grid-cols-2 lg:gap-[70px]">
         <div>
           <p className="eyebrow">02 / MADE FOR THE WHOLE TEAM</p>
           <h2 className="type-section-title mb-0 max-w-[450px] text-ink">
@@ -120,7 +121,7 @@ export function MobileShowcaseSection() {
             </div>
           </div>
         </div>
-      </div>
+      </SiteContainer>
     </section>
   );
 }

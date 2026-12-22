@@ -1,10 +1,11 @@
 import { Check } from "lucide-react";
 import { phases } from "../data";
+import { SiteContainer } from "@/components/ui";
 
 export function DeliveryTimelineSection() {
   return (
-    <section className="bg-white py-16 lg:py-24">
-      <div className="container">
+    <section className="section bg-white">
+      <SiteContainer>
         <div className="section-heading">
           <p className="eyebrow">FROM FIRST CONVERSATION TO WHAT’S NEXT</p>
           <h2>A steady rhythm you can count on.</h2>
@@ -71,7 +72,7 @@ export function DeliveryTimelineSection() {
             </article>
           ))}
         </div>
-      </div>
+      </SiteContainer>
     </section>
   );
 }

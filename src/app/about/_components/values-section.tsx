@@ -1,9 +1,10 @@
 import { values } from "../data";
+import { SiteContainer } from "@/components/ui";
 
 export function ValuesSection() {
   return (
     <section className="section">
-      <div className="container">
+      <SiteContainer>
         <div className="section-heading-row">
           <div>
             <p className="eyebrow">WHAT WE VALUE</p>
@@ -28,7 +29,7 @@ export function ValuesSection() {
             </article>
           ))}
         </div>
-      </div>
+      </SiteContainer>
     </section>
   );
 }

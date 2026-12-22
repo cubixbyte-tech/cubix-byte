@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { SiteContainer } from "@/components/ui";
 
 export function CommunicationSection() {
   return (
-    <section className="bg-wash py-16 lg:py-24">
-      <div className="container grid items-center gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-[75px]">
+    <section className="section bg-wash">
+      <SiteContainer className="grid items-center gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-[75px]">
         <div>
           <p className="eyebrow">GOOD COMMUNICATION IS PART OF THE BUILD</p>
           <h2 className="mb-0">Updates that fit into your week.</h2>
@@ -70,7 +71,7 @@ export function CommunicationSection() {
             </span>
           </article>
         </div>
-      </div>
+      </SiteContainer>
     </section>
   );
 }

@@ -1,10 +1,10 @@
 import { ArrowUpRight } from "lucide-react";
-import { ButtonLink, Eyebrow } from "@/components/ui";
+import { ButtonLink, Eyebrow, SiteContainer } from "@/components/ui";
 
 export function ProcessHero() {
   return (
     <section className="page-hero">
-      <div className="container page-hero-inner">
+      <SiteContainer className="page-hero-inner">
         <Eyebrow>HOW WE WORK</Eyebrow>
         <h1 className="type-page-title">
           Clear steps.
@@ -27,7 +27,7 @@ export function ProcessHero() {
             Explore services
           </ButtonLink>
         </div>
-      </div>
+      </SiteContainer>
     </section>
   );
 }

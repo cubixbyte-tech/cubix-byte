@@ -1,10 +1,11 @@
 import { MiniDashboard } from "@/components/ui";
+import { SiteContainer } from "@/components/ui";
 import styles from "@/components/ui/mini-dashboard.module.css";
 
 export function OperationsSection() {
   return (
-    <section className="bg-white py-16 lg:py-24">
-      <div className="container">
+    <section className="section bg-white">
+      <SiteContainer>
         <div className="mb-8 flex flex-col items-start justify-between gap-3 sm:mb-[30px] sm:flex-row sm:items-end sm:gap-[30px]">
           <div>
             <p className="eyebrow">01 / OPERATIONS AT A GLANCE</p>
@@ -20,7 +21,7 @@ export function OperationsSection() {
         <div className={styles.frame}>
           <MiniDashboard variant="expanded" />
         </div>
-      </div>
+      </SiteContainer>
     </section>
   );
 }

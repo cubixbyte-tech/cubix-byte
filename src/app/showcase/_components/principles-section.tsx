@@ -1,9 +1,10 @@
 import { principles } from "../data";
+import { SiteContainer } from "@/components/ui";
 
 export function PrinciplesSection() {
   return (
-    <section className="bg-wash py-16 lg:py-24">
-      <div className="container">
+    <section className="section bg-wash">
+      <SiteContainer>
         <div className="section-heading">
           <p className="eyebrow">DESIGNED AROUND REAL WORK</p>
           <h2>
@@ -37,7 +38,7 @@ export function PrinciplesSection() {
             </article>
           ))}
         </div>
-      </div>
+      </SiteContainer>
     </section>
   );
 }

@@ -1,10 +1,10 @@
 import { ArrowUpRight, LifeBuoy } from "lucide-react";
-import { ButtonLink } from "@/components/ui";
+import { ButtonLink, SiteContainer } from "@/components/ui";
 
 export function ProcessFinalCta() {
   return (
-    <section className="py-16 lg:py-24">
-      <div className="container flex flex-col items-start gap-5 sm:flex-row sm:items-center">
+    <section className="section">
+      <SiteContainer className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
         <span className="grid size-[46px] shrink-0 place-items-center rounded-[13px] border border-brand-border bg-brand-tint text-brand-hover">
           <LifeBuoy size={22} aria-hidden="true" />
         </span>
@@ -22,7 +22,7 @@ export function ProcessFinalCta() {
           Request a Private Consultation{" "}
           <ArrowUpRight size={17} aria-hidden="true" />
         </ButtonLink>
-      </div>
+      </SiteContainer>
     </section>
   );
 }

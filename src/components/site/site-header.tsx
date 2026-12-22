@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { ButtonLink } from "@/components/ui";
+import { ButtonLink, SiteContainer } from "@/components/ui";
+import { BrandLink } from "./brand-link";
 
 const links = [
   { href: "/services", label: "Services" },
@@ -17,18 +18,8 @@ export function SiteHeader() {
 
   return (
     <header className="site-header">
-      <div className="container nav-wrap">
-        <Link
-          className="brand-lockup"
-          href="/"
-          aria-label="CubixByte home"
-          onClick={() => setOpen(false)}
-        >
-          <span className="brand-mark" aria-hidden="true" />
-          <span className="brand-name">
-            Cubix<span>Byte</span>
-          </span>
-        </Link>
+      <SiteContainer className="nav-wrap">
+        <BrandLink onClick={() => setOpen(false)} />
         <nav
           id="primary-navigation"
           className={`primary-nav${open ? " is-open" : ""}`}
@@ -43,14 +34,16 @@ export function SiteHeader() {
               {link.label}
             </Link>
           ))}
-          <Link
+          <ButtonLink
             className="nav-mobile-cta"
             href="/contact"
+            size="small"
+            variant="dark"
             onClick={() => setOpen(false)}
           >
             Request a Private Consultation{" "}
             <ArrowUpRight size={16} aria-hidden="true" />
-          </Link>
+          </ButtonLink>
         </nav>
         <ButtonLink
           className="nav-desktop-cta"
@@ -71,7 +64,7 @@ export function SiteHeader() {
         >
           {open ? <X size={21} /> : <Menu size={21} />}
         </button>
-      </div>
+      </SiteContainer>
     </header>
   );
 }

@@ -1,7 +1,9 @@
+import { SiteContainer } from "@/components/ui";
+
 export function ShowcaseHero() {
   return (
     <section className="relative overflow-hidden border-b border-line bg-[#fafcff] bg-[image:radial-gradient(ellipse_at_85%_50%,rgba(214,231,255,0.62),transparent_33%)] py-16 sm:py-20 lg:py-24">
-      <div className="container page-hero-inner">
+      <SiteContainer className="page-hero-inner">
         <p className="eyebrow">
           <span
             aria-hidden="true"
@@ -33,7 +35,7 @@ export function ShowcaseHero() {
             Web + mobile
           </span>
         </div>
-      </div>
+      </SiteContainer>
     </section>
   );
 }

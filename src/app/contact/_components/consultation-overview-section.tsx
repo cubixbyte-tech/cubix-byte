@@ -1,10 +1,11 @@
 import { Clock3 } from "lucide-react";
 import { callDetails } from "../data";
+import { SiteContainer } from "@/components/ui";
 
 export function ConsultationOverviewSection() {
   return (
     <section className="bg-[radial-gradient(ellipse_at_83%_43%,rgba(220,233,255,0.65),transparent_34%),#fbfcfe] py-[75px] max-md:py-14">
-      <div className="container">
+      <SiteContainer>
         <div className="max-w-[920px]">
           <p className="eyebrow">
             <span className="eyebrow-dot" /> A PRIVATE WORKING SESSION, NOT A
@@ -49,7 +50,7 @@ export function ConsultationOverviewSection() {
             </article>
           ))}
         </div>
-      </div>
+      </SiteContainer>
     </section>
   );
 }

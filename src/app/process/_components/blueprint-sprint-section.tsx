@@ -1,10 +1,10 @@
 import { ArrowRight, Check } from "lucide-react";
-import { ButtonLink } from "@/components/ui";
+import { ButtonLink, SiteContainer } from "@/components/ui";
 
 export function BlueprintSprintSection() {
   return (
     <section className="bg-night-deep py-16 text-white lg:py-24">
-      <div className="container grid items-center gap-8 lg:grid-cols-[1fr_0.8fr] lg:gap-[75px]">
+      <SiteContainer className="grid items-center gap-8 lg:grid-cols-[1fr_0.8fr] lg:gap-[75px]">
         <div>
           <p className="eyebrow eyebrow-light">START SMALL, LEARN FAST</p>
           <h2 className="type-section-title-compact mb-0 max-w-[550px] text-white">
@@ -38,7 +38,7 @@ export function BlueprintSprintSection() {
             A decision you can make with confidence
           </span>
         </div>
-      </div>
+      </SiteContainer>
     </section>
   );
 }

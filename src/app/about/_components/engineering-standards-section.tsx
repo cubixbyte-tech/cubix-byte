@@ -1,7 +1,9 @@
+import { SiteContainer } from "@/components/ui";
+
 export function EngineeringStandardsSection() {
   return (
     <section className="section bg-slate-50">
-      <div className="container">
+      <SiteContainer>
         <div className="section-heading">
           <p className="eyebrow">OUR ENGINEERING STANDARDS</p>
           <h2>
@@ -48,7 +50,7 @@ export function EngineeringStandardsSection() {
             </p>
           </article>
         </div>
-      </div>
+      </SiteContainer>
     </section>
   );
 }
