@@ -7,7 +7,7 @@ export function ProcessHero() {
     <section className="page-hero">
       <div className="container page-hero-inner">
         <Eyebrow>HOW WE WORK</Eyebrow>
-        <h1>
+        <h1 className="type-display">
           Clear steps.
           <br />
           No hidden surprises.

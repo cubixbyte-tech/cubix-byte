@@ -20,7 +20,7 @@ export function DeliveryTimelineSection() {
               key={title}
             >
               <div className="flex flex-col items-center">
-                <span className="grid size-9 shrink-0 place-items-center rounded-full border border-blue-100 bg-blue-50 text-xs font-bold text-blue-700">
+                <span className="grid size-9 shrink-0 place-items-center rounded-full border border-brand-border bg-brand-tint text-xs font-bold text-brand-hover">
                   {number}
                 </span>
                 {index < phases.length - 1 && (
@@ -30,35 +30,35 @@ export function DeliveryTimelineSection() {
                   />
                 )}
               </div>
-              <div className="mb-[18px] rounded-[13px] border border-slate-200 p-[17px_15px] sm:mb-[30px] sm:p-[22px_25px]">
+              <div className="mb-[18px] rounded-[13px] border border-line p-[17px_15px] sm:mb-[30px] sm:p-[22px_25px]">
                 <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-[15px]">
                   <div className="flex items-center gap-3">
-                    <span className="grid size-8 shrink-0 place-items-center rounded-[9px] bg-blue-50 text-blue-700">
+                    <span className="grid size-8 shrink-0 place-items-center rounded-[9px] bg-brand-tint text-brand-hover">
                       <Icon size={19} aria-hidden="true" />
                     </span>
-                    <h3 className="mb-0 text-base font-semibold text-slate-900">
+                    <h3 className="type-card-title-compact mb-0 text-ink">
                       {title}
                     </h3>
                   </div>
-                  <span className="rounded-full bg-slate-100 px-2.5 py-1 text-sm font-medium text-slate-600">
+                  <span className="rounded-full bg-slate-100 px-2.5 py-1 text-sm font-medium text-muted">
                     {time}
                   </span>
                 </div>
-                <p className="my-[15px] max-w-[710px] text-base leading-relaxed text-slate-700">
+                <p className="my-[15px] max-w-[710px] type-body text-ink-soft">
                   {text}
                 </p>
-                <div className="border-t border-slate-200 pt-3">
-                  <span className="text-xs font-bold tracking-[0.1em] text-slate-500">
+                <div className="border-t border-line pt-3">
+                  <span className="text-xs font-bold tracking-[0.1em] text-muted">
                     YOU CAN EXPECT
                   </span>
                   <div className="mt-2 grid gap-2 sm:flex sm:flex-wrap sm:gap-x-[18px] sm:gap-y-2.5">
                     {outputs.map((item) => (
                       <span
-                        className="inline-flex items-start gap-1.5 text-base leading-relaxed text-slate-700"
+                        className="inline-flex items-start gap-1.5 type-body text-ink-soft"
                         key={item}
                       >
                         <Check
-                          className="mt-1 shrink-0 text-emerald-600"
+                          className="mt-1 shrink-0 text-success-strong"
                           size={15}
                           aria-hidden="true"
                         />

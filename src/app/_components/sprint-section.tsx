@@ -25,17 +25,17 @@ export function SprintSection() {
           </div>
           <div>
             <Eyebrow>A LOW-RISK WAY TO START</Eyebrow>
-            <h2 className="mb-0 text-[26px] leading-[1.12] font-bold tracking-[-0.035em] text-[#0b0f19] sm:text-[clamp(27px,3vw,38px)]">
+            <h2 className="type-section-title-compact mb-0 text-ink">
               Get a plan you can actually use.
             </h2>
-            <p className="mt-[14px] mb-[19px] max-w-[530px] text-[11px] leading-relaxed text-[#334155] sm:text-[13px]">
+            <p className="mt-[14px] mb-[19px] max-w-[530px] type-body-small text-ink-soft">
               In two focused weeks, we’ll turn the big idea into a prioritised
               product blueprint—with user journeys, a tested direction and a
               delivery estimate.
             </p>
             <ButtonLink
               href="/contact"
-              className="min-h-11 px-4 max-[420px]:w-full max-[420px]:px-2 max-[420px]:text-[10px]"
+              className="min-h-11 px-4 max-[420px]:w-full max-[420px]:px-2"
             >
               Ask about a Blueprint Sprint{" "}
               <ArrowUpRight size={17} aria-hidden="true" />
@@ -45,10 +45,10 @@ export function SprintSection() {
             <Eyebrow>YOU’LL LEAVE WITH</Eyebrow>
             {deliverables.map((item) => (
               <span
-                className="flex items-center gap-2 text-[11px] font-semibold text-[#526179]"
+                className="flex items-center gap-2 text-sm font-semibold text-muted"
                 key={item}
               >
-                <Check size={17} className="shrink-0 text-[#10b981]" aria-hidden="true" />
+                <Check size={17} className="shrink-0 text-success" aria-hidden="true" />
                 {item}
               </span>
             ))}

@@ -1,4 +1,9 @@
-<svg id="hero-svg" viewBox="0 0 920 680" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated 360-degree isometric software engineering ecosystem" style="--plat-top-1:#F8FAFC;--plat-top-2:#E2E8F0;--plat-grid:#CBD5E1;--plat-shadow:#0F172A;--plat-left:#E2E8F0;--plat-right:#0F172A;--plat-rim:#CBD5E1;--plus-mint:#10B981;--plus-slate:#2563EB;--orbit-stroke:#CBD5E1;--orbit-stroke-2:#94A3B8;--card-glass:#FFFFFF;--card-stroke:#E2E8F0;--card-bar:#CBD5E1">
+<svg id="hero-svg" viewBox="0 0 920 680" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Isometric illustration of a connected software engineering platform" style="--plat-top-1:#F8FAFC;--plat-top-2:#E2E8F0;--plat-grid:#CBD5E1;--plat-shadow:#0F172A;--plat-left:#E2E8F0;--plat-right:#0F172A;--plat-rim:#CBD5E1;--plus-mint:#10B981;--plus-slate:#2563EB;--orbit-stroke:#CBD5E1;--orbit-stroke-2:#94A3B8;--card-glass:#FFFFFF;--card-stroke:#E2E8F0;--card-bar:#CBD5E1">
+          <style>
+            @media (prefers-reduced-motion: reduce) {
+              animateMotion { display: none; }
+            }
+          </style>
           <defs>
             <!-- Soft Radial Glow Behind Cloud -->
             <radialGradient id="cloudRadialGlow" cx="50%" cy="50%" r="50%">
@@ -128,7 +133,7 @@
           </g>
 
           <!-- ============================================================
-               LAYER 1: 360° ORBITAL RINGS (BACK HALF)
+               LAYER 1: ORBITAL RINGS (BACK HALF)
                ============================================================ -->
           <g id="layer-orbits-back" clip-path="url(#orbitBackClip)">
             <ellipse cx="460" cy="398" rx="372" ry="158" fill="none" stroke="var(--orbit-stroke)" stroke-width="1.4" transform="rotate(-11 460 398)"/>
@@ -352,7 +357,7 @@
           </g>
 
           <!-- ============================================================
-               LAYER 5: 360° ORBITAL RINGS (FRONT HALF)
+               LAYER 5: ORBITAL RINGS (FRONT HALF)
                ============================================================ -->
           <g id="layer-orbits-front" clip-path="url(#orbitFrontClip)">
             <ellipse cx="460" cy="398" rx="372" ry="158" fill="none" stroke="var(--orbit-stroke)" stroke-width="1.4" transform="rotate(-11 460 398)"/>

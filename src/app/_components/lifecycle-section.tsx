@@ -35,7 +35,7 @@ const stages = [
 
 export function LifecycleSection() {
   return (
-    <section className="relative isolate overflow-hidden bg-[#0b0f19] py-[69px] text-white sm:py-[82px] lg:py-24">
+    <section className="relative isolate overflow-hidden bg-ink py-[69px] text-white sm:py-[82px] lg:py-24">
       <div
         className="pointer-events-none absolute -top-[170px] -right-[125px] h-[400px] w-[400px] rounded-full border border-blue-500/15 shadow-[0_0_0_52px_rgba(42,123,246,0.025),0_0_0_104px_rgba(42,123,246,0.02)]"
         aria-hidden="true"
@@ -43,10 +43,10 @@ export function LifecycleSection() {
       <SiteContainer className="relative">
         <div className="max-w-[900px]">
           <Eyebrow light>A CLEAR PATH FROM IDEA TO IMPACT</Eyebrow>
-          <h2 className="mb-0 text-[clamp(32px,4vw,48px)] leading-[1.1] font-bold tracking-[-0.035em] text-white">
+          <h2 className="type-section-title mb-0 text-white">
             Good work, without the mystery.
           </h2>
-          <p className="mt-4 mb-0 max-w-[750px] text-base leading-relaxed text-[#9cadc5]">
+          <p className="mt-4 mb-0 max-w-[750px] type-body text-[#9cadc5]">
             You’ll know what we’re solving, what comes next and how we’ll
             measure progress.
           </p>
@@ -65,10 +65,10 @@ export function LifecycleSection() {
               >
                 <Icon size={20} aria-hidden="true" />
               </div>
-              <h3 className="mt-[22px] mb-2 text-base font-semibold tracking-tight text-white">
+              <h3 className="type-card-title-compact mt-[22px] mb-2 text-white">
                 {title}
               </h3>
-              <p className="mb-0 max-w-[240px] text-[11px] leading-relaxed text-[#9aa8bb] sm:text-xs">
+              <p className="mb-0 max-w-[260px] type-body-small text-[#b8c4d5]">
                 {description}
               </p>
             </article>

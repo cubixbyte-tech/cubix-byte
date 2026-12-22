@@ -8,7 +8,7 @@ export function SiteContainer({
   className?: string;
 }) {
   return (
-    <div className={`mx-auto w-full max-w-[1280px] px-4 sm:px-5 lg:px-12 ${className}`}>
+    <div className={`mx-auto w-full max-w-site px-4 sm:px-5 lg:px-12 ${className}`}>
       {children}
     </div>
   );

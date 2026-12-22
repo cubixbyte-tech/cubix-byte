@@ -29,9 +29,9 @@ This lets contributors work on different routes without editing a shared page or
 
 ## Styling
 
-Use Tailwind utilities for new route and component styling. The homepage, services and process routes are Tailwind-first. Keep new global CSS limited to design tokens, resets, accessibility behavior and styles genuinely shared across routes.
+Use Tailwind utilities for route and component styling. Reuse the named palette tokens and semantic typography utilities defined in `src/app/globals.css` rather than repeating colors or type scales. Keep new global CSS limited to design tokens, resets, accessibility behavior and styles genuinely shared across routes.
 
-Some legacy route-specific rules remain in `src/app/globals.css` for the showcase, about and contact routes, plus shared shell and consultation-scheduler styling. Do not add more page-scoped rules there. Migrate existing styles route by route, preserving behavior and checking responsive layouts; avoid a risky all-at-once stylesheet rewrite.
+Page-specific styles belong in the route's components. The remaining styles in `src/app/globals.css` support shared tokens, resets, accessibility behavior, the site shell and reusable primitives. Do not add page-scoped rules there; preserve behavior and check responsive layouts when migrating a route.
 
 ## Content and forms
 

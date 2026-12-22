@@ -11,12 +11,12 @@ export function HomeHero() {
             <Eyebrow>
               <span className="eyebrow-dot" /> YOUR PRACTICAL SOFTWARE PARTNER
             </Eyebrow>
-            <h1 className="mb-0 text-[clamp(45px,12vw,67px)] leading-[1.02] font-semibold tracking-[-0.045em] text-[#0b0f19] sm:text-[clamp(44px,6.2vw,72px)]">
+            <h1 className="type-display mb-0 text-ink">
               Better software.
               <br />
-              <span className="text-[#2563eb]">Less guesswork.</span>
+              <span className="text-brand">Less guesswork.</span>
             </h1>
-            <p className="mt-[17px] mb-[22px] max-w-[550px] text-[15px] leading-[1.72] text-[#5a6679] sm:mt-6 sm:mb-7 sm:text-[17px]">
+            <p className="type-body-lede mt-[17px] mb-[22px] max-w-[550px] text-muted sm:mt-6 sm:mb-7">
               We help growing businesses turn slow, manual work into simple
               software that gets results—without the jargon or runaway scope.
             </p>
@@ -29,8 +29,8 @@ export function HomeHero() {
                 See How We’d Approach Your Project
               </ButtonLink>
             </div>
-            <div className="mt-[25px] flex flex-wrap items-center gap-[9px] text-[11px] font-semibold text-[#536176] max-[420px]:text-[9px]">
-              <span className="inline-flex h-[19px] w-[19px] items-center justify-center rounded-full bg-[#e9f7f1] text-[#10b981]">
+            <div className="mt-[25px] flex flex-wrap items-center gap-[9px] text-xs font-semibold text-[#536176] sm:text-sm">
+              <span className="inline-flex h-[19px] w-[19px] items-center justify-center rounded-full bg-[#e9f7f1] text-success">
                 <Check size={14} aria-hidden="true" />
               </span>
               <span>Clear scope up front</span>
@@ -53,12 +53,12 @@ export function HomeHero() {
           </div>
         </div>
         <div className="mt-7 border-t border-[#edf0f5] py-[19px] md:flex md:min-h-[88px] md:items-center md:justify-between md:gap-[25px] md:py-0">
-          <span className="whitespace-nowrap text-[10px] font-semibold text-[#8994a5]">
+          <span className="whitespace-nowrap text-xs font-semibold text-[#64748b] sm:text-sm">
             A good fit for teams who are
           </span>
           <div className="mt-3 flex flex-wrap justify-start gap-x-[22px] gap-y-[10px] md:mt-0 md:flex-1 md:justify-between">
             {["Growing quickly", "Stretched by manual work", "Building a new product", "Ready to modernize"].map((item) => (
-              <span className="text-[10px] font-semibold text-[#536176] sm:text-[11px]" key={item}>
+              <span className="text-xs font-semibold text-[#536176] sm:text-sm" key={item}>
                 {item}
               </span>
             ))}

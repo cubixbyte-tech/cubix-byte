@@ -2,7 +2,7 @@ import { values } from "../data";
 
 export function ValuesSection() {
   return (
-    <section className="section values-section">
+    <section className="section">
       <div className="container">
         <div className="section-heading-row">
           <div>
@@ -17,14 +17,14 @@ export function ValuesSection() {
             How we make decisions matters just as much as what we make.
           </p>
         </div>
-        <div className="values-grid">
+        <div className="grid gap-x-4 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
           {values.map(({ icon: Icon, title, text }) => (
-            <article key={title}>
-              <span className="value-icon">
+            <article className="border-t border-line pt-[18px] max-sm:pt-[13px]" key={title}>
+              <span className="grid size-[37px] place-items-center rounded-[10px] bg-brand-tint text-brand-hover">
                 <Icon size={20} aria-hidden="true" />
               </span>
-              <h3>{title}</h3>
-              <p>{text}</p>
+              <h3 className="type-card-title-compact mb-2 mt-[18px]">{title}</h3>
+              <p className="m-0 text-sm! text-muted!">{text}</p>
             </article>
           ))}
         </div>

@@ -49,7 +49,7 @@ src/
     process/              # Route page, data and individual section files
     about/                # Route page, data and individual section files
     contact/              # Route page, data, sections and scheduler
-    globals.css           # Tailwind import, tokens, resets and legacy styles
+    globals.css           # Tailwind import, shared design tokens, resets and shell styles
   components/
     site/                 # Shared header and footer
     ui/                   # Shared UI primitives
@@ -62,7 +62,7 @@ Keep components in `src/components/` limited to UI with a clear cross-route use 
 
 ## Styling
 
-Use Tailwind utilities for new or migrated route and component styling. The homepage, services page and process page are Tailwind-first. Some route-specific legacy rules remain in `src/app/globals.css` for the showcase, about and contact experiences, as well as shared shell and consultation-scheduler styling. Migrate those incrementally; do not add new page-specific selectors to the global stylesheet.
+Use Tailwind utilities for route and component styling. Page-specific styles live with their route components; `src/app/globals.css` defines the Tailwind theme tokens and shared semantic typography utilities (`type-display`, `type-section-title`, `type-body`, and related classes), plus resets, accessibility behavior, shell styles and common primitives. Prefer named palette and typography tokens over repeated literal values. Keep one-off product mockup styling local and do not add page-specific selectors to the global stylesheet.
 
 ## Enquiry handling
 

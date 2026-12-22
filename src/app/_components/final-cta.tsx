@@ -8,7 +8,7 @@ export function FinalCta() {
         <div className="flex flex-col items-start justify-between gap-[25px] md:flex-row md:items-center">
           <div>
             <Eyebrow light>READY WHEN YOU ARE</Eyebrow>
-            <h2 className="mb-0 max-w-[620px] text-[clamp(30px,4vw,43px)] leading-[1.1] font-bold tracking-[-0.035em] text-white">
+            <h2 className="type-section-title-compact mb-0 max-w-[620px] text-white">
               Let’s make the next step a good one.
             </h2>
           </div>

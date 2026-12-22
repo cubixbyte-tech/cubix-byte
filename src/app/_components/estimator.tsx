@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, LoaderCircle, Mail } from "lucide-react";
 import { Button, Eyebrow } from "@/components/ui";
 import { buttonClassNames } from "@/components/ui/button-classes";
@@ -35,6 +35,7 @@ type Answers = {
 };
 
 export function Estimator({ compact = false }: { compact?: boolean }) {
+  const formRef = useRef<HTMLFormElement>(null);
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Answers>({
     need: "",
@@ -74,6 +75,9 @@ export function Estimator({ compact = false }: { compact?: boolean }) {
           : answers.budget;
     if (!value) {
       setError("Choose an option to continue.");
+      formRef.current
+        ?.querySelector<HTMLInputElement>('input[type="radio"]')
+        ?.focus();
       return;
     }
     setError("");
@@ -87,6 +91,9 @@ export function Estimator({ compact = false }: { compact?: boolean }) {
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(answers.email)
     ) {
       setError("Add your name and a valid email address to continue.");
+      event.currentTarget
+        .querySelector<HTMLElement>(":invalid")
+        ?.focus();
       return;
     }
     setError("");
@@ -100,12 +107,12 @@ export function Estimator({ compact = false }: { compact?: boolean }) {
     <div className={`min-h-0 rounded-[15px] border border-[#e4e9f0] bg-white px-[18px] py-[22px] shadow-[0_18px_46px_rgba(22,38,67,0.07)] min-[761px]:min-h-[485px] min-[761px]:px-[29px] min-[761px]:pt-[27px] min-[761px]:pb-[21px] ${compact ? "min-h-0" : ""}`}>
       {prepared ? (
         <div className="flex min-h-[420px] flex-col items-start justify-center" role="status">
-          <div className="mb-5 grid h-12 w-12 place-items-center rounded-[14px] bg-[#e8f7f0] text-[#10b981]">
+          <div className="mb-5 grid h-12 w-12 place-items-center rounded-[14px] bg-[#e8f7f0] text-success">
             <Check size={24} aria-hidden="true" />
           </div>
           <Eyebrow>Your plan is ready</Eyebrow>
-          <h3 className="mb-0 max-w-[380px] text-[26px] leading-tight font-bold tracking-tight text-[#0b0f19]">One last step: send us your note.</h3>
-          <p className="mt-[13px] mb-[21px] max-w-[420px] text-xs leading-relaxed text-[#334155]">
+          <h3 className="type-section-title-compact mb-0 max-w-[380px] text-ink">One last step: send us your note.</h3>
+          <p className="mt-[13px] mb-[21px] max-w-[420px] type-body-small text-ink-soft">
             We haven&apos;t received anything yet. Open your email app to review
             and send your project details to our team.
           </p>
@@ -113,7 +120,7 @@ export function Estimator({ compact = false }: { compact?: boolean }) {
             <Mail size={17} aria-hidden="true" /> Open email to send
           </a>
           <button
-            className="mt-[9px] min-h-11 border-0 bg-transparent p-0 text-[11px] font-bold text-[#2563eb]"
+            className="mt-[9px] min-h-11 border-0 bg-transparent p-0 text-[11px] font-bold text-brand"
             type="button"
             onClick={() => {
               setPrepared(false);
@@ -134,18 +141,18 @@ export function Estimator({ compact = false }: { compact?: boolean }) {
               <span className="block h-full rounded-md bg-gradient-to-r from-[#1455e8] to-[#35a9ed] transition-[width] duration-300" style={{ width: `${(step + 1) * 25}%` }} />
             </div>
           </div>
-          <form onSubmit={prepareEmail} noValidate>
+          <form ref={formRef} onSubmit={prepareEmail} noValidate>
             {step === 0 && (
-              <fieldset className="m-0 min-w-0 border-0 p-0">
-                <legend className="mb-[7px] text-[17px] leading-snug font-bold tracking-tight text-[#1c293f] min-[761px]:text-[19px]">What are you looking to build?</legend>
-                <p className="mb-[17px] text-[11px] text-[#738096]">
+              <fieldset className="m-0 min-w-0 border-0 p-0" aria-live="polite">
+                <legend className="type-card-title mb-[7px] text-ink-soft">What are you looking to build?</legend>
+                <p className="mb-[17px] text-sm text-muted">
                   Pick the closest fit. We&apos;ll work out the details
                   together.
                 </p>
                 <div className="grid gap-[7px]">
                   {needs.map((item) => (
                     <label
-                      className={`flex min-h-11 cursor-pointer items-center rounded-lg border px-[14px] text-[11px] transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-blue-500 ${answers.need === item ? "border-[#3d70e8] bg-[#f5f8ff] text-[#244eae]" : "border-[#e5e9f0] text-[#46556d] hover:border-[#a7bced] hover:bg-[#fbfcff]"}`}
+                      className={`flex min-h-11 cursor-pointer items-center rounded-lg border px-[14px] text-sm transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-blue-500 ${answers.need === item ? "border-[#3d70e8] bg-[#f5f8ff] text-[#244eae]" : "border-[#e5e9f0] text-[#46556d] hover:border-[#a7bced] hover:bg-[#fbfcff]"}`}
                       key={item}
                     >
                       <input className="sr-only" type="radio" name="need" value={item} checked={answers.need === item} onChange={(event) => update("need", event.target.value)} />
@@ -157,13 +164,13 @@ export function Estimator({ compact = false }: { compact?: boolean }) {
               </fieldset>
             )}
             {step === 1 && (
-              <fieldset className="m-0 min-w-0 border-0 p-0">
-                <legend className="mb-[7px] text-[17px] leading-snug font-bold tracking-tight text-[#1c293f] min-[761px]:text-[19px]">When would you like to get started?</legend>
-                <p className="mb-[17px] text-[11px] text-[#738096]">A rough estimate is all we need for now.</p>
+              <fieldset className="m-0 min-w-0 border-0 p-0" aria-live="polite">
+                <legend className="type-card-title mb-[7px] text-ink-soft">When would you like to get started?</legend>
+                <p className="mb-[17px] text-sm text-muted">A rough estimate is all we need for now.</p>
                 <div className="grid gap-[7px]">
                   {timelines.map((item) => (
                     <label
-                      className={`flex min-h-11 cursor-pointer items-center rounded-lg border px-[14px] text-[11px] transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-blue-500 ${answers.timeline === item ? "border-[#3d70e8] bg-[#f5f8ff] text-[#244eae]" : "border-[#e5e9f0] text-[#46556d] hover:border-[#a7bced] hover:bg-[#fbfcff]"}`}
+                      className={`flex min-h-11 cursor-pointer items-center rounded-lg border px-[14px] text-sm transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-blue-500 ${answers.timeline === item ? "border-[#3d70e8] bg-[#f5f8ff] text-[#244eae]" : "border-[#e5e9f0] text-[#46556d] hover:border-[#a7bced] hover:bg-[#fbfcff]"}`}
                       key={item}
                     >
                       <input
@@ -184,13 +191,13 @@ export function Estimator({ compact = false }: { compact?: boolean }) {
               </fieldset>
             )}
             {step === 2 && (
-              <fieldset className="m-0 min-w-0 border-0 p-0">
-                <legend className="mb-[7px] text-[17px] leading-snug font-bold tracking-tight text-[#1c293f] min-[761px]:text-[19px]">Do you have a budget range in mind?</legend>
-                <p className="mb-[17px] text-[11px] text-[#738096]">This helps us suggest the right-sized first step.</p>
+              <fieldset className="m-0 min-w-0 border-0 p-0" aria-live="polite">
+                <legend className="type-card-title mb-[7px] text-ink-soft">Do you have a budget range in mind?</legend>
+                <p className="mb-[17px] text-sm text-muted">This helps us suggest the right-sized first step.</p>
                 <div className="grid gap-[7px]">
                   {budgets.map((item) => (
                     <label
-                      className={`flex min-h-11 cursor-pointer items-center rounded-lg border px-[14px] text-[11px] transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-blue-500 ${answers.budget === item ? "border-[#3d70e8] bg-[#f5f8ff] text-[#244eae]" : "border-[#e5e9f0] text-[#46556d] hover:border-[#a7bced] hover:bg-[#fbfcff]"}`}
+                      className={`flex min-h-11 cursor-pointer items-center rounded-lg border px-[14px] text-sm transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-blue-500 ${answers.budget === item ? "border-[#3d70e8] bg-[#f5f8ff] text-[#244eae]" : "border-[#e5e9f0] text-[#46556d] hover:border-[#a7bced] hover:bg-[#fbfcff]"}`}
                       key={item}
                     >
                       <input
@@ -211,14 +218,14 @@ export function Estimator({ compact = false }: { compact?: boolean }) {
               </fieldset>
             )}
             {step === 3 && (
-              <fieldset className="m-0 min-w-0 border-0 p-0">
-                <legend className="mb-[7px] text-[17px] leading-snug font-bold tracking-tight text-[#1c293f] min-[761px]:text-[19px]">Where should we send your next step?</legend>
-                <p className="mb-[17px] text-[11px] text-[#738096]">We&apos;ll follow up within four business hours.</p>
-                <label className="mt-3 mb-[5px] block text-[10px] font-bold text-[#44536a]" htmlFor="lead-name">
+              <fieldset className="m-0 min-w-0 border-0 p-0" aria-live="polite">
+                <legend className="type-card-title mb-[7px] text-ink-soft">Where should we send your next step?</legend>
+                <p className="mb-[17px] text-sm text-muted">We&apos;ll follow up within four business hours.</p>
+                <label className="mt-3 mb-[5px] block text-sm font-bold text-ink-soft" htmlFor="lead-name">
                   Your name
                 </label>
                 <input
-                  className="min-h-11 w-full rounded-[7px] border border-[#dce2eb] bg-white px-[11px] py-[9px] text-xs text-[#18243a] focus:border-[#3970e6] focus:outline-3 focus:outline-blue-500/15"
+                  className="min-h-11 w-full rounded-[7px] border border-[#dce2eb] bg-white px-[11px] py-[9px] text-sm text-[#18243a] focus:border-[#3970e6] focus:outline-3 focus:outline-blue-500/15"
                   id="lead-name"
                   name="name"
                   autoComplete="name"
@@ -226,11 +233,11 @@ export function Estimator({ compact = false }: { compact?: boolean }) {
                   onChange={(event) => update("name", event.target.value)}
                   required
                 />
-                <label className="mt-3 mb-[5px] block text-[10px] font-bold text-[#44536a]" htmlFor="lead-email">
+                <label className="mt-3 mb-[5px] block text-sm font-bold text-ink-soft" htmlFor="lead-email">
                   Work email
                 </label>
                 <input
-                  className="min-h-11 w-full rounded-[7px] border border-[#dce2eb] bg-white px-[11px] py-[9px] text-xs text-[#18243a] focus:border-[#3970e6] focus:outline-3 focus:outline-blue-500/15"
+                  className="min-h-11 w-full rounded-[7px] border border-[#dce2eb] bg-white px-[11px] py-[9px] text-sm text-[#18243a] focus:border-[#3970e6] focus:outline-3 focus:outline-blue-500/15"
                   id="lead-email"
                   name="email"
                   type="email"
@@ -239,11 +246,11 @@ export function Estimator({ compact = false }: { compact?: boolean }) {
                   onChange={(event) => update("email", event.target.value)}
                   required
                 />
-                <label className="mt-3 mb-[5px] block text-[10px] font-bold text-[#44536a]" htmlFor="lead-details">
+                <label className="mt-3 mb-[5px] block text-sm font-bold text-ink-soft" htmlFor="lead-details">
                   Anything else we should know? <span>(optional)</span>
                 </label>
                 <textarea
-                  className="min-h-[68px] w-full resize-y rounded-[7px] border border-[#dce2eb] bg-white px-[11px] py-[9px] text-xs text-[#18243a] focus:border-[#3970e6] focus:outline-3 focus:outline-blue-500/15"
+                  className="min-h-[68px] w-full resize-y rounded-[7px] border border-[#dce2eb] bg-white px-[11px] py-[9px] text-sm text-[#18243a] focus:border-[#3970e6] focus:outline-3 focus:outline-blue-500/15"
                   id="lead-details"
                   name="details"
                   rows={3}
@@ -253,7 +260,7 @@ export function Estimator({ compact = false }: { compact?: boolean }) {
               </fieldset>
             )}
             {error && (
-              <p className="mt-3 mb-0 text-[11px] text-[#b42318]" role="alert">
+              <p className="mt-3 mb-0 text-sm text-[#b42318]" role="alert">
                 {error}
               </p>
             )}
@@ -262,7 +269,7 @@ export function Estimator({ compact = false }: { compact?: boolean }) {
                 <Button
                   variant="quiet"
                   type="button"
-                  className="!min-h-11 text-[11px]"
+                  className="!min-h-11 text-xs"
                   onClick={() => {
                     setStep((current) => current - 1);
                     setError("");
@@ -274,7 +281,7 @@ export function Estimator({ compact = false }: { compact?: boolean }) {
               {step < 3 ? (
                 <Button
                   type="button"
-                  className="!min-h-11 text-[11px]"
+                  className="!min-h-11 text-xs"
                   onClick={next}
                 >
                   Continue <ArrowRight size={16} aria-hidden="true" />
@@ -283,7 +290,7 @@ export function Estimator({ compact = false }: { compact?: boolean }) {
                 <Button
                   type="submit"
                   disabled={loading}
-                  className="!min-h-11 text-[11px]"
+                  className="!min-h-11 text-xs"
                 >
                   {loading ? (
                     <>
@@ -304,7 +311,7 @@ export function Estimator({ compact = false }: { compact?: boolean }) {
               )}
             </div>
           </form>
-          <p className="mt-4 mb-0 text-center text-[9px] text-[#8792a3]">
+          <p className="mt-4 mb-0 text-center text-xs text-muted">
             No pressure. No commitment. Your email app sends the enquiry.
           </p>
         </>

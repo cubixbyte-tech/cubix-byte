@@ -5,22 +5,22 @@ import { Eyebrow, SiteContainer } from "@/components/ui";
 
 export function ServicesPreview() {
   return (
-    <section className="bg-[#f7f9fc] py-[69px] sm:py-[82px] lg:py-24">
+    <section className="bg-wash py-[69px] sm:py-[82px] lg:py-24">
       <SiteContainer>
         <div className="mb-[38px] flex flex-col items-start gap-[18px] sm:flex-row sm:items-end sm:justify-between">
           <div>
             <Eyebrow>WHAT WE DO</Eyebrow>
-            <h2 className="mb-0 text-[clamp(32px,4vw,48px)] leading-[1.1] font-bold tracking-[-0.035em] text-[#0b0f19]">
+            <h2 className="type-section-title mb-0 text-ink">
               Small enough to listen.
               <br />
               Skilled enough to deliver.
             </h2>
           </div>
           <Link
-            className="inline-flex items-center gap-2 text-[13px] font-bold text-[#2563eb] transition-colors hover:text-[#1d4ed8]"
+            className="inline-flex items-center gap-2 text-[13px] font-bold text-brand transition-colors hover:text-brand-hover"
             href="/services"
           >
-            Explore Our 360° Capabilities{" "}
+            Explore Our Services{" "}
             <ArrowRight size={17} aria-hidden="true" />
           </Link>
         </div>
@@ -36,14 +36,14 @@ export function ServicesPreview() {
               <span className="absolute top-[18px] right-[15px] text-[10px] font-bold tracking-[0.12em] text-[#95a1b3] sm:top-[25px] sm:right-[22px]">
                 0{index + 1}
               </span>
-              <h3 className="mt-[18px] mb-[9px] text-sm leading-snug font-semibold tracking-tight text-[#0b0f19] sm:mt-[25px] sm:text-base">
+              <h3 className="type-card-title-compact mt-[18px] mb-[9px] text-ink sm:mt-[25px]">
                 {title}
               </h3>
-              <p className="mb-0 pr-5 text-[10px] leading-relaxed text-[#64748b] sm:text-xs">
+              <p className="mb-0 pr-5 type-body-small text-muted">
                 {text}
               </p>
               <Link
-                className="absolute right-[17px] bottom-[17px] grid h-[31px] w-[31px] place-items-center rounded-full bg-[#f3f6fb] text-[#5c6e8a] transition-colors hover:bg-[#e9f0ff] hover:text-[#2563eb]"
+                className="absolute right-[17px] bottom-[17px] grid h-[31px] w-[31px] place-items-center rounded-full bg-[#f3f6fb] text-[#5c6e8a] transition-colors hover:bg-[#e9f0ff] hover:text-brand"
                 href="/services"
                 aria-label={`See ${title} outcomes and deliverables`}
               >
