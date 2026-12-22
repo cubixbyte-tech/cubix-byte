@@ -53,6 +53,8 @@ src/
   components/
     site/                 # Shared header and footer
     ui/                   # Shared UI primitives
+      *.module.css        # Scoped styles for complex shared UI
+    hero-infrastructure-illustration.module.css
 public/                   # Brand logo, app icons and illustrations
 ```
 
@@ -62,7 +64,7 @@ Keep components in `src/components/` limited to UI with a clear cross-route use 
 
 ## Styling
 
-Use Tailwind utilities for route and component styling. Page-specific styles live with their route components; `src/app/globals.css` defines the Tailwind theme tokens and shared semantic typography utilities (`type-display`, `type-section-title`, `type-body`, and related classes), plus resets, accessibility behavior, shell styles and common primitives. Prefer named palette and typography tokens over repeated literal values. Keep one-off product mockup styling local and do not add page-specific selectors to the global stylesheet.
+Use Tailwind utilities for route and component styling. Keep complex component-only visuals in a colocated CSS Module, such as the dashboard and hero illustration. `src/app/globals.css` defines the Tailwind theme tokens and shared semantic typography utilities (`type-display`, `type-section-title`, `type-body`, and related classes), plus resets, accessibility behavior and site-shell styles. Prefer named palette and typography tokens over repeated literal values; do not add component-specific selectors to the global stylesheet.
 
 ## Enquiry handling
 

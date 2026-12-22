@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { ButtonLink } from "@/components/ui";
 
 export function AboutFinalCta() {
   return (
@@ -9,9 +9,9 @@ export function AboutFinalCta() {
           <p className="eyebrow eyebrow-light">LET’S MAKE SOMETHING USEFUL</p>
           <h2>Tell us what you’re working on.</h2>
         </div>
-        <Link className="button button-light" href="/contact">
+        <ButtonLink href="/contact" variant="light">
           Tell Us About Your Plans <ArrowUpRight size={17} aria-hidden="true" />
-        </Link>
+        </ButtonLink>
       </div>
     </section>
   );

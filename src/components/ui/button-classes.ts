@@ -1,4 +1,5 @@
 export type ButtonVariant = "primary" | "outline" | "light" | "dark" | "quiet";
+export type ButtonSize = "default" | "small" | "compact";
 
 const variants: Record<ButtonVariant, string> = {
   primary:
@@ -13,9 +14,16 @@ const variants: Record<ButtonVariant, string> = {
     "border-line bg-white text-muted hover:bg-wash",
 };
 
+const sizes: Record<ButtonSize, string> = {
+  default: "min-h-12 px-5 py-3 text-button",
+  small: "min-h-11 px-4 py-0 text-xs",
+  compact: "min-h-[45px] px-5 py-0 text-button",
+};
+
 export function buttonClassNames(
   variant: ButtonVariant = "primary",
   className = "",
+  size: ButtonSize = "default",
 ) {
-  return `inline-flex min-h-12 items-center justify-center gap-2 rounded-control border px-5 py-3 text-center text-button transition duration-200 hover:-translate-y-px disabled:pointer-events-none disabled:opacity-60 ${variants[variant]} ${className}`;
+  return `inline-flex items-center justify-center gap-2 rounded-control border text-center transition duration-200 hover:-translate-y-px disabled:pointer-events-none disabled:opacity-60 ${sizes[size]} ${variants[variant]} ${className}`;
 }

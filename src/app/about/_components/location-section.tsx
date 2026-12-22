@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { ButtonLink } from "@/components/ui";
 
 export function LocationSection() {
   return (
@@ -17,10 +17,10 @@ export function LocationSection() {
             with businesses and teams across time zones, with a working rhythm
             shaped around your people.
           </p>
-          <Link className="button button-light" href="/contact">
+          <ButtonLink href="/contact" variant="light">
             Request a Private Consultation{" "}
             <ArrowUpRight size={17} aria-hidden="true" />
-          </Link>
+          </ButtonLink>
         </div>
         <div
           className="relative min-h-[260px] overflow-hidden rounded-xl border border-[rgba(111,147,198,0.16)] bg-[linear-gradient(rgba(120,158,213,0.07)_1px,transparent_1px),linear-gradient(90deg,rgba(120,158,213,0.07)_1px,transparent_1px)] bg-[size:24px_24px] max-md:min-h-[205px]"

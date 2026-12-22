@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import styles from "./hero-infrastructure-illustration.module.css";
 
 export default function HeroInfrastructureIllustration() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -33,10 +34,10 @@ export default function HeroInfrastructureIllustration() {
   }, []);
 
   return (
-    <div ref={containerRef} className="hero-illustration-wrap">
+    <div ref={containerRef} className={styles.wrap}>
       <svg
         ref={svgRef}
-        className="hero-illustration"
+        className={styles.illustration}
         viewBox="0 0 500 420"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
@@ -79,12 +80,12 @@ export default function HeroInfrastructureIllustration() {
         <polygon points="85,282 250,372 250,388 85,298" fill="url(#platSideL)" />
         <polygon points="415,282 250,372 250,388 415,298" fill="url(#platSideR)" />
 
-        <path d="M165 285 L220 255" stroke="#10B981" strokeWidth="2.5" className="iso-stream-line" />
-        <path d="M285 255 L345 288" stroke="#10B981" strokeWidth="2.5" className="iso-stream-line" />
-        <path d="M250 295 L205 322" stroke="#059669" strokeWidth="2" className="iso-stream-line" />
-        <path d="M265 302 L310 328" stroke="#10B981" strokeWidth="2" className="iso-stream-line" />
+        <path d="M165 285 L220 255" stroke="#10B981" strokeWidth="2.5" className={styles.streamLine} />
+        <path d="M285 255 L345 288" stroke="#10B981" strokeWidth="2.5" className={styles.streamLine} />
+        <path d="M250 295 L205 322" stroke="#059669" strokeWidth="2" className={styles.streamLine} />
+        <path d="M265 302 L310 328" stroke="#10B981" strokeWidth="2" className={styles.streamLine} />
 
-        <g className="iso-float">
+        <g className={styles.float}>
           <polygon points="135,235 100,254 135,273 170,254" fill="#7DD3FC" />
           <polygon points="100,254 135,273 135,315 100,296" fill="#295264" />
           <polygon points="170,254 135,273 135,315 170,296" fill="#15323C" />
@@ -93,7 +94,7 @@ export default function HeroInfrastructureIllustration() {
           <line x1="108" y1="288" x2="128" y2="299" stroke="#38BDF8" strokeWidth="2.5" strokeLinecap="round" />
         </g>
 
-        <g className="iso-float-delay">
+        <g className={styles.floatDelay}>
           <polygon points="185,195 155,212 185,229 215,212" fill="#A7F3D0" />
           <polygon points="155,212 185,229 185,278 155,261" fill="#234E52" />
           <polygon points="215,212 185,229 185,278 215,261" fill="#132E32" />
@@ -101,7 +102,7 @@ export default function HeroInfrastructureIllustration() {
           <line x1="162" y1="236" x2="178" y2="245" stroke="#10B981" strokeWidth="2" strokeLinecap="round" />
         </g>
 
-        <g className="iso-float">
+        <g className={styles.float}>
           <path d="M205 198 L335 268 C362 282 385 262 385 232 C385 208 368 188 348 185 C345 142 312 112 275 125 C252 95 210 105 202 142 C182 142 172 178 205 198 Z" fill="url(#cloudDepth)" transform="translate(14, -10)" />
           <path d="M205 198 L335 268 C362 282 385 262 385 232 C385 208 368 188 348 185 C345 142 312 112 275 125 C252 95 210 105 202 142 C182 142 172 178 205 198 Z" fill="url(#cloudGlass)" stroke="#A7F3D0" strokeWidth="2" />
           <path d="M235 175 L265 192 L265 222" stroke="#ECFDF5" strokeWidth="2" strokeLinecap="round" />
@@ -115,7 +116,7 @@ export default function HeroInfrastructureIllustration() {
           <circle cx="318" cy="202" r="4.5" fill="#6EE7B7" />
         </g>
 
-        <g className="iso-float-delay">
+        <g className={styles.floatDelay}>
           <ellipse cx="220" cy="312" rx="26" ry="13" fill="#16353D" />
           <path d="M194 282 V312 C194 319 206 325 220 325 C234 325 246 319 246 312 V282 Z" fill="#285866" />
           <ellipse cx="220" cy="282" rx="26" ry="13" fill="#93C5FD" stroke="#E0F2FE" strokeWidth="1.5" />
@@ -123,7 +124,7 @@ export default function HeroInfrastructureIllustration() {
           <path d="M194 302 C194 309 206 315 220 315 C234 315 246 309 246 302" stroke="#38BDF8" strokeWidth="2" fill="none" />
         </g>
 
-        <g className="iso-float">
+        <g className={styles.float}>
           <polygon points="315,285 280,304 315,323 350,304" fill="#6EE7B7" />
           <polygon points="280,304 315,323 315,356 280,337" fill="#1F4850" />
           <polygon points="350,304 315,323 315,356 350,337" fill="#102A30" />

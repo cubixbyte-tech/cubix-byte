@@ -5,7 +5,7 @@ export function AboutHero() {
     <section className="page-hero bg-[radial-gradient(ellipse_at_83%_45%,rgba(227,235,255,0.7),transparent_34%),#fbfcfe]">
       <div className="container page-hero-inner">
         <p className="eyebrow">ABOUT CUBIXBYTE</p>
-        <h1 className="type-display">
+        <h1 className="type-page-title">
           Build with care.
           <br />
           Make work better.

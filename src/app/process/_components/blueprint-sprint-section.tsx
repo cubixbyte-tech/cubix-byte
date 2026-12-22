@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
+import { ButtonLink } from "@/components/ui";
 
 export function BlueprintSprintSection() {
   return (
@@ -15,10 +15,10 @@ export function BlueprintSprintSection() {
             experience direction and a delivery estimate. You choose whether to
             continue.
           </p>
-          <Link className="button button-light min-h-[45px]" href="/contact">
+          <ButtonLink href="/contact" variant="light" size="compact">
             Explore the Blueprint Sprint{" "}
             <ArrowRight size={17} aria-hidden="true" />
-          </Link>
+          </ButtonLink>
         </div>
         <div className="grid gap-3 border-t border-slate-700 pt-5 lg:gap-[15px] lg:border-t-0 lg:border-l lg:py-1 lg:pl-9">
           <span className="flex items-center gap-2.5 type-body text-slate-200">

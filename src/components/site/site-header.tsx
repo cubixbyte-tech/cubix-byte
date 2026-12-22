@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ButtonLink } from "@/components/ui";
 
 const links = [
   { href: "/services", label: "Services" },
@@ -51,13 +52,15 @@ export function SiteHeader() {
             <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
         </nav>
-        <Link
-          className="button button-small button-dark nav-desktop-cta"
+        <ButtonLink
+          className="nav-desktop-cta"
           href="/contact"
+          size="small"
+          variant="dark"
         >
           Request a Private Consultation{" "}
           <ArrowUpRight size={16} aria-hidden="true" />
-        </Link>
+        </ButtonLink>
         <button
           className="menu-toggle"
           type="button"

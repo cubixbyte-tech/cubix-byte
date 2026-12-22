@@ -29,9 +29,9 @@ This lets contributors work on different routes without editing a shared page or
 
 ## Styling
 
-Use Tailwind utilities for route and component styling. Reuse the named palette tokens and semantic typography utilities defined in `src/app/globals.css` rather than repeating colors or type scales. Keep new global CSS limited to design tokens, resets, accessibility behavior and styles genuinely shared across routes.
+Use Tailwind utilities for route and component styling. Reuse the named palette tokens and semantic typography utilities defined in `src/app/globals.css` rather than repeating colors or type scales. Put complex component-only styling in a colocated CSS Module. Keep global CSS limited to design tokens, resets, accessibility behavior and styles genuinely shared across routes.
 
-Page-specific styles belong in the route's components. The remaining styles in `src/app/globals.css` support shared tokens, resets, accessibility behavior, the site shell and reusable primitives. Do not add page-scoped rules there; preserve behavior and check responsive layouts when migrating a route.
+Page-specific styles belong in the route's components. The styles in `src/app/globals.css` support shared tokens, resets, accessibility behavior and the site shell. Do not add page- or component-scoped rules there; preserve behavior and check responsive layouts when migrating a route.
 
 ## Content and forms
 

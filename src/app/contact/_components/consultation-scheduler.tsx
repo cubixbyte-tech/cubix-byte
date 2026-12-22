@@ -11,6 +11,7 @@ import {
   Mail,
   ShieldCheck,
 } from "lucide-react";
+import { Button, ButtonLink } from "@/components/ui";
 
 const launchWindows = [
   "As soon as practical",
@@ -215,9 +216,9 @@ export function ConsultationScheduler() {
           <ShieldCheck className="mt-0.5 shrink-0 text-muted" size={15} aria-hidden="true" /> No calendar invite has been sent yet; your
           slot is confirmed when our team replies.
         </p>
-        <a className="button button-primary" href={mailto}>
+        <ButtonLink href={mailto}>
           <Mail size={17} /> Open request email
-        </a>
+        </ButtonLink>
         <button
           className="mt-2 min-h-11 cursor-pointer border-0 bg-transparent p-0 text-sm font-bold text-brand-hover"
           type="button"
@@ -469,8 +470,8 @@ export function ConsultationScheduler() {
           </div>
         </div>
       </fieldset>
-      <button
-        className="button button-primary mt-[19px] w-full text-sm"
+      <Button
+        className="mt-[19px] w-full text-sm"
         disabled={loading}
         type="submit"
       >
@@ -483,7 +484,7 @@ export function ConsultationScheduler() {
             Prepare my consultation request <ArrowRight size={17} />
           </>
         )}
-      </button>
+      </Button>
       <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-xs! text-ink-soft!">
         <Check className="text-success-strong" size={14} aria-hidden="true" /> No obligation. Your details are not sent until you
         send the email draft.

@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { ArrowUpRight, LifeBuoy } from "lucide-react";
+import { ButtonLink } from "@/components/ui";
 
 export function ProcessFinalCta() {
   return (
@@ -18,10 +18,10 @@ export function ProcessFinalCta() {
             place—then recommend a sensible next step.
           </p>
         </div>
-        <Link className="button button-primary sm:shrink-0" href="/contact">
+        <ButtonLink href="/contact" className="sm:shrink-0">
           Request a Private Consultation{" "}
           <ArrowUpRight size={17} aria-hidden="true" />
-        </Link>
+        </ButtonLink>
       </div>
     </section>
   );

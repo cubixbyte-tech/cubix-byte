@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { ButtonLink } from "@/components/ui";
 
 export function ShowcaseFinalCta() {
   return (
@@ -11,9 +11,9 @@ export function ShowcaseFinalCta() {
             Let’s sketch a better way to work.
           </h2>
         </div>
-        <Link className="button button-light" href="/contact">
+        <ButtonLink href="/contact" variant="light">
           Tell Us About Your Plans <ArrowUpRight size={17} aria-hidden="true" />
-        </Link>
+        </ButtonLink>
       </div>
     </section>
   );

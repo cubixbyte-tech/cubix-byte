@@ -1,13 +1,12 @@
-import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { Eyebrow } from "@/components/ui";
+import { ButtonLink, Eyebrow } from "@/components/ui";
 
 export function ProcessHero() {
   return (
     <section className="page-hero">
       <div className="container page-hero-inner">
         <Eyebrow>HOW WE WORK</Eyebrow>
-        <h1 className="type-display">
+        <h1 className="type-page-title">
           Clear steps.
           <br />
           No hidden surprises.
@@ -16,13 +15,17 @@ export function ProcessHero() {
           We make the work visible from the first conversation to launch—so you
           can make good decisions without chasing updates.
         </p>
-        <div className="hero-actions">
-          <Link className="button button-primary" href="/contact">
+        <div className="flex flex-wrap items-center gap-[11px] max-[420px]:flex-col max-[420px]:items-stretch">
+          <ButtonLink href="/contact" className="max-[420px]:w-full">
             Plan your first step <ArrowUpRight size={17} aria-hidden="true" />
-          </Link>
-          <Link className="button button-outline" href="/services">
+          </ButtonLink>
+          <ButtonLink
+            href="/services"
+            variant="outline"
+            className="max-[420px]:w-full"
+          >
             Explore services
-          </Link>
+          </ButtonLink>
         </div>
       </div>
     </section>

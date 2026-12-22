@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { ArrowRight, Check, Code2, Compass } from "lucide-react";
+import { ButtonLink } from "@/components/ui";
 
 export function LeadershipSection() {
   return (
@@ -63,10 +63,14 @@ export function LeadershipSection() {
               from day one.
             </small>
           </p>
-          <Link className="button button-outline shrink-0 max-sm:ml-[50px] max-sm:w-[calc(100%-50px)]" href="/contact">
+          <ButtonLink
+            className="shrink-0 max-sm:ml-[50px] max-sm:w-[calc(100%-50px)]"
+            href="/contact"
+            variant="outline"
+          >
             Request a Private Consultation{" "}
             <ArrowRight size={16} aria-hidden="true" />
-          </Link>
+          </ButtonLink>
         </div>
       </div>
     </section>

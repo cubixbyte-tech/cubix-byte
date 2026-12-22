@@ -1,65 +1,71 @@
-export function MiniDashboard() {
+import styles from "./mini-dashboard.module.css";
+
+export function MiniDashboard({
+  variant = "default",
+}: {
+  variant?: "default" | "expanded";
+}) {
   return (
     <div
-      className="dashboard"
+      className={`${styles.dashboard} ${variant === "expanded" ? styles.expanded : ""}`}
       aria-label="Illustration of the NexusOps operations dashboard"
     >
-      <div className="dashboard-sidebar">
-        <div className="dashboard-logo">
-          <span /> NexusOps
+      <div className={styles.sidebar}>
+        <div className={styles.logo}>
+          <span className={styles.logoMark} /> NexusOps
         </div>
-        <div className="dashboard-side-item active">
+        <div className={`${styles.sideItem} ${styles.sideItemActive}`}>
           <span /> Overview
         </div>
-        <div className="dashboard-side-item">
+        <div className={styles.sideItem}>
           <span /> Work queue
         </div>
-        <div className="dashboard-side-item">
+        <div className={styles.sideItem}>
           <span /> Customers
         </div>
-        <div className="dashboard-side-item">
+        <div className={styles.sideItem}>
           <span /> Reports
         </div>
-        <div className="dashboard-side-avatar">AM</div>
+        <div className={styles.avatar}>AM</div>
       </div>
-      <div className="dashboard-content">
-        <div className="dashboard-topbar">
+      <div className={styles.content}>
+        <div className={styles.topbar}>
           <span>Tuesday, 10:42 AM</span>
-          <span className="dashboard-user">
+          <span className={styles.user}>
             Operations team <i />
           </span>
         </div>
-        <div className="dashboard-title-row">
+        <div className={styles.titleRow}>
           <div>
-            <span className="dashboard-overline">WORKSPACE / OVERVIEW</span>
+            <span className={styles.overline}>WORKSPACE / OVERVIEW</span>
             <h3>Good morning, Amina</h3>
           </div>
-          <span className="dashboard-period">This month⌄</span>
+          <span className={styles.period}>This month⌄</span>
         </div>
-        <div className="metric-grid">
-          <div className="metric-card">
+        <div className={styles.metricGrid}>
+          <div className={styles.metricCard}>
             <span>Open requests</span>
             <strong>128</strong>
-            <small className="positive">↓ 12% this week</small>
+            <small className={styles.positive}>↓ 12% this week</small>
           </div>
-          <div className="metric-card">
+          <div className={styles.metricCard}>
             <span>Avg. response time</span>
             <strong>1.8h</strong>
-            <small className="positive">↓ 34 min</small>
+            <small className={styles.positive}>↓ 34 min</small>
           </div>
-          <div className="metric-card">
+          <div className={styles.metricCard}>
             <span>Tasks completed</span>
             <strong>94%</strong>
             <small>On track this month</small>
           </div>
         </div>
-        <div className="dashboard-lower">
-          <div className="chart-card">
-            <div className="chart-title">
+        <div className={styles.lower}>
+          <div className={styles.chart}>
+            <div className={styles.chartTitle}>
               <strong>Request activity</strong>
               <span>Last 7 days</span>
             </div>
-            <div className="chart-bars">
+            <div className={styles.chartBars}>
               <i />
               <i />
               <i />
@@ -73,7 +79,7 @@ export function MiniDashboard() {
               <i />
               <i />
             </div>
-            <div className="chart-labels">
+            <div className={styles.chartLabels}>
               <span>Mon</span>
               <span>Tue</span>
               <span>Wed</span>
@@ -83,20 +89,20 @@ export function MiniDashboard() {
               <span>Sun</span>
             </div>
           </div>
-          <div className="queue-card">
+          <div className={styles.queue}>
             <strong>Needs attention</strong>
             <div>
-              <i className="queue-orange" />
+              <i className={styles.queueOrange} />
               <span>New requests</span>
               <b>08</b>
             </div>
             <div>
-              <i className="queue-blue" />
+              <i className={styles.queueBlue} />
               <span>Waiting for review</span>
               <b>12</b>
             </div>
             <div>
-              <i className="queue-green" />
+              <i className={styles.queueGreen} />
               <span>Ready to close</span>
               <b>06</b>
             </div>
