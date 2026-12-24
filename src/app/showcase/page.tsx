@@ -1,3 +1,3 @@
-import { redirect } from "next/navigation";
+import { permanentRedirect } from "next/navigation";
 
-export default function ShowcasePage() { redirect("/work"); }
+export default function ShowcasePage() { permanentRedirect("/work"); }

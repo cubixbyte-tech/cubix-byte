@@ -17,7 +17,6 @@ export function BrandLink({
       aria-label="CubixByte home"
       onClick={onClick}
     >
-      <span className="brand-mark" aria-hidden="true" />
       <span className="brand-name">
         Cubix<span>Byte</span>
       </span>
