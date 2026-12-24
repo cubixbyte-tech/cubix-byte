@@ -2,6 +2,130 @@
 
 :root {
   color-scheme: light;
+
+  /* =========================================================================
+     Jade & Mineral — Brand Palette Primitives (Phase 01 Foundation)
+     Distribution guideline: 70% ivory/white, 15% mineral, 10% forest, 5% jade
+     ========================================================================= */
+  --palette-jade: #00b87a;
+  --palette-deep-jade: #007a53;
+  --palette-forest: #122b24;
+  --palette-deep-forest: #0c211a;
+  --palette-ivory: #f6f7f1;
+  --palette-mineral: #dde6dc;
+  --palette-white: #ffffff;
+  --palette-slate: #52645b;
+
+  /* =========================================================================
+     Jade & Mineral — Semantic Color Tokens
+     ========================================================================= */
+  --background: var(--palette-ivory);
+  --foreground: var(--palette-forest);
+  --surface: var(--palette-white);
+  --surface-muted: var(--palette-mineral);
+  --surface-inverse: var(--palette-deep-forest);
+  --foreground-inverse: var(--palette-white);
+  --muted-foreground: var(--palette-slate);
+  --primary: var(--palette-deep-jade);
+  --primary-foreground: var(--palette-white);
+  --primary-hover: #006344;
+  --accent: var(--palette-jade);
+  --accent-foreground: var(--palette-deep-forest);
+  --border: var(--palette-mineral);
+  /* Adjusted from suggested #84968A (2.90:1 on Ivory, 2.45:1 on Mineral) to #73867A
+     so control boundaries meet WCAG 1.4.11 3:1 contrast across Ivory (3.60:1),
+     White (3.87:1), and Mineral (3.03:1). */
+  --border-strong: #73867a;
+  --focus-ring: var(--palette-deep-jade);
+  --focus-ring-inverse: var(--palette-jade);
+  --success: #166534;
+  --success-surface: #dcfce7;
+  --warning: #92400e;
+  --warning-surface: #fef3c7;
+  --danger: #b91c1c;
+  --danger-surface: #fee2e2;
+  --info: #1d4ed8;
+  --info-surface: #dbeafe;
+  --disabled-foreground: var(--palette-slate);
+  --disabled-surface: #e5eae3;
+
+  /* =========================================================================
+     Jade & Mineral — Typography Scale (Fluid clamp between 375px and 1440px)
+     ========================================================================= */
+  --type-display-size: clamp(3rem, 1.9437rem + 4.507vw, 6rem);
+  --type-h1-size: clamp(2.5rem, 1.7958rem + 3.0047vw, 4.5rem);
+  --type-h2-size: clamp(2rem, 1.4718rem + 2.2535vw, 3.5rem);
+  --type-h3-size: clamp(1.75rem, 1.4859rem + 1.1268vw, 2.5rem);
+  --type-h4-size: clamp(1.375rem, 1.243rem + 0.5634vw, 1.75rem);
+  --type-h5-size: clamp(1.125rem, 1.037rem + 0.3756vw, 1.375rem);
+  --type-body-large-size: clamp(1.125rem, 1.081rem + 0.1878vw, 1.25rem);
+  --type-body-size: 1rem;
+  --type-body-small-size: 0.875rem;
+  --type-caption-size: 0.75rem;
+  --type-label-size: 0.75rem;
+
+  /* =========================================================================
+     Jade & Mineral — Layout Tokens (Mobile-first: <768px)
+     ========================================================================= */
+  --layout-max-width: 90rem; /* 1440px outer width including padding */
+  --layout-measure: 65ch;
+  --layout-grid-columns: 4;
+  --layout-page-padding: 1.25rem; /* 20px */
+  --layout-grid-gap: 1rem; /* 16px */
+  --layout-section-spacing: 4rem; /* 64px */
+
+  /* =========================================================================
+     Jade & Mineral — Shape, Depth, Blur & Layer Tokens
+     ========================================================================= */
+  --shape-radius-none: 0px;
+  --shape-radius-xs: 0.25rem; /* 4px */
+  --shape-radius-sm: 0.5rem; /* 8px */
+  --shape-radius-md: 0.75rem; /* 12px */
+  --shape-radius-lg: 1rem; /* 16px */
+  --shape-radius-xl: 1.5rem; /* 24px */
+  --shape-radius-2xl: 2rem; /* 32px */
+  --shape-radius-full: 9999px;
+
+  --stroke-default: 1px;
+  --stroke-emphasis: 2px;
+
+  /* Forest-tinted elevation shadows (rgb 18 43 36) */
+  --elevation-xs: 0 1px 2px rgb(18 43 36 / 0.06);
+  --elevation-sm: 0 4px 12px rgb(18 43 36 / 0.08);
+  --elevation-md: 0 12px 32px rgb(18 43 36 / 0.1);
+  --elevation-lg: 0 24px 64px rgb(18 43 36 / 0.14);
+
+  --backdrop-blur-sm: 8px;
+  --backdrop-blur-md: 16px;
+  --backdrop-blur-lg: 24px;
+
+  --layer-base: 0;
+  --layer-raised: 10;
+  --layer-sticky: 30;
+  --layer-dropdown: 40;
+  --layer-overlay: 50;
+  --layer-dialog: 60;
+  --layer-toast: 70;
+  --layer-tooltip: 80;
+  --layer-accessibility: 100;
+
+  /* =========================================================================
+     Jade & Mineral — Motion Tokens
+     ========================================================================= */
+  --motion-duration-instant: 0ms;
+  --motion-duration-fast: 120ms;
+  --motion-duration-normal: 200ms;
+  --motion-duration-moderate: 320ms;
+  --motion-duration-slow: 500ms;
+  --motion-duration-cinematic: 800ms;
+
+  --motion-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --motion-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  /* =========================================================================
+     Legacy Compatibility Variables (Deferred — remove in component migration)
+     ========================================================================= */
   --ink: #0b0f19;
   --ink-soft: #334155;
   --muted: #526179;
@@ -27,17 +151,103 @@
   --ui-line-height: 1.65;
   --button-font-size: 0.8125rem;
   --button-line-height: 1.2;
-  --font-stack:
-    "Avenir Next", Avenir, "Segoe UI", Inter, ui-sans-serif, system-ui,
-    sans-serif;
+  --font-stack: var(--font-inter), "Inter", system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
   --night-deep: #07111f;
   --site-content-width: 80rem;
   --shadow-card-value: 0 16px 42px rgba(15, 23, 42, 0.07);
 }
 
+/* Responsive layout token overrides (tablet 768–1023px, desktop >=1024px) */
+@media (min-width: 48rem) {
+  :root {
+    --layout-grid-columns: 8;
+    --layout-page-padding: 2rem; /* 32px */
+    --layout-grid-gap: 1.25rem; /* 20px */
+    --layout-section-spacing: 6rem; /* 96px */
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --layout-grid-columns: 12;
+    --layout-page-padding: 4rem; /* 64px */
+    --layout-grid-gap: 1.5rem; /* 24px */
+    --layout-section-spacing: 8rem; /* 128px */
+  }
+}
+
 @theme inline {
-  --color-background: var(--paper);
-  --color-foreground: var(--ink);
+  /* Jade & Mineral — Primitive Palette */
+  --color-jade: var(--palette-jade);
+  --color-deep-jade: var(--palette-deep-jade);
+  --color-forest: var(--palette-forest);
+  --color-deep-forest: var(--palette-deep-forest);
+  --color-ivory: var(--palette-ivory);
+  --color-mineral: var(--palette-mineral);
+  --color-slate-mineral: var(--palette-slate);
+
+  /* Jade & Mineral — Semantic Colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-inverse: var(--surface-inverse);
+  --color-foreground-inverse: var(--foreground-inverse);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-focus-ring: var(--focus-ring);
+  --color-focus-ring-inverse: var(--focus-ring-inverse);
+  --color-success: var(--success);
+  --color-success-surface: var(--success-surface);
+  --color-warning: var(--warning);
+  --color-warning-surface: var(--warning-surface);
+  --color-danger: var(--danger);
+  --color-danger-surface: var(--danger-surface);
+  --color-info: var(--info);
+  --color-info-surface: var(--info-surface);
+  --color-disabled-foreground: var(--disabled-foreground);
+  --color-disabled-surface: var(--disabled-surface);
+
+  /* Jade & Mineral — Fonts (from next/font/google CSS variables) */
+  --font-display: var(--font-manrope), "Manrope", system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), "IBM Plex Mono", ui-monospace,
+    SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New",
+    monospace;
+
+  /* Jade & Mineral — Shape, Depth, Blur & Easing */
+  --radius-none: var(--shape-radius-none);
+  --radius-xs: var(--shape-radius-xs);
+  --radius-sm: var(--shape-radius-sm);
+  --radius-md: var(--shape-radius-md);
+  --radius-lg: var(--shape-radius-lg);
+  --radius-xl: var(--shape-radius-xl);
+  --radius-2xl: var(--shape-radius-2xl);
+  --radius-full: var(--shape-radius-full);
+
+  --shadow-xs: var(--elevation-xs);
+  --shadow-sm: var(--elevation-sm);
+  --shadow-md: var(--elevation-md);
+  --shadow-lg: var(--elevation-lg);
+
+  --blur-sm: var(--backdrop-blur-sm);
+  --blur-md: var(--backdrop-blur-md);
+  --blur-lg: var(--backdrop-blur-lg);
+
+  --ease-standard: var(--motion-ease-standard);
+  --ease-enter: var(--motion-ease-enter);
+  --ease-exit: var(--motion-ease-exit);
+
+  /* Legacy Compatibility Theme Aliases (Deferred migration) */
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
   --color-muted: var(--muted);
@@ -55,12 +265,10 @@
   --color-brand-border: var(--blue-border);
   --color-brand-dark: var(--brand-dark);
   --color-ink-hover: var(--ink-hover);
-  --color-success: var(--green);
   --color-success-strong: var(--green-strong);
   --color-success-soft: var(--green-soft);
   --color-muted-on-dark: var(--muted-on-dark);
   --color-night-deep: var(--night-deep);
-  --font-sans: var(--font-stack);
   --text-display: clamp(2.8125rem, 6.2vw, 4.5rem);
   --text-page-title: clamp(2.625rem, 5.2vw, 3.875rem);
   --text-section-title: clamp(2rem, 4vw, 3rem);
@@ -84,6 +292,190 @@
   --radius-control: 0.5625rem;
 }
 
+/* =========================================================================
+   Jade & Mineral — Opt-in Typography Utilities
+   ========================================================================= */
+@utility typography-display {
+  font-family: var(--font-display);
+  font-size: var(--type-display-size);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.05em;
+}
+
+@utility typography-h1 {
+  font-family: var(--font-display);
+  font-size: var(--type-h1-size);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+
+@utility typography-h2 {
+  font-family: var(--font-display);
+  font-size: var(--type-h2-size);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+}
+
+@utility typography-h3 {
+  font-family: var(--font-display);
+  font-size: var(--type-h3-size);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+@utility typography-h4 {
+  font-family: var(--font-display);
+  font-size: var(--type-h4-size);
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+@utility typography-h5 {
+  font-family: var(--font-display);
+  font-size: var(--type-h5-size);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+@utility typography-body-large {
+  font-family: var(--font-sans);
+  font-size: var(--type-body-large-size);
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+
+@utility typography-body {
+  font-family: var(--font-sans);
+  font-size: var(--type-body-size);
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: 0;
+}
+
+@utility typography-body-small {
+  font-family: var(--font-sans);
+  font-size: var(--type-body-small-size);
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+
+@utility typography-caption {
+  font-family: var(--font-sans);
+  font-size: var(--type-caption-size);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+@utility typography-label {
+  font-family: var(--font-mono);
+  font-size: var(--type-label-size);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+}
+
+/* =========================================================================
+   Jade & Mineral — Opt-in Layout, Layer & Motion Utilities
+   ========================================================================= */
+@utility layout-container {
+  width: 100%;
+  max-width: var(--layout-max-width);
+  margin-inline: auto;
+  padding-inline: var(--layout-page-padding);
+}
+
+@utility layout-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--layout-grid-columns), minmax(0, 1fr));
+  gap: var(--layout-grid-gap);
+}
+
+@utility layout-section {
+  padding-block: var(--layout-section-spacing);
+}
+
+@utility layout-measure {
+  max-width: var(--layout-measure);
+}
+
+@utility z-base {
+  z-index: var(--layer-base);
+}
+
+@utility z-raised {
+  z-index: var(--layer-raised);
+}
+
+@utility z-sticky {
+  z-index: var(--layer-sticky);
+}
+
+@utility z-dropdown {
+  z-index: var(--layer-dropdown);
+}
+
+@utility z-overlay {
+  z-index: var(--layer-overlay);
+}
+
+@utility z-dialog {
+  z-index: var(--layer-dialog);
+}
+
+@utility z-toast {
+  z-index: var(--layer-toast);
+}
+
+@utility z-tooltip {
+  z-index: var(--layer-tooltip);
+}
+
+@utility z-accessibility {
+  z-index: var(--layer-accessibility);
+}
+
+@utility duration-instant {
+  transition-duration: var(--motion-duration-instant);
+  animation-duration: var(--motion-duration-instant);
+}
+
+@utility duration-fast {
+  transition-duration: var(--motion-duration-fast);
+  animation-duration: var(--motion-duration-fast);
+}
+
+@utility duration-normal {
+  transition-duration: var(--motion-duration-normal);
+  animation-duration: var(--motion-duration-normal);
+}
+
+@utility duration-moderate {
+  transition-duration: var(--motion-duration-moderate);
+  animation-duration: var(--motion-duration-moderate);
+}
+
+@utility duration-slow {
+  transition-duration: var(--motion-duration-slow);
+  animation-duration: var(--motion-duration-slow);
+}
+
+@utility duration-cinematic {
+  transition-duration: var(--motion-duration-cinematic);
+  animation-duration: var(--motion-duration-cinematic);
+}
+
+/* =========================================================================
+   Legacy Typography Utilities (Deferred migration — preserved as-is)
+   ========================================================================= */
 @utility type-display {
   font-size: var(--text-display);
   font-weight: 650;
@@ -153,17 +545,25 @@
     box-sizing: border-box;
   }
   html {
-    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
     scroll-padding-top: 92px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
   body {
     margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--font-stack);
+    overflow-x: clip;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
     font-size: var(--ui-font-size);
     line-height: var(--ui-line-height);
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
   a {
     color: inherit;
@@ -171,6 +571,7 @@
   }
   button,
   input,
+  select,
   textarea {
     font: inherit;
   }
@@ -178,17 +579,17 @@
   a {
     -webkit-tap-highlight-color: transparent;
   }
-  button:focus-visible,
-  a:focus-visible,
-  input:focus-visible,
-  textarea:focus-visible,
-  summary:focus-visible {
-    outline: 3px solid rgba(37, 99, 235, 0.62);
+  :focus-visible {
+    outline: var(--stroke-emphasis) solid var(--focus-ring);
     outline-offset: 3px;
   }
+  :is([data-surface="inverse"], .surface-inverse, .site-footer)
+    :focus-visible {
+    outline-color: var(--focus-ring-inverse);
+  }
   ::selection {
-    color: #fff;
-    background: #1754e8;
+    color: var(--primary-foreground);
+    background: var(--primary);
   }
   h1,
   h2,
@@ -224,17 +625,18 @@
     line-height: 1.65;
   }
 }
+
 .skip-link {
   position: fixed;
-  z-index: 99;
+  z-index: var(--layer-accessibility);
   left: 16px;
   top: 10px;
   transform: translateY(-160%);
-  border-radius: 8px;
+  border-radius: var(--shape-radius-sm);
   padding: 10px 14px;
-  background: #fff;
-  color: var(--ink);
-  box-shadow: var(--shadow-card);
+  background: var(--surface);
+  color: var(--foreground);
+  box-shadow: var(--elevation-md);
 }
 .skip-link:focus {
   transform: translateY(0);
@@ -599,5 +1001,7 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-delay: 0ms !important;
   }
 }

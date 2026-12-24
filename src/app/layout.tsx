@@ -1,7 +1,30 @@
 import type { Metadata } from "next";
+import { IBM_Plex_Mono, Inter, Manrope } from "next/font/google";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import "./globals.css";
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-manrope",
+  fallback: ["system-ui", "sans-serif"],
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-inter",
+  fallback: ["system-ui", "sans-serif"],
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-ibm-plex-mono",
+  fallback: ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "monospace"],
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://cubixbyte.com"),
@@ -67,7 +90,10 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      className={`${manrope.variable} ${inter.variable} ${ibmPlexMono.variable}`}
+    >
       <body>
         <a className="skip-link" href="#main-content">
           Skip to content
