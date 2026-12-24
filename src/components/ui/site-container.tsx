@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import styles from "./site-container.module.css";
+import { cn } from "@/lib/utils";
 
 export function SiteContainer({
   children,
@@ -9,7 +9,7 @@ export function SiteContainer({
   className?: string;
 }) {
   return (
-    <div className={`${styles.container} ${className}`}>
+    <div className={cn("layout-container", className)}>
       {children}
     </div>
   );

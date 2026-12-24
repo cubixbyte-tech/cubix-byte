@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
-import { BlueprintSprintSection } from "./_components/blueprint-sprint-section";
-import { CommunicationSection } from "./_components/communication-section";
-import { DeliveryTimelineSection } from "./_components/delivery-timeline-section";
-import { ProcessFinalCta } from "./_components/process-final-cta";
-import { ProcessHero } from "./_components/process-hero";
+import { PageShell } from "@/components/shared/page-shell";
 
 export const metadata: Metadata = {
   title: "Our software delivery process",
+  robots: { index: false, follow: false },
   description:
     "A clear, collaborative way to plan, build, launch and improve software—with weekly demos and regular updates throughout.",
   openGraph: {
@@ -18,13 +15,5 @@ export const metadata: Metadata = {
 };
 
 export default function ProcessPage() {
-  return (
-    <main id="main-content">
-      <ProcessHero />
-      <DeliveryTimelineSection />
-      <CommunicationSection />
-      <BlueprintSprintSection />
-      <ProcessFinalCta />
-    </main>
-  );
+  return <PageShell title="Our software delivery process" />;
 }

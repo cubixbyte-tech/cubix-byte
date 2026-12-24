@@ -1,14 +1,9 @@
 import type { Metadata } from "next";
-import { AboutFinalCta } from "./_components/about-final-cta";
-import { AboutHero } from "./_components/about-hero";
-import { EngineeringStandardsSection } from "./_components/engineering-standards-section";
-import { LeadershipSection } from "./_components/leadership-section";
-import { LocationSection } from "./_components/location-section";
-import { MissionSection } from "./_components/mission-section";
-import { ValuesSection } from "./_components/values-section";
+import { PageShell } from "@/components/shared/page-shell";
 
 export const metadata: Metadata = {
   title: "About CubixByte",
+  robots: { index: false, follow: false },
   description:
     "Meet the principles behind CubixByte: useful software, careful engineering and a collaborative team based in Lahore and working globally.",
   openGraph: {
@@ -19,15 +14,5 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
-  return (
-    <main id="main-content">
-      <AboutHero />
-      <MissionSection />
-      <EngineeringStandardsSection />
-      <ValuesSection />
-      <LeadershipSection />
-      <LocationSection />
-      <AboutFinalCta />
-    </main>
-  );
+  return <PageShell title="About CubixByte" />;
 }

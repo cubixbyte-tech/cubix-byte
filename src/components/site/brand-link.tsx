@@ -1,26 +1,20 @@
-"use client";
-
 import Link from "next/link";
 import type { MouseEventHandler } from "react";
 
+/** Typographic lockup used in the approved navigation reference. */
 export function BrandLink({
-  light = false,
   onClick,
 }: {
-  light?: boolean;
   onClick?: MouseEventHandler<HTMLAnchorElement>;
 }) {
   return (
     <Link
-      className={`brand-lockup${light ? " brand-lockup-light" : ""}`}
+      className="inline-flex shrink-0 items-center rounded-sm font-display text-[1.75rem] leading-none font-extrabold tracking-[-0.055em] text-foreground whitespace-nowrap"
       href="/"
       aria-label="CubixByte home"
       onClick={onClick}
     >
-      <span className="brand-mark" aria-hidden="true" />
-      <span className="brand-name">
-        Cubix<span>Byte</span>
-      </span>
+      Cubix<span className="text-primary">Byte</span>
     </Link>
   );
 }

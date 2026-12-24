@@ -9,6 +9,7 @@ export function Button({
   variant = "primary",
   className = "",
   size = "default",
+  type = "button",
   ...props
 }: ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: ButtonVariant;
@@ -17,6 +18,7 @@ export function Button({
   return (
     <button
       className={buttonClassNames(variant, className, size)}
+      type={type}
       {...props}
     />
   );
