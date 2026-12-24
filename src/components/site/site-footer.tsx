@@ -25,7 +25,6 @@ const legal: NavItem[] = [
 export function SiteFooter() {
   return (
     <footer className={styles.footer}>
-      <div aria-hidden="true" className={styles.ctaArtwork} />
       <section className={styles.cta}>
         <SiteContainer>
           <div className={styles.ctaCopy}>
@@ -40,8 +39,9 @@ export function SiteFooter() {
             </ButtonLink>
           </div>
         </SiteContainer>
+        <div aria-hidden="true" className={styles.ctaArtwork} />
       </section>
-      <SiteContainer className={styles.fullWidth}>
+      <SiteContainer>
         <div className={styles.main}>
           <div className={styles.brand}>
             <BrandLink />
