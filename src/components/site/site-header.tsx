@@ -1,74 +1,199 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ButtonLink, SiteContainer } from "@/components/ui";
-import { primaryNavigation } from "@/config/navigation";
+import { primaryNavigation, type NavGroup } from "@/config/navigation";
+import { cn } from "@/lib/utils";
 import { BrandLink } from "./brand-link";
 import { MegaMenu } from "./mega-menu";
+import styles from "./site-header.module.css";
 
-const isCurrent = (pathname: string, href?: string) => Boolean(href && (pathname === href || pathname.startsWith(`${href}/`)));
+// Match the desktop breakpoint in site-header.module.css.
+const desktopQuery = "(min-width: 72rem)";
+
+function isCurrent(pathname: string, href?: string) {
+  return Boolean(href && (pathname === href || pathname.startsWith(`${href}/`)));
+}
+
+function isGroupCurrent(pathname: string, group: NavGroup) {
+  return (
+    isCurrent(pathname, group.href) ||
+    group.items.some((item) => isCurrent(pathname, item.href))
+  );
+}
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const [open, setOpen] = useState<string | null>(null);
-  const [mobile, setMobile] = useState(false);
-  const [mobileGroup, setMobileGroup] = useState<string | null>(null);
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
   const disclosureRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const menuToggleRef = useRef<HTMLButtonElement>(null);
   const headerRef = useRef<HTMLElement>(null);
 
-  const closeAll = (restoreFocus = false) => {
-    setOpen(null);
-    setMobileGroup(null);
-    setMobile(false);
-    if (restoreFocus) requestAnimationFrame(() => menuToggleRef.current?.focus());
-  };
+  function closeAll() {
+    setOpenGroup(null);
+    setMobileOpen(false);
+  }
 
+  // Also close on history navigation where no header link was clicked.
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
-      setOpen(null);
-      setMobileGroup(null);
-      setMobile(false);
+      setOpenGroup(null);
+      setMobileOpen(false);
     });
     return () => cancelAnimationFrame(frame);
   }, [pathname]);
 
   useEffect(() => {
-    const outside = (event: MouseEvent) => {
-      if (headerRef.current && !headerRef.current.contains(event.target as Node)) setOpen(null);
-    };
-    const keyboard = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        const active = open;
-        setOpen(null);
-        setMobileGroup(null);
-        if (mobile) closeAll(true);
-        else if (active) requestAnimationFrame(() => disclosureRefs.current[active]?.focus());
+    const media = window.matchMedia(desktopQuery);
+    function onBreakpointChange() {
+      const active = document.activeElement;
+      if (active instanceof HTMLElement && headerRef.current?.contains(active)) {
+        if (media.matches) {
+          const trigger = openGroup ? disclosureRefs.current[openGroup] : null;
+          (trigger ?? disclosureRefs.current.services)?.focus();
+        } else {
+          menuToggleRef.current?.focus();
+        }
       }
+      setOpenGroup(null);
+      setMobileOpen(false);
+    }
+    function onOutside(event: PointerEvent) {
+      if (event.target instanceof Node && !headerRef.current?.contains(event.target)) {
+        setOpenGroup(null);
+        setMobileOpen(false);
+      }
+    }
+    function onEscape(event: KeyboardEvent) {
+      if (event.key !== "Escape" || (!openGroup && !mobileOpen)) return;
+      event.preventDefault();
+      if (mobileOpen) {
+        menuToggleRef.current?.focus();
+        setMobileOpen(false);
+      } else if (openGroup) {
+        disclosureRefs.current[openGroup]?.focus();
+      }
+      setOpenGroup(null);
+    }
+
+    media.addEventListener("change", onBreakpointChange);
+    document.addEventListener("pointerdown", onOutside);
+    document.addEventListener("keydown", onEscape);
+    return () => {
+      media.removeEventListener("change", onBreakpointChange);
+      document.removeEventListener("pointerdown", onOutside);
+      document.removeEventListener("keydown", onEscape);
     };
-    document.addEventListener("mousedown", outside);
-    document.addEventListener("keydown", keyboard);
-    return () => { document.removeEventListener("mousedown", outside); document.removeEventListener("keydown", keyboard); };
-  }, [mobile, open]);
+  }, [openGroup, mobileOpen]);
 
   return (
-    <header className="site-header" ref={headerRef}>
-      <SiteContainer className="nav-wrap">
-        <BrandLink onClick={() => closeAll()} />
-        <button ref={menuToggleRef} className="menu-toggle" type="button" aria-label={mobile ? "Close menu" : "Open menu"} aria-expanded={mobile} aria-controls="primary-navigation" onClick={() => mobile ? closeAll(true) : setMobile(true)}>{mobile ? <X size={21} /> : <Menu size={21} />}</button>
-        <nav id="primary-navigation" className={`primary-nav${mobile ? " is-open" : ""}`} aria-label="Main navigation">
-          {primaryNavigation.map((item) => item.items.length ? (
-            <div className={`nav-group${isCurrent(pathname, item.href) ? " is-active" : ""}`} key={item.id}>
-              <button ref={(element) => { disclosureRefs.current[item.id] = element; }} type="button" className="nav-disclosure" aria-expanded={mobile ? mobileGroup === item.id : open === item.id} aria-controls={`${item.id}-menu`} aria-current={isCurrent(pathname, item.href) ? "page" : undefined} onClick={() => mobile ? setMobileGroup(mobileGroup === item.id ? null : item.id) : setOpen(open === item.id ? null : item.id)}>{item.label}<ChevronDown size={14} aria-hidden="true" /></button>
-              {((mobile && mobileGroup === item.id) || (!mobile && open === item.id)) && <MegaMenu group={item} onNavigate={() => closeAll()} />}
-            </div>
-          ) : <Link className={isCurrent(pathname, item.href) ? "is-active" : undefined} key={item.id} href={item.href!} aria-current={pathname === item.href ? "page" : undefined} onClick={() => closeAll()}>{item.label}</Link>)}
-          <ButtonLink className="nav-mobile-cta" href="/contact" variant="primary" onClick={() => closeAll()}>Start a project</ButtonLink>
+    <header
+      className={styles.header}
+      ref={headerRef}
+      onBlur={(event) => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+          closeAll();
+        }
+      }}
+    >
+      <SiteContainer className={styles.wrap}>
+        <BrandLink onClick={closeAll} />
+        <button
+          ref={menuToggleRef}
+          className={styles.toggle}
+          type="button"
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileOpen}
+          aria-controls="primary-navigation"
+          onClick={() => {
+            if (mobileOpen) {
+              closeAll();
+            } else {
+              setMobileOpen(true);
+            }
+          }}
+        >
+          {mobileOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
+        </button>
+        <nav
+          id="primary-navigation"
+          className={cn(styles.navigation, mobileOpen && styles.mobileOpen)}
+          aria-label="Main navigation"
+        >
+          {primaryNavigation.map((item) => {
+            const active = isGroupCurrent(pathname, item);
+            const expanded = openGroup === item.id;
+            return item.items.length ? (
+              <div
+                className={cn(styles.group, item.id === "company" && styles.companyGroup)}
+                key={item.id}
+                onBlur={(event) => {
+                  if (
+                    !mobileOpen &&
+                    expanded &&
+                    event.relatedTarget &&
+                    !event.currentTarget.contains(event.relatedTarget)
+                  ) {
+                    setOpenGroup(null);
+                  }
+                }}
+              >
+                <button
+                  ref={(element) => { disclosureRefs.current[item.id] = element; }}
+                  type="button"
+                  className={cn(styles.navItem, active && styles.active)}
+                  aria-expanded={expanded}
+                  aria-controls={`${item.id}-menu`}
+                  onClick={() => setOpenGroup(expanded ? null : item.id)}
+                >
+                  {item.label}
+                  <ChevronDown className={styles.chevron} size={16} aria-hidden="true" />
+                </button>
+                <MegaMenu
+                  group={item}
+                  pathname={pathname}
+                  expanded={expanded}
+                  onNavigate={() => {
+                    // Keep focus on a visible control when a same-page link closes the disclosure.
+                    if (mobileOpen) menuToggleRef.current?.focus();
+                    else disclosureRefs.current[item.id]?.focus();
+                    closeAll();
+                  }}
+                />
+              </div>
+            ) : (
+              <Link
+                className={cn(styles.navItem, active && styles.active)}
+                key={item.id}
+                href={item.href!}
+                aria-current={pathname === item.href ? "page" : undefined}
+                onNavigate={() => {
+                  if (mobileOpen) menuToggleRef.current?.focus();
+                  closeAll();
+                }}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+          <ButtonLink
+            className={styles.mobileCta}
+            href="/contact"
+            onClick={() => {
+              menuToggleRef.current?.focus();
+              closeAll();
+            }}
+          >
+            Start a project <ArrowUpRight size={16} aria-hidden="true" />
+          </ButtonLink>
         </nav>
-        <ButtonLink className="nav-desktop-cta" href="/contact" variant="primary">Start a project</ButtonLink>
+        <ButtonLink className={styles.desktopCta} href="/contact" onClick={closeAll}>
+          Start a project <ArrowUpRight size={16} aria-hidden="true" />
+        </ButtonLink>
       </SiteContainer>
     </header>
   );

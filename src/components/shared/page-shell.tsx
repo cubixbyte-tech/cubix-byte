@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 import { SiteContainer } from "@/components/ui";
 
-export function PageShell({ title, children }: { title: string; children?: ReactNode }) {
+export function PageShell({ title, children }: { title: ReactNode; children?: ReactNode }) {
   return (
-    <main id="main-content">
+    <main id="main-content" tabIndex={-1}>
       <SiteContainer className="layout-section">
         <p className="typography-label mb-4 text-muted-foreground">CUBIXBYTE</p>
         <h1 className="typography-h1 mb-6 text-foreground">{title}</h1>

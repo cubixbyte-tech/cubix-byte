@@ -1,26 +1,118 @@
 import Link from "next/link";
-import type { NavGroup } from "@/config/navigation";
+import {
+  ArrowUpRight,
+  ChartNoAxesColumnIncreasing,
+  Cloud,
+  CodeXml,
+  Cpu,
+  Layers3,
+  UsersRound,
+  type LucideIcon,
+} from "lucide-react";
+import type { NavGroup, NavItem } from "@/config/navigation";
+import { cn } from "@/lib/utils";
+import styles from "./site-header.module.css";
 
-export function MegaMenu({ group, onNavigate }: { group: NavGroup; onNavigate: () => void }) {
-  const categories = group.categories ?? [{ label: "Explore", items: group.items }];
+const categoryIcons: Record<string, LucideIcon> = {
+  "Software Engineering": CodeXml,
+  "AI & Automation": Cpu,
+  "Cloud, Security & Strategy": Cloud,
+  "Product & Experience": Layers3,
+  "Engineering Delivery": UsersRound,
+  "Digital Growth": ChartNoAxesColumnIncreasing,
+};
+
+const descriptions: Record<string, string> = {
+  services: "Find the right expertise for your next project.",
+  industries: "Explore digital capabilities for your industry.",
+  solutions: "Discover platforms built around real business needs.",
+};
+
+export function MegaMenu({
+  group,
+  pathname,
+  expanded,
+  onNavigate,
+}: {
+  group: NavGroup;
+  pathname: string;
+  expanded: boolean;
+  onNavigate: () => void;
+}) {
+  const currentItem = group.items.find((item) => item.href === pathname);
+
+  function renderLink(item: NavItem) {
+    return (
+      <li key={item.label}>
+        <Link
+          href={item.href}
+          className={styles.menuLink}
+          aria-current={item === currentItem ? "page" : undefined}
+          onNavigate={onNavigate}
+        >
+          {item.label}
+        </Link>
+      </li>
+    );
+  }
+
   return (
-    <div className={`mega-menu mega-menu-${group.id}`} id={`${group.id}-menu`} role="region" aria-label={`${group.label} menu`}>
-      <div className="mega-intro">
-        <p className="typography-label text-muted-foreground">EXPLORE</p>
-        <h2>{group.label}</h2>
-        <p>Explore practical capabilities and focused solutions for growing teams.</p>
-        {group.href && <Link href={group.href} onClick={onNavigate}>Explore all {group.label.toLowerCase()} <span aria-hidden="true">↗</span></Link>}
-      </div>
-      <div className="mega-categories">
-        {categories.map((category) => (
-          <section key={category.label} className="mega-category">
-            <h3>{category.label}</h3>
-            <div className="mega-links">
-              {category.items.map((item) => <Link key={`${item.label}-${item.href}`} href={item.href} onClick={onNavigate}>{item.label}</Link>)}
-            </div>
-          </section>
-        ))}
-      </div>
+    <div
+      className={cn(
+        styles.panel,
+        group.categories ? styles.servicesPanel : styles.compactPanel,
+        group.id === "company" && styles.companyPanel,
+      )}
+      id={`${group.id}-menu`}
+      aria-label={`${group.label} menu`}
+      role="region"
+      hidden={!expanded}
+    >
+      {group.href && (
+        <div className={styles.intro}>
+          <div className={styles.introCopy}>
+            <p className="typography-label text-muted-foreground">Explore</p>
+            <h2 className="typography-h4 mt-2">{group.label}</h2>
+            <p className="typography-body mt-3 text-muted-foreground">
+              {descriptions[group.id]}
+            </p>
+            <Link
+              href={group.href}
+              className={styles.overviewLink}
+              aria-current={pathname === group.href ? "page" : undefined}
+              onNavigate={onNavigate}
+            >
+              Explore all {group.label.toLowerCase()}
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+          <div className={styles.introArtwork} aria-hidden="true" />
+        </div>
+      )}
+      {group.categories ? (
+        <div className={styles.categories}>
+          {group.categories.map((category) => {
+            const Icon = categoryIcons[category.label];
+            return (
+              <section key={category.label} className={styles.category}>
+                <h3 className={styles.categoryHeading}>
+                  {Icon && (
+                    <span className={styles.categoryIcon}>
+                      <Icon size={20} strokeWidth={1.75} aria-hidden="true" />
+                    </span>
+                  )}
+                  {category.label}
+                </h3>
+                <ul className={styles.menuLinks}>
+                  {category.items.map(renderLink)}
+                </ul>
+              </section>
+            );
+          })}
+        </div>
+      ) : (
+        <ul className={styles.flatLinks}>{group.items.map(renderLink)}</ul>
+      )}
     </div>
   );
 }
