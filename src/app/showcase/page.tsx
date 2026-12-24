@@ -1,13 +1,9 @@
 import type { Metadata } from "next";
-import { MobileShowcaseSection } from "./_components/mobile-showcase-section";
-import { OperationsSection } from "./_components/operations-section";
-import { PrinciplesSection } from "./_components/principles-section";
-import { ShowcaseFinalCta } from "./_components/showcase-final-cta";
-import { ShowcaseHero } from "./_components/showcase-hero";
-import { UpcomingWorkSection } from "./_components/upcoming-work-section";
+import { PageShell } from "@/components/shared/page-shell";
 
 export const metadata: Metadata = {
   title: "NexusOps product walkthrough",
+  robots: { index: false, follow: false },
   description:
     "Explore the NexusOps concept: an operations workspace for requests, teams, useful AI assistance and clear access controls.",
   openGraph: {
@@ -19,14 +15,5 @@ export const metadata: Metadata = {
 };
 
 export default function ShowcasePage() {
-  return (
-    <main id="main-content">
-      <ShowcaseHero />
-      <OperationsSection />
-      <PrinciplesSection />
-      <MobileShowcaseSection />
-      <UpcomingWorkSection />
-      <ShowcaseFinalCta />
-    </main>
-  );
+  return <PageShell title="NexusOps product walkthrough" />;
 }

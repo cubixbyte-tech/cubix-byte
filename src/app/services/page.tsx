@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
-import { serviceSchema } from "./data";
-import { ServiceOfferingsSection } from "./_components/service-offerings-section";
-import { ServicesHero } from "./_components/services-hero";
-import { ServicesPromiseSection } from "./_components/services-promise-section";
+import { PageShell } from "@/components/shared/page-shell";
 
 export const metadata: Metadata = {
   title: "Software development services",
+  robots: { index: false, follow: false },
   description:
     "From product discovery to custom software, AI automation and mobile apps, get the right-sized team to solve your business problem.",
   openGraph: {
@@ -17,15 +15,5 @@ export const metadata: Metadata = {
 };
 
 export default function ServicesPage() {
-  return (
-    <main id="main-content">
-      <ServicesHero />
-      <ServiceOfferingsSection />
-      <ServicesPromiseSection />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
-      />
-    </main>
-  );
+  return <PageShell title="Software development services" />;
 }
