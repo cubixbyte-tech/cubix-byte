@@ -27,6 +27,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: false },
   metadataBase: new URL("https://cubixbyte.com"),
   title: {
     default: "CubixByte | Software built around your business",

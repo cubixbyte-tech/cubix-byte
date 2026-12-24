@@ -1,70 +1,9 @@
 "use client";
-
 import Link from "next/link";
-import { useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Menu, X, ChevronDown } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { ButtonLink, SiteContainer } from "@/components/ui";
+import { primaryNavigation } from "@/config/navigation";
 import { BrandLink } from "./brand-link";
-
-const links = [
-  { href: "/services", label: "Services" },
-  { href: "/showcase", label: "Showcase" },
-  { href: "/process", label: "How we work" },
-  { href: "/about", label: "About" },
-];
-
-export function SiteHeader() {
-  const [open, setOpen] = useState(false);
-
-  return (
-    <header className="site-header">
-      <SiteContainer className="nav-wrap">
-        <BrandLink onClick={() => setOpen(false)} />
-        <nav
-          id="primary-navigation"
-          className={`primary-nav${open ? " is-open" : ""}`}
-          aria-label="Main navigation"
-        >
-          {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={() => setOpen(false)}
-            >
-              {link.label}
-            </Link>
-          ))}
-          <ButtonLink
-            className="nav-mobile-cta"
-            href="/contact"
-            size="small"
-            variant="dark"
-            onClick={() => setOpen(false)}
-          >
-            Request a Private Consultation{" "}
-            <ArrowUpRight size={16} aria-hidden="true" />
-          </ButtonLink>
-        </nav>
-        <ButtonLink
-          className="nav-desktop-cta"
-          href="/contact"
-          size="small"
-          variant="dark"
-        >
-          Request a Private Consultation{" "}
-          <ArrowUpRight size={16} aria-hidden="true" />
-        </ButtonLink>
-        <button
-          className="menu-toggle"
-          type="button"
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          aria-controls="primary-navigation"
-          onClick={() => setOpen((value) => !value)}
-        >
-          {open ? <X size={21} /> : <Menu size={21} />}
-        </button>
-      </SiteContainer>
-    </header>
-  );
-}
+import { MegaMenu } from "./mega-menu";
+export function SiteHeader() { const [open, setOpen] = useState<string | null>(null); const [mobile, setMobile] = useState(false); const ref = useRef<HTMLElement>(null); const close = () => { setOpen(null); setMobile(false); }; useEffect(() => { const outside = (event: MouseEvent) => { if (ref.current && !ref.current.contains(event.target as Node)) setOpen(null); }; const escape = (event: KeyboardEvent) => { if (event.key === "Escape") close(); }; document.addEventListener("mousedown", outside); document.addEventListener("keydown", escape); return () => { document.removeEventListener("mousedown", outside); document.removeEventListener("keydown", escape); }; }, []); return <header className="site-header" ref={ref}><SiteContainer className="nav-wrap"><BrandLink onClick={close} /><button className="menu-toggle" type="button" aria-label={mobile ? "Close menu" : "Open menu"} aria-expanded={mobile} aria-controls="primary-navigation" onClick={() => setMobile((v) => !v)}>{mobile ? <X size={21} /> : <Menu size={21} />}</button><nav id="primary-navigation" className={`primary-nav${mobile ? " is-open" : ""}`} aria-label="Main navigation">{primaryNavigation.map((item) => item.items.length ? <div className="nav-group" key={item.id}><button type="button" className="nav-disclosure" aria-expanded={open === item.id} aria-controls={`${item.id}-menu`} onClick={() => setOpen(open === item.id ? null : item.id)}>{item.label}<ChevronDown size={14} aria-hidden="true" /></button>{open === item.id && <MegaMenu group={item} onNavigate={close} />}</div> : <Link key={item.id} href={item.href!} onClick={close}>{item.label}</Link>)}<ButtonLink className="nav-mobile-cta" href="/contact" variant="primary" onClick={close}>Start a project</ButtonLink></nav><ButtonLink className="nav-desktop-cta" href="/contact" variant="primary">Start a project</ButtonLink></SiteContainer></header>; }
