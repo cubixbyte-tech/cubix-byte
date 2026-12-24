@@ -1,7 +1,22 @@
 .footer {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
   background: var(--background);
   color: var(--foreground);
   border-top: var(--stroke-default) solid var(--border);
+}
+
+.footer::after {
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 42%;
+  background: radial-gradient(ellipse 70% 100% at 78% 100%, color-mix(in srgb, var(--primary) 12%, transparent), transparent 68%);
+  content: "";
+  pointer-events: none;
 }
 
 .cta {
@@ -20,7 +35,19 @@
 
 .ctaCopy > p:first-child { text-transform: uppercase; }
 .ctaCopy > p:not(:first-child) { max-width: 36rem; }
-.ctaArtwork { display: none; }
+.ctaArtwork {
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 0 auto;
+  width: 46%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 105% 120% at 110% 145%, var(--primary-hover) 0 47%, transparent 47.5%),
+    radial-gradient(ellipse 120% 120% at 100% 140%, color-mix(in srgb, var(--primary) 50%, var(--surface-muted)) 0 70%, transparent 70.5%),
+    radial-gradient(ellipse 125% 130% at 95% 140%, var(--surface-muted) 0 90%, transparent 90.5%);
+  opacity: 0.85;
+  mask-image: linear-gradient(to right, transparent, black 25%);
+}
 
 .main {
   display: grid;
@@ -112,8 +139,10 @@
 }
 
 .wordmark {
+  width: 100%;
+  max-width: 100%;
   color: var(--foreground);
-  font: 800 20.5cqi/1.05 var(--font-display-stack);
+  font: 800 clamp(3.25rem, 15vw, 12rem)/0.95 var(--font-display-stack);
   letter-spacing: -0.055em;
   white-space: nowrap;
   user-select: none;
@@ -134,21 +163,6 @@
   .cta { padding-block: 4.5rem; }
 
   .ctaCopy { max-width: 70%; }
-
-  .ctaArtwork {
-    display: block;
-    position: absolute;
-    z-index: 0;
-    inset: 0 0 0 auto;
-    width: 46%;
-    background:
-      radial-gradient(ellipse 105% 120% at 110% 145%, var(--primary-hover) 0 47%, transparent 47.5%),
-      radial-gradient(ellipse 120% 120% at 100% 140%, color-mix(in srgb, var(--primary) 50%, var(--surface-muted)) 0 70%, transparent 70.5%),
-      radial-gradient(ellipse 125% 130% at 95% 140%, var(--surface-muted) 0 90%, transparent 90.5%);
-    opacity: 0.85;
-    pointer-events: none;
-    mask-image: linear-gradient(to right, transparent, black 25%);
-  }
 
   .main {
     grid-template-columns: 1.2fr 1.1fr 1fr 0.95fr 1.15fr;

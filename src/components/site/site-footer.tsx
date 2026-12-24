@@ -25,8 +25,8 @@ const legal: NavItem[] = [
 export function SiteFooter() {
   return (
     <footer className={styles.footer}>
-      <SiteContainer>
-        <section className={styles.cta}>
+      <section className={styles.cta}>
+        <SiteContainer>
           <div className={styles.ctaCopy}>
             <Eyebrow>Start with clarity</Eyebrow>
             <h2 className="typography-h2">Your next idea starts here.</h2>
@@ -38,9 +38,10 @@ export function SiteFooter() {
               Start a project <ArrowUpRight size={16} aria-hidden="true" />
             </ButtonLink>
           </div>
-          <div aria-hidden="true" className={styles.ctaArtwork} />
-        </section>
-
+        </SiteContainer>
+        <div aria-hidden="true" className={styles.ctaArtwork} />
+      </section>
+      <SiteContainer>
         <div className={styles.main}>
           <div className={styles.brand}>
             <BrandLink />
