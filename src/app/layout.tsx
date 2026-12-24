@@ -93,9 +93,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${manrope.variable} ${inter.variable} ${ibmPlexMono.variable}`}
     >
-      <body data-scroll-behavior="smooth">
+      <body>
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
