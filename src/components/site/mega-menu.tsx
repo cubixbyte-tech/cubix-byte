@@ -4,7 +4,7 @@ import type { NavGroup } from "@/config/navigation";
 export function MegaMenu({ group, onNavigate }: { group: NavGroup; onNavigate: () => void }) {
   const categories = group.categories ?? [{ label: "Explore", items: group.items }];
   return (
-    <div className="mega-menu" id={`${group.id}-menu`} role="region" aria-label={`${group.label} menu`}>
+    <div className={`mega-menu mega-menu-${group.id}`} id={`${group.id}-menu`} role="region" aria-label={`${group.label} menu`}>
       <div className="mega-intro">
         <p className="typography-label text-muted-foreground">EXPLORE</p>
         <h2>{group.label}</h2>

@@ -95,7 +95,7 @@ export default function RootLayout({
       lang="en"
       className={`${manrope.variable} ${inter.variable} ${ibmPlexMono.variable}`}
     >
-      <body>
+      <body data-scroll-behavior="smooth">
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
