@@ -1,23 +1,25 @@
+import { cn } from "@/lib/utils";
+
 export type ButtonVariant = "primary" | "outline" | "light" | "dark" | "quiet";
 export type ButtonSize = "default" | "small" | "compact";
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    "border-transparent bg-brand text-white shadow-button hover:bg-brand-hover hover:shadow-button-hover",
+    "rounded-full border-transparent bg-primary text-primary-foreground hover:bg-primary-hover",
   outline:
-    "border-line-strong bg-white text-ink hover:border-line-hover hover:bg-brand-wash",
+    "rounded-full border-border-strong bg-surface text-foreground hover:bg-surface-muted",
   light:
-    "border-white/20 bg-white text-ink hover:bg-brand-soft",
+    "rounded-full border-border-strong bg-surface text-foreground hover:bg-surface-muted",
   dark:
-    "border-transparent bg-ink text-white hover:bg-ink-hover",
+    "rounded-full border-transparent bg-deep-forest text-foreground-inverse hover:bg-forest",
   quiet:
-    "border-line bg-white text-muted hover:bg-wash",
+    "rounded-full border-transparent bg-transparent text-foreground hover:bg-surface-muted",
 };
 
 const sizes: Record<ButtonSize, string> = {
-  default: "min-h-12 px-5 py-3 text-button",
-  small: "min-h-11 px-4 py-0 text-xs",
-  compact: "min-h-[45px] px-5 py-0 text-button",
+  default: "min-h-11 px-5 py-2.5 text-sm font-semibold",
+  small: "min-h-9 px-4 py-2 text-xs font-semibold",
+  compact: "min-h-11 px-5 py-2.5 text-sm font-semibold",
 };
 
 export function buttonClassNames(
@@ -25,5 +27,10 @@ export function buttonClassNames(
   className = "",
   size: ButtonSize = "default",
 ) {
-  return `inline-flex items-center justify-center gap-2 rounded-control border text-center transition duration-200 hover:-translate-y-px disabled:pointer-events-none disabled:opacity-60 ${sizes[size]} ${variants[variant]} ${className}`;
+  return cn(
+    "inline-flex items-center justify-center gap-2 border text-center font-sans transition-colors duration-normal ease-standard focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:cursor-not-allowed disabled:opacity-60",
+    sizes[size],
+    variants[variant],
+    className,
+  );
 }
