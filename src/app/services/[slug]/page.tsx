@@ -1,47 +1,75 @@
-import { shellMetadata } from "@/lib/shell-metadata";
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { PageShell } from "@/components/shared/page-shell";
-import { services } from "@/config/navigation";
+import { servicePages } from "@/components/pages/service-detail/content";
+import {
+  ServiceDetailHero,
+  ServiceDetailProblem,
+  ServiceDetailCapabilities,
+  ServiceDetailProcess,
+  ServiceDetailUseCases,
+  ServiceDetailTechnology,
+  ServiceDetailRelatedWork,
+  ServiceDetailFaq,
+  serviceDetailCta,
+} from "@/components/pages/service-detail";
 
 export const ensureStatic = "navigation";
 
 type Props = { params: Promise<{ slug: string }> };
 
-const groupedTitles: Record<string, string> = {
-  "engineering-teams": "Dedicated Development Teams & Staff Augmentation",
-  "digital-marketing": "Digital Marketing & SEO",
-};
-
-const serviceSlugs = [...new Set(services.map((item) => item.href.split("/").pop()!))];
-
 export function generateStaticParams() {
-  return serviceSlugs.map((slug) => ({ slug }));
+  return Array.from(servicePages.keys(), (slug) => ({ slug }));
 }
 
-function getTitle(slug: string) {
-  const item = services.find((entry) => entry.href === `/services/${slug}`);
-  return item ? groupedTitles[slug] ?? item.label : undefined;
-}
-
-export async function generateMetadata({ params }: Props) {
+async function getService(params: Props["params"]) {
   const { slug } = await params;
-  return shellMetadata(getTitle(slug), `/services/${slug}`);
+  return servicePages.get(slug) ?? notFound();
 }
 
-async function ServiceTitle({ params }: Props) {
-  const { slug } = await params;
-  const title = getTitle(slug);
-  if (!title) notFound();
-  return title;
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { title, description, href } = await getService(params);
+  return {
+    title,
+    description,
+    alternates: { canonical: href },
+    robots: { index: false, follow: false },
+    openGraph: {
+      title: title + " | CubixByte",
+      description,
+      url: href,
+      images: ["/brand/social/og-image.png"],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: ["/brand/social/twitter-image.png"],
+    },
+  };
+}
+
+async function ServiceContent({ params }: Props) {
+  const service = await getService(params);
+  return (
+    <PageShell artwork="subtle" cta={serviceDetailCta(service)}>
+      <ServiceDetailHero service={service} />
+      <ServiceDetailProblem service={service} />
+      <ServiceDetailCapabilities service={service} />
+      <ServiceDetailProcess service={service} />
+      <ServiceDetailUseCases service={service} />
+      <ServiceDetailTechnology service={service} />
+      <ServiceDetailRelatedWork service={service} />
+      <ServiceDetailFaq service={service} />
+    </PageShell>
+  );
 }
 
 export default function ServicePage({ params }: Props) {
   return (
-    <PageShell title={
-      <Suspense fallback="Services">
-        <ServiceTitle params={params} />
-      </Suspense>
-    } />
+    <Suspense fallback={null}>
+      <ServiceContent params={params} />
+    </Suspense>
   );
 }

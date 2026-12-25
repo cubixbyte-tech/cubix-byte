@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SelectedCollaborations } from "@/components/shared/selected-collaborations";
 import { PageShell } from "@/components/shared/page-shell";
 import {
   HomeHero,
@@ -6,7 +7,6 @@ import {
   HomeOperatingIdea,
   HomeCapabilities,
   HomeSolutions,
-  HomeCollaborations,
   HomeIndustries,
   HomeProcess,
   HomeWorkProof,
@@ -45,7 +45,7 @@ export default function HomePage() {
         <HomeOperatingIdea />
         <HomeCapabilities />
         <HomeSolutions />
-        <HomeCollaborations />
+        <SelectedCollaborations />
         <HomeIndustries />
         <HomeProcess />
         <HomeWorkProof />

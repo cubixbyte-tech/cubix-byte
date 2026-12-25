@@ -1,12 +1,3 @@
-export const collaborations = [
-  "Taskly",
-  "Unblok",
-  "Seyloq",
-  "Relevyn",
-  "Keza Logistics",
-  "Lumumba Logistics",
-] as const;
-
 export const homeCta = {
   eyebrow: "Start with the real challenge",
   title: "What would you change if your systems could keep up?",
