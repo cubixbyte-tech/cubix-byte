@@ -63,7 +63,6 @@ export const metadata: Metadata = {
     icon: [
       { url: "/brand/favicon/favicon.svg", type: "image/svg+xml" },
       { url: "/brand/favicon/favicon.ico" },
-      { url: "/brand/favicon/favicon.svg", type: "image/svg+xml" },
       { url: "/brand/png/icon-192.png", sizes: "192x192", type: "image/png" },
       { url: "/brand/png/icon-512.png", sizes: "512x512", type: "image/png" },
     ],

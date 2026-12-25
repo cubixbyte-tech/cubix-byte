@@ -21,7 +21,7 @@ export function HomeProcess() {
           </li>
         ))}
       </ol>
-      <TextLink href="/process">Our delivery process</TextLink>
+      <TextLink href="/company#process">Our delivery process</TextLink>
     </section>
   );
 }

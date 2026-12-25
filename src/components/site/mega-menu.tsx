@@ -61,7 +61,6 @@ export function MegaMenu({
       className={cn(
         styles.panel,
         group.categories ? styles.servicesPanel : styles.compactPanel,
-        group.id === "company" && styles.companyPanel,
       )}
       id={`${group.id}-menu`}
       aria-label={`${group.label} menu`}

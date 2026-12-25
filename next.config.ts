@@ -1,7 +1,14 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async redirects() {
+    return [
+      { source: "/about", destination: "/company", permanent: true },
+      { source: "/about/leadership", destination: "/company#leadership", permanent: true },
+      { source: "/about/global-presence", destination: "/company#global-presence", permanent: true },
+      { source: "/process", destination: "/company#process", permanent: true },
+    ];
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

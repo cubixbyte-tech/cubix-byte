@@ -1,3 +1,4 @@
+import { shellMetadata } from "@/lib/shell-metadata";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { PageShell } from "@/components/shared/page-shell";
@@ -25,7 +26,7 @@ function getTitle(slug: string) {
 
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
-  return { title: getTitle(slug) ?? "Service", robots: { index: false, follow: false } };
+  return shellMetadata(getTitle(slug), `/services/${slug}`);
 }
 
 async function ServiceTitle({ params }: Props) {

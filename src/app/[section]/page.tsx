@@ -1,3 +1,4 @@
+import { shellMetadata } from "@/lib/shell-metadata";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { PageShell } from "@/components/shared/page-shell";
@@ -28,12 +29,7 @@ function getTitle(section: string) {
 
 export async function generateMetadata({ params }: Props) {
   const { section } = await params;
-  const title = getTitle(section) ?? "Page";
-  return {
-    title,
-    robots: { index: false, follow: false },
-    openGraph: { title: `${title} | CubixByte` },
-  };
+  return shellMetadata(getTitle(section), `/${section}`);
 }
 
 async function SectionTitle({ params }: Props) {
