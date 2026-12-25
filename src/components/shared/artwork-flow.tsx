@@ -81,6 +81,55 @@ export function ArtworkFlow({ artwork }: { artwork: Artwork }) {
           </g>
         </svg>
       )}
+      {flow.continuous && (
+        <svg
+          className={styles.compact}
+          data-variant={flow.variant}
+          focusable="false"
+        >
+          <defs>
+            {/* Fixed-height turns keep folds proportional as page content grows. */}
+            <pattern
+              id="compact-ribbon"
+              patternUnits="userSpaceOnUse"
+              width="100%"
+              height="1120"
+              viewBox="0 0 400 1400"
+              preserveAspectRatio="none"
+            >
+              <path
+                fill="url(#ribbon-fold)"
+                d="M130 0 C130 250 356 370 200 650 S130 1110 130 1400 H270 C270 1110 40 990 250 720 S270 250 270 0Z"
+              />
+              <path
+                fill="url(#ribbon-silk)"
+                d="M195 0 C195 260 410 400 244 700 S195 1150 195 1400 H330 C330 1150 65 905 270 670 S330 260 330 0Z"
+              />
+              <path
+                fill="url(#ribbon-fold)"
+                d="M240 0 C240 235 48 390 230 680 S240 1180 240 1400 H305 C305 1180 424 965 261 680 S305 235 305 0Z"
+              />
+              <g fill="none" strokeLinecap="round">
+                <path
+                  id="compact-jade"
+                  stroke="var(--primary)"
+                  vectorEffect="non-scaling-stroke"
+                  d="M255 0 C255 250 462 370 245 720 S255 1150 255 1400"
+                />
+                <path
+                  id="compact-ivory"
+                  stroke="var(--background)"
+                  vectorEffect="non-scaling-stroke"
+                  d="M215 0 C215 280 90 420 248 700 S215 1120 215 1400"
+                />
+                <use href="#compact-jade" className={styles.nodes} strokeDasharray="0 310 0 265 0 330 0 600" />
+                <use href="#compact-ivory" className={styles.nodes} strokeDasharray="0 178 0 370 0 245 0 720" />
+              </g>
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#compact-ribbon)" />
+        </svg>
+     )}
       {flow.segments.map(
         (
           { asset, position, opacity = 0.3, scale = 1, mobile, tablet },

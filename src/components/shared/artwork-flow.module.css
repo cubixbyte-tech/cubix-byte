@@ -9,7 +9,8 @@
   right: clamp(0.375rem, 2vw, 2.5rem);
 }
 
-.connector {
+.connector,
+.compact {
   position: absolute;
   z-index: var(--layer-base);
   bottom: 0;
@@ -23,7 +24,8 @@
   mask-composite: intersect;
 }
 
-.connector[data-variant="subtle"] {
+.connector[data-variant="subtle"],
+.compact[data-variant="subtle"] {
   opacity: 0.3;
 }
 
@@ -111,14 +113,43 @@
   }
 }
 
+.compact {
+  display: none;
+}
+
 @media (width < 64rem) {
   .connector {
-    width: 24vw;
-    opacity: 0.45;
+    /* Retain the shared gradient definitions for the compact SVG. */
+    width: 0;
+    height: 0;
   }
+
+  .compact {
+    display: block;
+  }
+
+  .compact,
+  .connector ~ .segment {
+    right: -4vw;
+  }
+
+  .compact {
+    width: 42vw;
+    opacity: 0.42;
+    mask-image:
+      linear-gradient(transparent, black 24vw, black calc(100% - 20rem), transparent),
+      linear-gradient(to right, transparent 8%, black 86%);
+  }
+
   .segment {
-    width: calc(30% * var(--scale));
-    opacity: calc(var(--strength) * 0.45);
+    width: calc(44% * var(--scale));
+    opacity: calc(var(--strength) * 0.58);
+  }
+
+  .segment[data-position="hero"] {
+    mask-image:
+      linear-gradient(to right, transparent 12%, black 76%),
+      linear-gradient(black 48%, transparent);
   }
 }
 
@@ -129,15 +160,18 @@
 }
 
 @media (width < 48rem) {
-  .connector {
-    width: 23vw;
+  .compact,
+  .connector ~ .segment {
+    right: -8vw;
+  }
+
+  .compact {
+    width: 60vw;
     opacity: 0.32;
   }
   .segment {
-    width: min(calc(28% * var(--scale)), 10rem);
-    aspect-ratio: 160 / 255;
-    background-image: url("/artwork/signature-ribbons-mobile.webp");
-    opacity: calc(var(--strength) * 0.38);
+    width: calc(64% * var(--scale));
+    opacity: calc(var(--strength) * 0.46);
   }
 
   .segment[data-mobile="hide"] {
