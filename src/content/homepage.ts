@@ -69,3 +69,18 @@ export const stages = [
     "Use support questions and usage patterns to decide what to simplify, extend or retire next.",
   ],
 ];
+
+export const principles = [
+  [
+    "Understand the system",
+    "Follow the order across teams. Find out who can change it and which record each person trusts.",
+  ],
+  [
+    "Shape the right intervention",
+    "A shared rule for changes may solve more than a new portal. Decide what to keep before choosing what to build.",
+  ],
+  [
+    "Engineer it to hold up",
+    "Make the rule work even when two people edit at once or the warehouse connection drops.",
+  ],
+];
