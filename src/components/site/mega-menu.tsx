@@ -61,14 +61,13 @@ export function MegaMenu({
       className={cn(
         styles.panel,
         group.categories ? styles.servicesPanel : styles.compactPanel,
-        group.id === "company" && styles.companyPanel,
       )}
       id={`${group.id}-menu`}
       aria-label={`${group.label} menu`}
       role="region"
       hidden={!expanded}
     >
-      {group.href && descriptions[group.id] && (
+      {group.href && (
         <div className={styles.intro}>
           <div className={styles.introCopy}>
             <p className="typography-label text-muted-foreground">Explore</p>

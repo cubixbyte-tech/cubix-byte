@@ -129,7 +129,7 @@ export function SiteHeader() {
             const expanded = openGroup === item.id;
             return item.items.length ? (
               <div
-                className={cn(styles.group, item.id === "company" && styles.companyGroup)}
+                className={styles.group}
                 key={item.id}
                 onBlur={(event) => {
                   if (

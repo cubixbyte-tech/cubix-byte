@@ -32,4 +32,4 @@ export const company: NavItem[] = [
   { label: "Careers", href: "/careers" },
 ];
 
-export const primaryNavigation: NavGroup[] = [{ id: "services", label: "Services", href: "/services", items: services, categories: serviceCategories }, { id: "work", label: "Work", href: "/work", items: [] }, { id: "industries", label: "Industries", href: "/industries", items: industries }, { id: "solutions", label: "Solutions", href: "/solutions", items: solutions }, { id: "company", label: "Company", href: "/company", items: company }, { id: "insights", label: "Insights", href: "/insights", items: [] }];
+export const primaryNavigation: NavGroup[] = [{ id: "services", label: "Services", href: "/services", items: services, categories: serviceCategories }, { id: "work", label: "Work", href: "/work", items: [] }, { id: "industries", label: "Industries", href: "/industries", items: industries }, { id: "solutions", label: "Solutions", href: "/solutions", items: solutions }, { id: "company", label: "Company", href: "/company", items: [] }, { id: "insights", label: "Insights", href: "/insights", items: [] }];

@@ -181,7 +181,6 @@
 @media (min-width: 48rem) {
   .categories { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .flatLinks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .companyPanel .flatLinks { grid-template-columns: 1fr; }
 }
 
 @media (min-width: 72rem) {
@@ -245,15 +244,6 @@
   .compactPanel {
     width: min(57.5rem, calc(100% - 2 * var(--layout-page-padding)));
     grid-template-columns: minmax(12rem, 0.85fr) minmax(0, 2fr);
-  }
-
-  .companyGroup { position: relative; }
-
-  .companyPanel {
-    top: calc(100% + 1.5rem);
-    width: 20rem;
-    grid-template-columns: 1fr;
-    padding: 0.75rem;
   }
 
   .intro { padding: 1.5rem 1.25rem; }
