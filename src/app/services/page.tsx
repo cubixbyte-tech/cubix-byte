@@ -1,20 +1,49 @@
 import type { Metadata } from "next";
+import { SelectedCollaborations } from "@/components/shared/selected-collaborations";
 import { PageShell } from "@/components/shared/page-shell";
+import {
+  ServicesHero,
+  ServicesStartingPoints,
+  ServicesCapabilityMap,
+  ServicesEngagementModels,
+  ServicesPlatforms,
+  ServicesProcess,
+  ServicesFaq,
+} from "@/components/pages/services";
+import { artwork, finalCta } from "@/components/pages/services/content";
 
+const title = "Software Engineering & AI Services";
+const description =
+  "Choose a starting point for software development, AI, cloud, design or digital growth. Compare 21 CubixByte services and how to work with our teams.";
 export const metadata: Metadata = {
-  title: "Software development services",
+  title,
+  description,
   alternates: { canonical: "/services" },
   robots: { index: false, follow: false },
-  description:
-    "From product discovery to custom software, AI automation and mobile apps, get the right-sized team to solve your business problem.",
   openGraph: {
-    title: "Software development services | CubixByte",
-    description:
-      "A practical software partner for your next product, workflow or platform.",
+    title: title + " | CubixByte",
+    description,
     url: "/services",
+    images: ["/brand/social/og-image.png"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: ["/brand/social/twitter-image.png"],
   },
 };
-
 export default function ServicesPage() {
-  return <PageShell title="Software development services" />;
+  return (
+    <PageShell artwork={artwork} cta={finalCta}>
+      <ServicesHero />
+      <ServicesStartingPoints />
+      <ServicesCapabilityMap />
+      <ServicesEngagementModels />
+      <ServicesPlatforms />
+      <SelectedCollaborations />
+      <ServicesProcess />
+      <ServicesFaq />
+    </PageShell>
+  );
 }
