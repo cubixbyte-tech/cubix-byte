@@ -35,7 +35,10 @@ export function SiteFooter() {
           </div>
           <FooterColumn
             title="Expertise"
-            links={serviceCategories.map(({ label }) => ({ label, href: "/services" }))}
+            links={serviceCategories.map(({ label }) => ({
+              label,
+              href: "/services",
+            }))}
           />
           <FooterColumn title="Explore" links={explore} />
           <FooterColumn title="Company" links={company} />
@@ -43,17 +46,26 @@ export function SiteFooter() {
             <h3 className={styles.columnHeading}>Connect</h3>
             <ul className={styles.links}>
               <li>
-                <a href={`mailto:${siteConfig.email}`} aria-label={`Email CubixByte at ${siteConfig.email}`}>
+                <a
+                  href={`mailto:${siteConfig.email}`}
+                  aria-label={`Email CubixByte at ${siteConfig.email}`}
+                >
                   <Mail size={18} aria-hidden="true" />
-                  <span className={styles.emailAddress}>{siteConfig.email}</span>
+                  <span className={styles.emailAddress}>
+                    {siteConfig.email}
+                  </span>
                   <span className={styles.emailLabel}>Email us</span>
                 </a>
               </li>
               {siteConfig.linkedin && (
-                <li><a href={siteConfig.linkedin}>LinkedIn</a></li>
+                <li>
+                  <a href={siteConfig.linkedin}>LinkedIn</a>
+                </li>
               )}
               {siteConfig.github && (
-                <li><a href={siteConfig.github}>GitHub</a></li>
+                <li>
+                  <a href={siteConfig.github}>GitHub</a>
+                </li>
               )}
               <li>
                 <Link href="/contact">
@@ -69,14 +81,18 @@ export function SiteFooter() {
           <nav aria-label="Legal">
             <ul className={styles.legal}>
               {legal.map((item) => (
-                <li key={item.href}><Link href={item.href}>{item.label}</Link></li>
+                <li key={item.href}>
+                  <Link href={item.href}>{item.label}</Link>
+                </li>
               ))}
             </ul>
           </nav>
         </div>
 
         <div className={styles.wordmarkWrap} aria-hidden="true">
-          <div className={styles.wordmark}>Cubix<span>Byte</span></div>
+          <div className={styles.wordmark}>
+            Cubix<span>Byte</span>
+          </div>
         </div>
       </SiteContainer>
     </footer>
@@ -89,7 +105,9 @@ function FooterColumn({ title, links }: { title: string; links: NavItem[] }) {
       <h3 className={styles.columnHeading}>{title}</h3>
       <ul className={styles.links}>
         {links.map((link) => (
-          <li key={link.label}><Link href={link.href}>{link.label}</Link></li>
+          <li key={link.label}>
+            <Link href={link.href}>{link.label}</Link>
+          </li>
         ))}
       </ul>
     </nav>
