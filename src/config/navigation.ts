@@ -16,5 +16,20 @@ export const services = serviceCategories.flatMap((category) => category.items);
 const entries = (prefix: string, values: [string, string][]) => values.map(([label, slug]) => ({ label, href: `${prefix}/${slug}` }));
 export const industries = entries("/industries", [["Healthcare", "healthcare"], ["Finance & FinTech", "fintech"], ["Retail & E-commerce", "retail-ecommerce"], ["Education & EdTech", "education"], ["Travel & Hospitality", "travel-hospitality"], ["Logistics & Transportation", "logistics"], ["Real Estate & PropTech", "real-estate"], ["Technology & SaaS", "technology-saas"], ["Professional Services", "professional-services"], ["Media & Entertainment", "media-entertainment"]]);
 export const solutions = entries("/solutions", [["AI-powered Learning Management Systems", "learning-management-systems"], ["Online Travel & Booking Platforms", "travel-booking-platforms"], ["CRM & Business Management Systems", "crm-business-management"], ["E-commerce & Marketplace Platforms", "ecommerce-marketplaces"], ["AI Business Automation Solutions", "ai-business-automation"], ["SaaS & Multi-tenant Platforms", "saas-platforms"], ["ERP & Enterprise Management Systems", "enterprise-management-systems"], ["Business Intelligence & Analytics Platforms", "business-intelligence"], ["Customer & Employee Portals", "customer-employee-portals"], ["Appointment & Reservation Systems", "appointment-reservation-systems"]]);
-export const company: NavItem[] = [["About Us", "/about"], ["Leadership", "/about/leadership"], ["Global Presence", "/about/global-presence"], ["Our Process", "/process"], ["Careers", "/careers"]].map(([label, href]) => ({ label, href }));
-export const primaryNavigation: NavGroup[] = [{ id: "services", label: "Services", href: "/services", items: services, categories: serviceCategories }, { id: "work", label: "Work", href: "/work", items: [] }, { id: "industries", label: "Industries", href: "/industries", items: industries }, { id: "solutions", label: "Solutions", href: "/solutions", items: solutions }, { id: "company", label: "Company", items: company }, { id: "insights", label: "Insights", href: "/insights", items: [] }];
+
+export const companySections = [
+  { id: "story", label: "Company story" },
+  { id: "leadership", label: "Leadership" },
+  { id: "global-presence", label: "Global Presence" },
+  { id: "process", label: "Our Process" },
+];
+
+export const company: NavItem[] = [
+  ...companySections.map(({ id, label }) => ({
+    label: id === "story" ? "About Us" : label,
+    href: id === "story" ? "/company" : `/company#${id}`,
+  })),
+  { label: "Careers", href: "/careers" },
+];
+
+export const primaryNavigation: NavGroup[] = [{ id: "services", label: "Services", href: "/services", items: services, categories: serviceCategories }, { id: "work", label: "Work", href: "/work", items: [] }, { id: "industries", label: "Industries", href: "/industries", items: industries }, { id: "solutions", label: "Solutions", href: "/solutions", items: solutions }, { id: "company", label: "Company", href: "/company", items: company }, { id: "insights", label: "Insights", href: "/insights", items: [] }];

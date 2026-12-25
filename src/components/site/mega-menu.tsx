@@ -68,7 +68,7 @@ export function MegaMenu({
       role="region"
       hidden={!expanded}
     >
-      {group.href && (
+      {group.href && descriptions[group.id] && (
         <div className={styles.intro}>
           <div className={styles.introCopy}>
             <p className="typography-label text-muted-foreground">Explore</p>
