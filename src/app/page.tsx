@@ -11,6 +11,7 @@ import {
   HomeWorkProof,
 } from "@/components/pages/home";
 import { homeCta } from "@/content/homepage";
+import { homeArtwork } from "@/config/artwork";
 
 const title = "CubixByte | Software Engineering, AI & Digital Solutions";
 const description =
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <main id="main-content" tabIndex={-1}>
-      <PageShell as="div" artwork="hero" cta={homeCta}>
+      <PageShell as="div" artwork={homeArtwork} cta={homeCta}>
         <HomeHero />
         <HomeTension />
         <HomeOperatingIdea />

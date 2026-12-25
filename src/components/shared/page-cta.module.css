@@ -9,6 +9,12 @@
   border-bottom: var(--stroke-default) solid var(--border-strong);
 }
 
+.cta[data-connected] {
+  z-index: var(--layer-raised);
+  background: transparent;
+  border-top-color: transparent;
+}
+
 .ctaCopy {
   position: relative;
   z-index: 1;

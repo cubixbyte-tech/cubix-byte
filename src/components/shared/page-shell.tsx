@@ -3,12 +3,8 @@ import { SiteContainer } from "@/components/ui";
 import { defaultPageCta } from "@/content/page-cta";
 import { PageCta, type PageCtaProps } from "./page-cta";
 
-const flow = "bottom-0 w-2/5 mask-l-from-40% md:w-1/3 lg:max-w-[42rem]";
-const artworkStyles = {
-  default: `${flow} opacity-10 md:opacity-20 lg:opacity-30`,
-  subtle: `${flow} opacity-5 md:opacity-10 lg:opacity-15`,
-  hero: "h-[clamp(26rem,48vw,42rem)] w-2/5 mask-b-from-70% mask-l-from-40% opacity-15 md:opacity-35 lg:opacity-60",
-};
+import type { Artwork } from "@/config/artwork";
+import { ArtworkFlow } from "./artwork-flow";
 
 export function PageTitle({ children }: { children: ReactNode }) {
   return (
@@ -29,26 +25,27 @@ export function PageShell({
   as?: "main" | "div";
   title?: ReactNode;
   children?: ReactNode;
-  artwork?: keyof typeof artworkStyles | "none";
+  artwork?: Artwork;
   cta?: PageCtaProps;
 }) {
+  const continuous = typeof artwork === "object" && artwork.continuous;
   const content = (
     <>
-      {artwork !== "none" && (
-        <div
-          aria-hidden="true"
-          className={`pointer-events-none absolute top-0 right-0 z-base bg-[url('/artwork/signature-ribbons.webp')] bg-cover bg-center bg-no-repeat ${artworkStyles[artwork]}`}
-        />
-      )}
-      <SiteContainer className="layout-section relative z-raised">
-        {title !== undefined && <PageTitle>{title}</PageTitle>}
-        {children ?? (
-          <p className="typography-body max-w-[65ch] text-muted-foreground">
-            This page shell is ready for the next approved implementation phase.
-          </p>
-        )}
-      </SiteContainer>
-      <PageCta {...cta} />
+      <div className="relative isolate overflow-clip">
+        <SiteContainer className="layout-section relative z-raised">
+          {title !== undefined && <PageTitle>{title}</PageTitle>}
+          {children ?? (
+            <p className="typography-body max-w-[65ch] text-muted-foreground">
+              This page shell is ready for the next approved implementation
+              phase.
+            </p>
+          )}
+        </SiteContainer>
+        {continuous && <PageCta {...cta} connected />}
+        {/* CSS anchors must precede the positioned artwork in source order. */}
+        <ArtworkFlow artwork={artwork} />
+      </div>
+      {!continuous && <PageCta {...cta} />}
     </>
   );
 

@@ -4,9 +4,8 @@ import { ButtonLink } from "@/components/ui";
 
 export function HomeHero() {
   return (
-    <section className="pb-(--layout-section-spacing)">
+    <section className="pb-16 md:pb-24 lg:pb-(--layout-section-spacing) [anchor-name:--ribbon-hero]">
       <PageTitle>
-        {" "}
         <span className="block max-w-[18ch] text-balance">
           Build the systems{" "}
           <span className="md:block">
@@ -14,12 +13,12 @@ export function HomeHero() {
           </span>{" "}
           depends on
         </span>
-      </PageTitle>{" "}
-      <p className="typography-body-large max-w-xl">
+      </PageTitle>
+      <p className="typography-body-large max-w-xl text-pretty">
         CubixByte brings software engineering, AI and product design together to
         connect the work your teams do with the products your customers use.
       </p>
-      <div className="mt-8 flex flex-wrap gap-4">
+      <div className="mt-8 flex flex-wrap gap-3 max-sm:[&>a]:w-full sm:gap-4">
         <ButtonLink href="/contact">
           Start a project <ArrowUpRight aria-hidden="true" size={18} />
         </ButtonLink>

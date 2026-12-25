@@ -1,10 +1,10 @@
 import { Eyebrow } from "@/components/ui";
 import { TextLink } from "./text-link";
-import { section, heading, split } from "./styles";
+import { heading, split } from "./styles";
 
 export function HomeWorkProof() {
   return (
-    <section className={`${section} ${split}`}>
+    <section className={`border-t border-border pt-12 md:pt-20 lg:items-center ${split} [anchor-name:--ribbon-closing]`}>
       {/* TODO: Add client evidence only after approval of scope, attribution and results. */}
       <div>
         <Eyebrow>Work and proof</Eyebrow>
@@ -13,7 +13,7 @@ export function HomeWorkProof() {
       </div>
       <div className="rounded-lg bg-surface-muted p-6 md:p-10">
         <Eyebrow>Illustrative architecture example</Eyebrow>
-        <h3 className="typography-h4 my-5">
+        <h3 className="typography-h4 my-5 text-balance">
           One decision, shared across channels
         </h3>
         <p className="typography-body">

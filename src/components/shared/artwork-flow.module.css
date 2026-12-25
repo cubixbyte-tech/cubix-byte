@@ -1,0 +1,146 @@
+.flow {
+  /* Share the sections' containing block so their anchors resolve. */
+  display: contents;
+  pointer-events: none;
+}
+
+.connector,
+.connector ~ .segment {
+  right: clamp(0.375rem, 2vw, 2.5rem);
+}
+
+.connector {
+  position: absolute;
+  z-index: var(--layer-base);
+  bottom: 0;
+  top: min(25vw, 22rem);
+  width: min(32vw, 30rem);
+  height: calc(100% - min(25vw, 22rem));
+  stroke-width: 0.8;
+  opacity: 0.68;
+  mask-image: linear-gradient(transparent, black min(24vw, 22rem), black calc(100% - 20rem), transparent calc(100% - 2rem)),
+    linear-gradient(to right, transparent, black 90%, transparent);
+  mask-composite: intersect;
+}
+
+.connector[data-variant="subtle"] {
+  opacity: 0.3;
+}
+
+.segment {
+  position: absolute;
+  z-index: var(--layer-base);
+  right: 0;
+  width: min(calc(38% * var(--scale)), 32rem);
+  aspect-ratio: var(--ratio);
+  background: var(--ribbon) center / contain no-repeat;
+  opacity: var(--strength);
+  mask-image:
+    linear-gradient(to right, transparent, black 38%),
+    linear-gradient(transparent, black 26%, black 72%, transparent);
+  mask-composite: intersect;
+}
+
+.segment[data-position="hero"] {
+  top: 0;
+  mask-image:
+    linear-gradient(to right, transparent, black 44%),
+    linear-gradient(black 55%, transparent);
+}
+
+.nodes {
+  stroke-width: clamp(4px, 0.52vw, 9px);
+  --travel: -180px;
+}
+
+.nodes:nth-of-type(2) {
+  stroke-width: clamp(5px, 0.65vw, 11px);
+  --travel: -270px;
+}
+
+.nodes:nth-of-type(3) {
+  stroke-width: clamp(3px, 0.38vw, 7px);
+  --travel: -115px;
+}
+
+@keyframes follow-thread {
+  to {
+    stroke-dashoffset: var(--travel);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Scroll only, so the spheres rest as soon as reading begins. */
+  @supports (animation-timeline: scroll()) {
+    .nodes {
+      animation: follow-thread linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+
+  .connector ~ .segment[data-position="hero"] {
+    transform-origin: top right;
+    animation: settle var(--motion-duration-cinematic) var(--motion-ease-standard);
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: scale(1.045);
+  }
+}
+
+.segment[data-position="footer"] {
+  bottom: 0;
+}
+
+.segment:where(:not([data-position="hero"], [data-position="footer"])) {
+  display: none;
+  translate: 0 -50%;
+}
+
+@supports (top: anchor(center)) {
+  .segment[data-position="hero"] {
+    top: calc(anchor(top, var(--layout-section-spacing)) - var(--layout-section-spacing));
+  }
+
+  .segment:where(:not([data-position="hero"], [data-position="footer"])) {
+    display: block;
+    top: anchor(center);
+    max-height: anchor-size(height, 0px);
+  }
+}
+
+@media (width < 64rem) {
+  .connector {
+    width: 24vw;
+    opacity: 0.45;
+  }
+  .segment {
+    width: calc(30% * var(--scale));
+    opacity: calc(var(--strength) * 0.45);
+  }
+}
+
+@media (48rem <= width < 64rem) {
+  .segment[data-tablet="hide"] {
+    display: none;
+  }
+}
+
+@media (width < 48rem) {
+  .connector {
+    width: 23vw;
+    opacity: 0.32;
+  }
+  .segment {
+    width: min(calc(28% * var(--scale)), 10rem);
+    aspect-ratio: 160 / 255;
+    background-image: url("/artwork/signature-ribbons-mobile.webp");
+    opacity: calc(var(--strength) * 0.38);
+  }
+
+  .segment[data-mobile="hide"] {
+    display: none;
+  }
+}

@@ -12,14 +12,15 @@ export type PageCtaProps = {
 };
 
 export function PageCta({
+  connected,
   eyebrow,
   title,
   description,
   primaryAction,
   secondaryAction,
-}: PageCtaProps) {
+}: PageCtaProps & { connected?: boolean }) {
   return (
-    <section aria-labelledby="page-cta-title" className={styles.cta}>
+    <section aria-labelledby="page-cta-title" className={styles.cta} data-connected={connected}>
       <SiteContainer>
         <div className={styles.ctaCopy}>
           {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
