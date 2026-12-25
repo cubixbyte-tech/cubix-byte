@@ -1,6 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Plus,
+  CodeXml,
+  Workflow,
+  Cloud,
+  Layers,
+  Users,
+  ChartNoAxesColumnIncreasing,
+} from "lucide-react";
 import { PageShell } from "@/components/shared/page-shell";
 import { ButtonLink, Eyebrow } from "@/components/ui";
 import { industries, serviceCategories, solutions } from "@/config/navigation";
@@ -28,7 +38,15 @@ export const metadata: Metadata = {
   },
 };
 
-const section = "layout-section border-t border-border";
+const section = "py-14 md:py-20 border-t border-border";
+const capabilityIcons = [
+  CodeXml,
+  Workflow,
+  Cloud,
+  Layers,
+  Users,
+  ChartNoAxesColumnIncreasing,
+];
 const heading = "typography-h2 mt-4 mb-10 max-w-[24ch] text-balance";
 const split = "grid gap-8 lg:grid-cols-2 lg:gap-16";
 
@@ -51,10 +69,14 @@ function TextLink({ href, children }: { href: string; children: string }) {
 export default function Home() {
   return (
     <PageShell
+      artwork="hero"
       title={
-        <span className="block max-w-[21ch] text-balance">
-          Build the systems your{" "}
-          <span className="text-primary">next chapter</span> depends on
+        <span className="block max-w-[18ch] text-balance">
+          Build the systems{" "}
+          <span className="md:block">
+            your <span className="text-primary">next chapter</span>
+          </span>{" "}
+          depends on
         </span>
       }
     >
@@ -78,7 +100,7 @@ export default function Home() {
         <h2 className="typography-h2 text-balance">
           Ambition rarely arrives as a clean brief
         </h2>
-        <div className="typography-body-large space-y-5">
+        <div className="typography-body space-y-5 text-muted-foreground">
           <p>
             “Let customers change their own orders” sounds simple. Then you find
             out the warehouse prints a pick list at noon, finance locks invoices
@@ -86,12 +108,15 @@ export default function Home() {
           </p>
           <p>
             Before anyone draws a new screen, someone has to answer a harder
-            question. When is it still safe to change an order?
+            question.{" "}
+            <strong className="mt-4 block typography-h5 text-foreground">
+              When is it still safe to change an order?
+            </strong>
           </p>
         </div>
       </section>
 
-      <section className="layout-section rounded-lg bg-surface-inverse px-6 text-foreground-inverse md:px-12">
+      <section className="rounded-lg bg-surface-inverse px-6 py-12 text-foreground-inverse md:p-16">
         <h2 className="typography-h2">We make complexity usable</h2>
         <div className="mt-12 grid gap-8 lg:grid-cols-3">
           {[
@@ -117,17 +142,26 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="capabilities" className="layout-section scroll-mt-20">
+      <section id="capabilities" className="py-16 md:py-24 scroll-mt-20">
         <Eyebrow>Capabilities</Eyebrow>
         <h2 className={heading}>The parts that make the whole work</h2>
-        <div className="mb-10 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {serviceCategories.map(({ label, items }) => (
-            <div key={label} className="border-t border-border-strong pt-5">
-              <h3 className="typography-h5">{label}</h3>
-              <p className="typography-body my-4">{capabilities[label]}</p>
-              <TextLink href={items[0].href}>{items[0].label}</TextLink>
-            </div>
-          ))}
+        <div className="mb-10 grid gap-px overflow-hidden rounded-lg border border-border bg-border md:grid-cols-2 lg:grid-cols-3">
+          {serviceCategories.map(({ label, items }, index) => {
+            const Icon = capabilityIcons[index];
+            return (
+              <div
+                key={label}
+                className="flex flex-col items-start bg-surface p-6 xl:p-8"
+              >
+                <Icon aria-hidden="true" className="mb-5 size-8 text-primary" />
+                <h3 className="typography-h5">{label}</h3>
+                <p className="typography-body my-4 grow text-muted-foreground">
+                  {capabilities[label]}
+                </p>
+                <TextLink href={items[0].href}>{items[0].label}</TextLink>
+              </div>
+            );
+          })}
         </div>
         <ButtonLink href="/services" variant="outline">
           Explore all services
@@ -135,7 +169,7 @@ export default function Home() {
       </section>
 
       <section className={`${section} ${split}`}>
-        <div>
+        <div className="lg:sticky lg:top-28 lg:self-start">
           <Eyebrow>What we can build</Eyebrow>
           <h2 className={heading}>From capability to system</h2>
           <TextLink href="/solutions">All solutions</TextLink>
@@ -148,7 +182,9 @@ export default function Home() {
                 <h3 className="typography-h5">
                   <TextLink href={href}>{label}</TextLink>
                 </h3>
-                <p className="typography-body mt-2">{pathways[href]}</p>
+                <p className="typography-body mt-2 text-muted-foreground">
+                  {pathways[href]}
+                </p>
               </li>
             ))}
         </ul>
@@ -157,11 +193,24 @@ export default function Home() {
       <section className={section}>
         <Eyebrow>Industries</Eyebrow>
         <h2 className={heading}>Designed for real environments</h2>
-        <ul className="mb-8 divide-y divide-border-strong">
+        <ul className="mb-8 grid gap-x-12 md:grid-cols-2">
           {industries.map(({ label, href }) => (
-            <li key={href} className="grid gap-2 py-4 md:grid-cols-[2fr_3fr]">
-              <TextLink href={href}>{label}</TextLink>
-              <p className="typography-body">{contexts[href]}</p>
+            <li key={href} className="border-t border-border-strong">
+              <details className="group">
+                <summary className="flex cursor-pointer items-center justify-between gap-3 py-5 font-semibold">
+                  {label}
+                  <Plus
+                    aria-hidden="true"
+                    className="size-5 shrink-0 text-primary group-open:rotate-45"
+                  />
+                </summary>
+                <p className="typography-body mb-3 text-muted-foreground">
+                  {contexts[href]}
+                </p>
+                <div className="pb-5">
+                  <TextLink href={href}>{`Explore ${label}`}</TextLink>
+                </div>
+              </details>
             </li>
           ))}
         </ul>
@@ -173,10 +222,14 @@ export default function Home() {
         <h2 className={heading}>Clarity before velocity</h2>
         <ol className="mb-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {stages.map(([name, copy], index) => (
-            <li key={name} className="border-t border-primary pt-5">
-              <span className="typography-label">0{index + 1}</span>
+            <li key={name}>
+              <span className="typography-label flex items-center gap-4 text-primary after:h-px after:grow after:bg-border-strong">
+                <span className="grid size-12 place-items-center rounded-full bg-surface-muted text-foreground">
+                  0{index + 1}
+                </span>
+              </span>
               <h3 className="typography-h5 my-3">{name}</h3>
-              <p className="typography-body">{copy}</p>
+              <p className="typography-body text-muted-foreground">{copy}</p>
             </li>
           ))}
         </ol>
