@@ -84,3 +84,9 @@ npm run build
 ```
 
 For layout or interaction changes, verify the affected route at mobile and desktop widths.
+
+## Git Practice
+
+I am practicing Git and GitHub Desktop.
+I have created my own branch from development.
+This is my first practice commit.
