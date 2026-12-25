@@ -1,0 +1,42 @@
+.cta {
+  background: var(--background);
+  color: var(--foreground);
+  border-top: var(--stroke-default) solid var(--border);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: 3.5rem;
+  border-bottom: var(--stroke-default) solid var(--border-strong);
+}
+
+.ctaCopy {
+  position: relative;
+  z-index: 1;
+  max-width: 54rem;
+}
+
+.ctaCopy > p:first-child:not(.description) { text-transform: uppercase; }
+.description { max-width: 36rem; }
+.ctaArtwork {
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 0 auto;
+  width: 46%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 105% 120% at 110% 145%, var(--primary-hover) 0 47%, transparent 47.5%),
+    radial-gradient(ellipse 120% 120% at 100% 140%, color-mix(in srgb, var(--primary) 50%, var(--surface-muted)) 0 70%, transparent 70.5%),
+    radial-gradient(ellipse 125% 130% at 95% 140%, var(--surface-muted) 0 90%, transparent 90.5%);
+  opacity: 0.85;
+  mask-image: linear-gradient(to right, transparent, black 25%);
+}
+
+@media (min-width: 48rem) {
+  .cta { padding-block: 4rem; }
+}
+
+@media (min-width: 64rem) {
+  .cta { padding-block: 4.5rem; }
+
+  .ctaCopy { max-width: 70%; }
+}

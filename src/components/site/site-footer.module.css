@@ -4,7 +4,6 @@
   width: 100%;
   background: var(--background);
   color: var(--foreground);
-  border-top: var(--stroke-default) solid var(--border);
 }
 
 .footer::after {
@@ -17,36 +16,6 @@
   background: radial-gradient(ellipse 70% 100% at 78% 100%, color-mix(in srgb, var(--primary) 12%, transparent), transparent 68%);
   content: "";
   pointer-events: none;
-}
-
-.cta {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  padding-block: 3.5rem;
-  border-bottom: var(--stroke-default) solid var(--border-strong);
-}
-
-.ctaCopy {
-  position: relative;
-  z-index: 1;
-  max-width: 54rem;
-}
-
-.ctaCopy > p:first-child { text-transform: uppercase; }
-.ctaCopy > p:not(:first-child) { max-width: 36rem; }
-.ctaArtwork {
-  position: absolute;
-  z-index: 0;
-  inset: 0 0 0 auto;
-  width: 46%;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 105% 120% at 110% 145%, var(--primary-hover) 0 47%, transparent 47.5%),
-    radial-gradient(ellipse 120% 120% at 100% 140%, color-mix(in srgb, var(--primary) 50%, var(--surface-muted)) 0 70%, transparent 70.5%),
-    radial-gradient(ellipse 125% 130% at 95% 140%, var(--surface-muted) 0 90%, transparent 90.5%);
-  opacity: 0.85;
-  mask-image: linear-gradient(to right, transparent, black 25%);
 }
 
 .main {
@@ -151,7 +120,6 @@
 .wordmark span { color: var(--primary); }
 
 @media (min-width: 48rem) {
-  .cta { padding-block: 4rem; }
   .main { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; }
   .brand { grid-column: 1 / -1; }
 }
@@ -159,10 +127,6 @@
 @media (min-width: 64rem) {
   .emailAddress { display: inline; }
   .emailLabel { display: none; }
-
-  .cta { padding-block: 4.5rem; }
-
-  .ctaCopy { max-width: 70%; }
 
   .main {
     grid-template-columns: 1.2fr 1.1fr 1fr 0.95fr 1.15fr;

@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { ArrowUpRight, Mail, Send } from "lucide-react";
-import { SiteContainer, ButtonLink, Eyebrow } from "@/components/ui";
+import { Mail, Send } from "lucide-react";
+import { SiteContainer } from "@/components/ui";
 import { company, serviceCategories, type NavItem } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 import { BrandLink } from "./brand-link";
@@ -25,22 +25,6 @@ const legal: NavItem[] = [
 export function SiteFooter() {
   return (
     <footer className={styles.footer}>
-      <section className={styles.cta}>
-        <SiteContainer>
-          <div className={styles.ctaCopy}>
-            <Eyebrow>Start with clarity</Eyebrow>
-            <h2 className="typography-h2">Your next idea starts here.</h2>
-            <p className="typography-body mt-4 text-muted-foreground">
-              Partner with CubixByte to design, build and scale digital solutions
-              that create real business impact.
-            </p>
-            <ButtonLink className="mt-6" href="/contact">
-              Start a project <ArrowUpRight size={16} aria-hidden="true" />
-            </ButtonLink>
-          </div>
-        </SiteContainer>
-        <div aria-hidden="true" className={styles.ctaArtwork} />
-      </section>
       <SiteContainer>
         <div className={styles.main}>
           <div className={styles.brand}>
