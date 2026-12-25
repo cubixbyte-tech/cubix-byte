@@ -6,4 +6,3 @@ export { HomeSolutions } from "./home-solutions";
 export { HomeIndustries } from "./home-industries";
 export { HomeProcess } from "./home-process";
 export { HomeWorkProof } from "./home-work-proof";
-export { HomeFinalCta } from "./home-final-cta";

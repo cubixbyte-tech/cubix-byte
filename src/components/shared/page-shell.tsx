@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import { SiteContainer } from "@/components/ui";
+import { defaultPageCta } from "@/content/page-cta";
+import { PageCta, type PageCtaProps } from "./page-cta";
 
 const flow = "bottom-0 w-2/5 mask-l-from-40% md:w-1/3 lg:max-w-[42rem]";
 const artworkStyles = {
@@ -22,11 +24,13 @@ export function PageShell({
   title,
   children,
   artwork = "default",
+  cta = defaultPageCta,
 }: {
   as?: "main" | "div";
   title?: ReactNode;
   children?: ReactNode;
   artwork?: keyof typeof artworkStyles | "none";
+  cta?: PageCtaProps;
 }) {
   const content = (
     <>
@@ -44,6 +48,7 @@ export function PageShell({
           </p>
         )}
       </SiteContainer>
+      <PageCta {...cta} />
     </>
   );
 

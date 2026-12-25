@@ -1,3 +1,12 @@
+export const homeCta = {
+  eyebrow: "Start with the real challenge",
+  title: "What would you change if your systems could keep up?",
+  description:
+    "Bring us the complexity. We’ll help you find the shape of what comes next.",
+  primaryAction: { label: "Start a project", href: "/contact" },
+  secondaryAction: { label: "Explore our services", href: "/services" },
+};
+
 export const capabilities: Record<string, string> = {
   "Software Engineering":
     "When a change to pricing touches five systems, give those rules one home and connect the products that depend on them.",

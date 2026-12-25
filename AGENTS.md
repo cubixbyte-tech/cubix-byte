@@ -48,6 +48,12 @@ Apply these rules to every new or updated page. Use `src/app/page.tsx` and
   When the route renders it, use `<PageShell as="div">` inside it. When
   PageShell supplies the landmark, omit the outer main. PageShell owns the
   container and decorative artwork. Select its artwork variant by prop.
+- PageShell renders exactly one full-width closing `PageCta` before SiteFooter.
+  Pass `cta={pageCta}` from the route using content from `src/content/`, or
+  omit the prop for the site default. Supply a title and primary action, plus
+  optional eyebrow, description and secondary action. Actions use `label` and
+  `href`. Keep the shared design and artwork in PageCta. Do not add a second
+  closing CTA to a page, page section or SiteFooter.
 - Put page-specific sections and helpers in `src/components/pages/<page>/`.
   Give each section a focused component named for its page and purpose, such
   as `home-hero.tsx`. Export sections through the page folder's `index.ts`.
