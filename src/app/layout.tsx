@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     url: "https://cubixbyte.com",
     images: [
       {
-        url: "/cubixbyte-logo.png",
+        url: "/brand/social/og-image.png",
         width: 1280,
         height: 1280,
         alt: "CubixByte",
@@ -57,16 +57,18 @@ export const metadata: Metadata = {
     title: "CubixByte | Software built around your business",
     description:
       "Practical software, AI and automation for growing businesses.",
-    images: ["/cubixbyte-logo.png"],
+    images: ["/brand/social/twitter-image.png"],
   },
   icons: {
     icon: [
-      { url: "/favicon.png", sizes: "32x32", type: "image/png" },
-      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
-      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+      { url: "/brand/favicon/favicon.svg", type: "image/svg+xml" },
+      { url: "/brand/favicon/favicon.ico" },
+      { url: "/brand/favicon/favicon.svg", type: "image/svg+xml" },
+      { url: "/brand/png/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/brand/png/icon-512.png", sizes: "512x512", type: "image/png" },
     ],
     apple: [
-      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+      { url: "/brand/png/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
     ],
   },
 };
@@ -77,7 +79,7 @@ const organizationData = {
   name: "CubixByte",
   url: "https://cubixbyte.com",
   email: "hello@cubixbyte.com",
-  logo: "https://cubixbyte.com/cubixbyte-logo.png",
+  logo: "https://cubixbyte.com/brand/svg/logo.svg",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Lahore",

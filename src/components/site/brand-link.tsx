@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { MouseEventHandler } from "react";
 
 /** Typographic lockup used in the approved navigation reference. */
@@ -14,7 +15,7 @@ export function BrandLink({
       aria-label="CubixByte home"
       onClick={onClick}
     >
-      Cubix<span className="text-primary">Byte</span>
+      <Image src="/brand/png/wordmark.png" alt="CubixByte" width={160} height={33} priority />
     </Link>
   );
 }
