@@ -34,16 +34,34 @@ be reused rather than recreated.
 - Never use the legacy blue/white CubixByte branding. Use assets from
   `public/brand/`.
 
-## Reuse and architecture
+## Required page architecture
 
-- Reuse components from `src/components/ui`, `src/components/shared`, and
-  `src/components/site` before creating anything new.
-- Do not duplicate buttons, links, containers, headers, footers, typography,
-  navigation, or page-shell logic.
-- Page-specific components belong beside their page or route. Promote a
-  component to shared only when it is genuinely reused and remains generic.
-- Keep content/data separate from presentation where practical.
-- Follow the existing App Router route structure and metadata conventions.
+Apply these rules to every new or updated page. Use `src/app/page.tsx` and
+`src/components/pages/home/` as the reference implementation.
+
+- Keep `src/app/**/page.tsx` thin. Limit it to route metadata, required App
+  Router logic, the main landmark, and section components in reading order.
+  Keep full section markup, content collections, and complex logic out of routes.
+- Keep title, description, canonical URL where applicable, and social metadata
+  at the route level. Preserve existing routing and indexing conventions.
+- Render exactly one `<main id="main-content" tabIndex={-1}>` for the skip link.
+  When the route renders it, use `<PageShell as="div">` inside it. When
+  PageShell supplies the landmark, omit the outer main. PageShell owns the
+  container and decorative artwork. Select its artwork variant by prop.
+- Put page-specific sections and helpers in `src/components/pages/<page>/`.
+  Give each section a focused component named for its page and purpose, such
+  as `home-hero.tsx`. Export sections through the page folder's `index.ts`.
+  Use one H1 per page and a logical heading hierarchy within sections.
+- Store page copy, lists, and structured data in `src/content/<page>.ts` or
+  `src/content/<page>/`. Reuse existing shared data sources for common labels
+  and URLs. Keep presentation and interactions in the section components.
+- Before creating a component, search `src/components/ui/`,
+  `src/components/shared/`, and `src/components/site/` for an equivalent.
+  Reuse existing buttons, links, cards, forms, headings, layout primitives,
+  navigation, and footer. Never duplicate PageShell or its artwork.
+- Keep single-page components local. Promote a generic component to shared
+  only after multiple pages use it. Do not add generic section wrappers
+  solely to reduce file count.
 - Do not add dependencies, routes, global styles, or architectural abstractions
   without explicit approval.
 
