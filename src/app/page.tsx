@@ -6,6 +6,7 @@ import {
   HomeOperatingIdea,
   HomeCapabilities,
   HomeSolutions,
+  HomeCollaborations,
   HomeIndustries,
   HomeProcess,
   HomeWorkProof,
@@ -44,6 +45,7 @@ export default function HomePage() {
         <HomeOperatingIdea />
         <HomeCapabilities />
         <HomeSolutions />
+        <HomeCollaborations />
         <HomeIndustries />
         <HomeProcess />
         <HomeWorkProof />
