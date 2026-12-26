@@ -29,7 +29,7 @@ async function CaseStudyContent({ params }: Props) {
 
 export default function WorkCaseStudyPage({ params }: Props) {
   return (
-    <PageShell artwork={servicesArtwork} artworkScope="content">
+    <PageShell artwork={servicesArtwork}>
       <Suspense fallback={<p className="typography-body text-muted-foreground">Loading case study…</p>}>
         <CaseStudyContent params={params} />
       </Suspense>

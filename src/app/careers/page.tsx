@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function CareersPage() {
   return (
-    <PageShell artwork={servicesArtwork} artworkScope="content" cta={careersCta}>
+    <PageShell artwork={servicesArtwork} cta={careersCta}>
       <div className="flex flex-col gap-[var(--layout-section-spacing)]">
         <CareersHero />
         <CareersOpenRoles />
