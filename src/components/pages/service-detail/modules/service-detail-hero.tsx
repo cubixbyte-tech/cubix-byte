@@ -3,6 +3,7 @@ import type { Pilot } from "../service-detail-types";
 import Image from "next/image";
 import Link from "next/link";
 import {
+  ArrowDown,
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
@@ -99,6 +100,9 @@ export function ServiceDetailHero({
   pilot,
   image = service.heroImage,
 }: HeroProps) {
+  const feature =
+    typeof pilot?.heroVisual === "object" ? pilot.heroVisual : undefined;
+  const artwork = image ?? feature?.image;
   const split = service.title.includes(" & ")
     ? service.title.lastIndexOf(" & ") + 1
     : service.title.lastIndexOf(" ") + 1;
@@ -108,44 +112,82 @@ export function ServiceDetailHero({
       data-surface="inverse"
       className="relative isolate -mt-(--layout-section-spacing) mb-16 text-foreground-inverse before:absolute before:inset-y-0 before:-inset-x-[100vw] before:-z-10 before:bg-surface-inverse"
     >
-      <div className="grid items-center gap-12 py-14 md:grid-cols-[1.1fr_1fr] md:gap-6 md:py-20 lg:py-16">
+      <div
+        className={
+          feature
+            ? "grid items-center gap-6 py-12 lg:grid-cols-[.98fr_1.02fr] lg:py-16"
+            : "grid items-center gap-12 py-14 md:grid-cols-[1.1fr_1fr] md:gap-6 md:py-20 lg:py-16"
+        }
+      >
         <div className="min-w-0">
-          <Link
-            href="/services"
-            className="mb-10 inline-flex items-center gap-2 text-sm font-semibold text-mineral hover:underline"
-          >
-            <ArrowLeft size={16} aria-hidden="true" />
-            All services
-          </Link>
-          <Eyebrow light>{service.category}</Eyebrow>
+          {!feature && (
+            <Link
+              href="/services"
+              className="mb-10 inline-flex items-center gap-2 text-sm font-semibold text-mineral hover:underline"
+            >
+              <ArrowLeft size={16} aria-hidden="true" />
+              All services
+            </Link>
+          )}
+          <Eyebrow light>
+            {feature ? (
+              <>
+                <span
+                  aria-hidden
+                  className="mr-3 inline-block h-0.5 w-7 align-middle bg-jade"
+                />
+                {service.title.toUpperCase()}
+              </>
+            ) : (
+              service.category
+            )}
+          </Eyebrow>
           <h1 className="typography-h1 max-w-[16ch] text-balance [overflow-wrap:anywhere] max-[375px]:typography-h2 md:max-lg:typography-h2">
-            {service.title.slice(0, split)}
-            <span className="text-jade">{service.title.slice(split)}</span>
+            {feature ? feature.heading + " " : service.title.slice(0, split)}
+            <span className={feature ? "block text-jade" : "text-jade"}>
+              {feature?.emphasis ?? service.title.slice(split)}
+            </span>
           </h1>
           <p className="typography-body-large mt-6 max-w-[46ch] text-mineral">
             {pilot?.description ?? service.description}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <ButtonLink href="/contact" variant="light">
-              Start a project <ArrowUpRight size={17} aria-hidden="true" />
+              {feature?.primary ?? "Start a project"}{" "}
+              <ArrowUpRight size={17} aria-hidden="true" />
             </ButtonLink>
             <ButtonLink
               variant="quiet"
-              href={pilot ? "#service-guide" : "#related"}
+              href={
+                feature
+                  ? "#capabilities"
+                  : pilot
+                    ? "#service-guide"
+                    : "#related"
+              }
               className="text-ivory hover:bg-forest"
             >
-              {pilot ? "Explore the approach" : "Explore related services"}{" "}
-              <ArrowRight size={16} aria-hidden="true" />
+              {feature?.secondary ??
+                (pilot
+                  ? "Explore the approach"
+                  : "Explore related services")}{" "}
+              {feature ? (
+                <ArrowDown size={16} aria-hidden />
+              ) : (
+                <ArrowRight size={16} aria-hidden="true" />
+              )}
             </ButtonLink>
           </div>
         </div>
-        {image ? (
-          <div className="relative aspect-[5/4]">
+        {artwork ? (
+          <div className="relative isolate mx-auto aspect-[5/4] w-full max-w-2xl before:absolute before:-inset-12 before:-z-10 before:bg-radial before:from-jade/20 before:to-transparent before:to-70%">
             <Image
-              src={image.src}
-              alt={image.alt}
+              src={artwork.src}
+              loading="eager"
+              fetchPriority={feature ? "high" : undefined}
+              alt={artwork.alt}
               fill
-              sizes="(min-width: 1440px) 614px, (min-width: 768px) 46vw, 100vw"
+              sizes="(min-width: 1440px) 672px, (min-width: 1024px) 50vw, (min-width: 720px) 672px, 92vw"
               className="object-contain"
             />
           </div>
@@ -155,7 +197,7 @@ export function ServiceDetailHero({
               aria-hidden="true"
               className="absolute -inset-8 -z-10 bg-radial from-jade/20 to-transparent to-70%"
             />
-            {pilot ? (
+            {pilot && typeof pilot.heroVisual === "string" ? (
               <PilotGraphic visual={pilot.heroVisual} />
             ) : (
               <DecisionDiagram service={service} />
@@ -163,6 +205,24 @@ export function ServiceDetailHero({
           </div>
         )}
       </div>
+      {feature && (
+        <nav
+          aria-label="On this page"
+          className="grid grid-cols-2 border-t border-mineral/30 sm:grid-cols-4"
+        >
+          {feature.sections.map(([label, id], index) => (
+            <Link
+              key={id}
+              href={"#" + id}
+              className="flex items-center gap-2 py-5 text-sm font-semibold hover:underline md:gap-4 md:text-base"
+            >
+              <span className="typography-label text-jade">0{index + 1}</span>
+              {label}
+              <ArrowDown aria-hidden size={16} />
+            </Link>
+          ))}
+        </nav>
+      )}
     </section>
   );
 }

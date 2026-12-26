@@ -4,16 +4,12 @@ export function ProcessModule({
   title,
   items,
   kind,
-}: Section & { kind: "process" | "ownership" | "scenario" }) {
+}: Section & { kind: "ownership" | "scenario" }) {
   return (
     <section className="grid gap-10 lg:grid-cols-2">
       <div>
         <Eyebrow>
-          {kind === "scenario"
-            ? "Incident rehearsal"
-            : kind === "ownership"
-              ? "Operating model"
-              : "Delivery"}
+          {kind === "scenario" ? "Incident rehearsal" : "Operating model"}
         </Eyebrow>
         <h2 className="typography-h2 max-w-[17ch]">{title}</h2>
       </div>

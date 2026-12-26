@@ -2,154 +2,90 @@ import type { Pilot } from "@/components/pages/service-detail/service-detail-typ
 
 export const pilots: Partial<Record<string, Pilot>> = {
   "custom-software-development": {
-    heroVisual: "record",
+    structuredData: "Service",
+    heroVisual: {
+      heading: "Software built around the way",
+      emphasis: "you work.",
+      image: {
+        src: "/services/custom-software-development/ecosystem.webp",
+        alt: "An order management system connects inventory, operations, finance and the customer portal.",
+      },
+      primary: "Discuss your project",
+      secondary: "Explore what we build",
+      sections: [
+        ["Approach", "approach"],
+        ["Capabilities", "capabilities"],
+        ["Workflow", "simulation"],
+        ["Delivery", "process"],
+      ],
+    },
     description:
-      "Build around the way your teams actually work. Give sales, operations and finance one record they can trust, even when a request changes hands.",
+      "Build portals, internal tools and integrations around the decisions your teams make every day. See how one delivery change moves from sales to the warehouse.",
     metadata: {
       title: "Custom Software Development for Business Workflows",
       description:
-        "Decide what to build, integrate or modernize. See how a shared order record connects approvals, permissions, migration and delivery.",
+        "Explore custom software development for business workflows. Compare building, integrating and modernizing through an interactive order management example.",
     },
     modules: [
-      {
-        kind: "problem",
-        title: "One request, three versions of the truth",
-        items: [
-          [
-            "Sales",
-            "A customer changes the delivery date. Sales updates the quote.",
-          ],
-          ["Operations", "The warehouse still has the original pick list."],
-          ["Finance", "The invoice is ready. Who can authorize a correction?"],
-        ],
-      },
-      {
-        kind: "workflow",
-        title: "Follow the change, keep the history",
-        items: [
-          [
-            "Request",
-            "Sales proposes a date against the current order version.",
-          ],
-          [
-            "Approval",
-            "The order owner checks dispatch status and accepts or declines.",
-          ],
-          [
-            "Execution",
-            "The warehouse receives the approved date and confirms the change.",
-          ],
-          [
-            "Record",
-            "The order keeps both dates, the reason and the approver.",
-          ],
-        ],
-      },
-      {
-        kind: "capabilities",
-        title: "What belongs in the system?",
-        items: [
-          [
-            "Domain modeling",
-            "Define what counts as a commitment. A quote can change freely until an order takes its place.",
-          ],
-          [
-            "Integrations",
-            "Send billing only accepted changes. Give each update an identifier so a retry cannot issue a second invoice.",
-          ],
-          [
-            "Permissions",
-            "Let a representative propose an exception while a supervisor authorizes it.",
-          ],
-          [
-            "Audit history",
-            "Record who changed which field, what it held before and which rule allowed the change.",
-          ],
-        ],
-      },
-      {
-        kind: "process",
-        title: "What you can review at each stage",
-        items: [
-          [
-            "Discover",
-            "Walk through a real request and a failed one. Mark every handoff on a workflow map.",
-          ],
-          [
-            "Model",
-            "Agree on a state diagram, permission rules and who owns each record.",
-          ],
-          [
-            "Build",
-            "Try one working path with a rejected change and a delayed update.",
-          ],
-          [
-            "Release",
-            "Reconcile a sample migration and rehearse the rollback plan before switching writers.",
-          ],
-          [
-            "Improve",
-            "Review unresolved exceptions and prioritize the next change with operators.",
-          ],
-        ],
-      },
-      {
-        kind: "uses",
-        title: "Where a shared record earns its place",
-        items: [
-          [
-            "Operations",
-            "Reschedule a technician only after the replacement part is reserved.",
-          ],
-          [
-            "Finance",
-            "Link a partial credit to its original invoice and approval limit.",
-          ],
-          [
-            "Customer service",
-            "Show the same return status to a customer and the agent answering their call.",
-          ],
-        ],
-      },
-      {
-        kind: "architecture",
-        title: "One writer for each decision",
-        items: [
-          [
-            "Order service",
-            "Owns the accepted order and rejects edits based on an older version.",
-          ],
-          ["Warehouse", "Owns the dispatch timestamp and reports it back."],
-          [
-            "Billing",
-            "Owns issued invoices. Changes after issue follow a correction process.",
-          ],
-        ],
-      },
+      { kind: "problem" },
+      { kind: "approach" },
+      { kind: "capabilities", explorer: true },
+      { kind: "simulation" },
+      { kind: "architecture", explorer: true },
+      { kind: "applications" },
+      { kind: "process" },
+      { kind: "technology" },
+      { kind: "safeguards" },
+      { kind: "collaborations" },
       {
         kind: "related",
-        slugs: ["software-modernization", "web-development", "cloud-devops"],
+        slugs: [
+          "software-modernization",
+          "web-development",
+          "mobile-app-development",
+          "cloud-devops",
+          "software-quality-assurance",
+        ],
       },
       {
         kind: "faq",
+        heading: ["Questions before you", "build."],
         items: [
           [
-            "Should we build, integrate or modernize?",
-            "Integrate when the tools fit but information travels by hand. Modernize when a working system is hard to change. Build the part where your decision rules cannot be expressed reliably in either tool.",
+            "How do you estimate cost and timeline?",
+            "We trace one complete task, including exceptions, integrations and data migration. That gives us a first release to estimate and a list of assumptions to check before committing to dates.",
           ],
           [
-            "How do you find the exceptions in our workflow?",
-            "Ask the person handling the queue to replay the last request they had to fix outside the system. Compare it with a routine request and document the point where the paths diverge.",
+            "Can we keep our existing systems?",
+            "Yes, where they still fit. For example, your warehouse can keep its picking software while a new order portal checks dispatch status before accepting a change.",
           ],
           [
             "Can operations continue during migration?",
-            "Start with a read-only copy and compare records while the current system stays authoritative. Move one group at a time with a rollback threshold. If a write pause is necessary, agree on the window and how queued requests will be replayed.",
+            "Compare a read-only copy against live records first. Move one team at a time and agree when to roll back. If writes must pause, plan how to replay queued requests.",
+          ],
+          [
+            "Who owns the source code?",
+            "The agreement defines ownership and access. Clarify repository access, rights to custom code and any third-party licences before development starts.",
+          ],
+          [
+            "What if our priorities change during development?",
+            "Review the change against the next release. Decide together what to swap out, what can wait and whether the estimate needs to change.",
+          ],
+          [
+            "What happens after launch?",
+            "Agree who receives alerts, who can deploy fixes and how to escalate incidents. Your team can take over with a handover plan or discuss ongoing support.",
           ],
         ],
       },
     ],
-    cta: "Bring us a workflow that keeps breaking.",
-    action: "Discuss your workflow",
+    cta: "What would you build if your software worked your way?",
+    action: "Discuss your project",
+    closing: {
+      eyebrow: "START WITH YOUR WORKFLOW",
+      description:
+        "Bring us a process that takes too long or an idea you’re ready to test.",
+      secondaryAction: { href: "/services", label: "Explore all services" },
+    },
   },
   "ai-machine-learning": {
     heroVisual: "review",

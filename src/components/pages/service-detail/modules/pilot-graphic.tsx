@@ -1,8 +1,6 @@
 import type { HeroVisual } from "../service-detail-types";
-import styles from "./pilot-graphic.module.css";
 
 const descriptions = {
-  record: "Sales, finance and operations read and update one order record.",
   review:
     "Order signals feed a model. A planner can approve or revise its suggestion before purchasing.",
   perimeter:
@@ -28,57 +26,7 @@ export function PilotGraphic({ visual }: { visual: HeroVisual }) {
         </linearGradient>
       </defs>
       <rect width="520" height="390" fill="url(#dots)" />
-      {visual === "record" ? (
-        <>
-          <g stroke="currentColor">
-            <ellipse
-              cx="260"
-              cy="190"
-              rx="196"
-              ry="134"
-              strokeDasharray="2 6"
-            />
-            <path
-              className={styles.flow}
-              strokeWidth="2"
-              d="M64 99V190H456V99M260 190V320"
-            />
-            {[24, 12, 0].map((d) => (
-              <rect
-                key={d}
-                x="170"
-                y={126 + d}
-                width="180"
-                height="110"
-                rx="12"
-                fill={d ? "var(--palette-forest)" : "url(#glass)"}
-              />
-            ))}
-            <path d="M195 194h130m-130 18h70" strokeWidth="4" />
-          </g>
-          <g textAnchor="middle" fill="var(--palette-ivory)" fontSize="21">
-            <text x="260" y="169">
-              Order record
-            </text>
-            {[
-              ["Sales", 64, 82],
-              ["Finance", 456, 82],
-              ["Operations", 260, 355],
-            ].map(([name, x, y]) => (
-              <text key={name} x={x} y={y}>
-                {name}
-              </text>
-            ))}
-          </g>
-          {[
-            [64, 190],
-            [456, 190],
-            [260, 320],
-          ].map(([x, y]) => (
-            <circle key={x} cx={x} cy={y} r="7" fill="currentColor" />
-          ))}
-        </>
-      ) : visual === "review" ? (
+      {visual === "review" ? (
         <>
           <g stroke="currentColor">
             {[108, 150, 192, 234, 276].map((y) => (

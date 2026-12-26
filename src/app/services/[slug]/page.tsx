@@ -59,7 +59,13 @@ async function ServiceContent({ params }: Props) {
 
 export default function ServicePage({ params }: Props) {
   return (
-    <Suspense fallback={null}>
+    <Suspense
+      fallback={
+        <main id="main-content" tabIndex={-1} aria-busy="true" className="min-h-screen">
+          <span className="sr-only" role="status">Loading service details…</span>
+        </main>
+      }
+    >
       <ServiceContent params={params} />
     </Suspense>
   );

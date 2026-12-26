@@ -8,6 +8,7 @@ export function serviceDetailCta(
 ): PageCtaProps {
   return {
     eyebrow: service.category,
+    ...pilot?.closing,
     title: pilot?.cta ?? service.cta,
     primaryAction: {
       label: pilot?.action ?? "Start a project",
