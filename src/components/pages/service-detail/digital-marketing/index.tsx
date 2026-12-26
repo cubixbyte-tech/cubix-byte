@@ -1,0 +1,17 @@
+import { Eyebrow } from "@/components/ui";
+import { channels, funnel, questions } from "@/content/services/details/digital-marketing";
+import { RelatedWorkModule } from "../modules/related-work-module";
+import { ServiceDetailFaq } from "../modules/faq-module";
+import { Search, MousePointerClick, CheckCircle2, Target } from "lucide-react";
+const icons=[Search,MousePointerClick,CheckCircle2,Target];
+export function DigitalMarketingPage(){
+  return <div id="service-guide" className="grid min-w-0 gap-16 lg:gap-24">
+    <section id="capabilities" className="scroll-mt-28"><Eyebrow>Growth journey</Eyebrow><h2 className="typography-h2 max-w-[24ch]">Follow the signal, not just the traffic.</h2><p className="mt-4 max-w-[65ch]">A search impression and a successful enquiry are different events. Map each point where interest can become a useful business outcome.</p>
+      <ol className="mt-8 grid gap-3 rounded-xl bg-surface-inverse p-5 text-ivory sm:p-8 md:grid-cols-4" data-surface="inverse">{funnel.map(([phase,action,metric],i)=>{const Icon=icons[i];return <li key={phase} className="relative rounded-lg border border-mineral/30 p-4"><Icon aria-hidden className="size-8 text-jade"/><h3 className="typography-h5 mt-5">{phase}</h3><p className="mt-2 text-mineral">{action}</p><p className="mt-4 border-t border-mineral/30 pt-3 text-sm text-jade">{metric}</p></li>})}</ol>
+    </section>
+    <section id="channels" className="scroll-mt-28"><Eyebrow>Search and campaigns</Eyebrow><h2 className="typography-h2">Two routes to relevant demand.</h2><div className="mt-8 grid gap-6 lg:grid-cols-2">{channels.map(c=><article key={c.title} className="rounded-xl border border-border-strong bg-surface p-6 sm:p-9"><h3 className="typography-h3">{c.title}</h3><ul className="mt-5 space-y-4">{c.scope.map(item=><li key={item} className="flex gap-3"><CheckCircle2 aria-hidden className="mt-1 size-5 shrink-0 text-primary"/>{item}</li>)}</ul><p className="mt-6 border-t border-border pt-4 text-sm text-muted-foreground">{c.note}</p></article>)}</div></section>
+    <section id="measurement" className="grid scroll-mt-28 items-center gap-8 lg:grid-cols-[1fr_1.2fr]"><div><Eyebrow>Measurement example</Eyebrow><h2 className="typography-h2">What happened after the click?</h2><p className="mt-4">In an illustrative campaign, a form start is not a completed enquiry and a completed enquiry is not a qualified lead. Validate definitions, consent and real records before optimization.</p></div><figure className="rounded-xl bg-mineral p-5 sm:p-7"><figcaption className="text-sm font-semibold">Illustrative funnel · not client results</figcaption>{[["Visits",100],["Form starts",35],["Completed enquiries",18],["Accepted enquiries",9]].map(([label,count])=><div key={label} className="mt-5"><div className="flex justify-between gap-2 text-sm"><span>{label}</span><span className="font-mono">{count}</span></div><div className="mt-2 h-2 rounded-full bg-white"><div className="h-2 rounded-full bg-primary" style={{width:count+"%"}}/></div></div>)}<p className="mt-5 text-sm text-muted-foreground">Synthetic counts for explaining measurement; no promised performance.</p></figure></section>
+    <RelatedWorkModule heading={["Improve the", "experience after discovery."]} slugs={["branding-design","web-development","data-engineering-analytics"]}/>
+    <div id="faq" className="scroll-mt-28"><ServiceDetailFaq items={questions} heading={["Before investing", "in growth."]}/></div>
+  </div>;
+}

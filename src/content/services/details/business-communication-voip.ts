@@ -1,4 +1,4 @@
-import type { ServiceNarrative } from "../types";
+import type { ServiceNarrative, ServiceExperience } from "../types";
 
 // Draft scope; confirm supported countries, providers and operating terms
 // before publication. No partner status or availability is implied.
@@ -28,3 +28,42 @@ export const narrative = {
   cta: "Bring us your team's calling requirements.",
   diagram: ["workflow", "Incoming call", "Dispatch queue", "Operator"],
 } satisfies ServiceNarrative;
+
+export const experience = {
+  structuredData: "Service",
+  heroVisual: {
+    heading: "One business number.", emphasis: "The right person answers.",
+    image: { src: "/services/business-communication-voip/hero.webp", alt: "Illustrative professional dispatch workstation with a desk phone and headset." },
+    primary: "Start a Project", secondary: "Explore call routing",
+    sections: [["Call routing", "capabilities"], ["Platform selection", "platforms"], ["Migration and setup", "cutover"], ["FAQs", "faq"]],
+  },
+  description: "Plan and configure business phone systems for dispatchers, customer teams and growing operations. Compare available Google Voice, 8x8, Quo (formerly OpenPhone) and Zoom Phone options around your actual call flows, number requirements and team access.",
+  metadata: { title: "Business Phone and VoIP Setup Services", description: "Business calling and dispatch phone setup, provider selection, phone routing, shared numbers, voicemail, number porting and migration planning." },
+  cta: "How should your next customer call reach the right person?",
+  action: "Start a Project",
+  closing: { description: "Tell us your calling countries, team size, current provider and number requirements." },
+} satisfies ServiceExperience;
+export const scenarios = [
+  { name: "Available operator", steps: ["Incoming dispatch call", "Dispatch queue", "Available operator", "Job update recorded"], outcome: "The assigned operator receives the call and records the relevant update." },
+  { name: "All operators busy", steps: ["Incoming dispatch call", "Dispatch queue", "Agreed backup", "Callback task if unanswered"], outcome: "The agreed fallback prevents the caller from being left without a next step." },
+  { name: "Outside working hours", steps: ["Incoming dispatch call", "Hours rule", "Approved recorded message", "Voicemail or callback queue"], outcome: "The caller receives accurate availability information and the team has a follow-up path." },
+] as const;
+export const platforms = [
+  ["Google Voice", "Evaluate integration with Google Workspace, supported regions, number types and available plan features."],
+  ["8x8", "Assess business calling, routing and administration against regional availability and licensing."],
+  ["Quo (OpenPhone)", "Assess shared business calling and team collaboration against supported locations and number requirements."],
+  ["Zoom Phone", "Evaluate calling, queue behavior and collaboration needs against the chosen phone plan."],
+] as const;
+export const cutover = [
+  ["Inventory", "Existing numbers, countries, users, devices and ownership."],
+  ["Pilot", "Configure a test group and verify approved call routes."],
+  ["Transition", "Confirm port eligibility, provider timing and rollback arrangements."],
+  ["Handoff", "Test inbound and outbound calls, voicemail, escalation and administrator ownership."],
+] as const;
+export const questions: [string, string][] = [
+  ...narrative.faq,
+  ["Can we set up a shared dispatch number?", "Evaluate providers and plans for the selected shared number, queue, routing and access requirements."],
+  ["Can you configure after-hours routing?", "Where supported, agree working hours, fallback destinations and voicemail or callback ownership before configuration."],
+  ["Are platform subscriptions included?", "Licenses, telephony charges and provider contracts are separate unless explicitly included in the agreed scope."],
+  ["What about recording and emergency calling?", "Review recording consent, retention, emergency-calling availability and applicable local requirements with the provider and business before activation."],
+];

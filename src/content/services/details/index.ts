@@ -4,20 +4,20 @@ import type { ServiceNarrative, ServiceExperience, Pilot } from "../types";
 import { narrative as aiAgentsAutomation, experience as aiAgentsAutomationExperience } from "./ai-agents-automation";
 import { narrative as aiMachineLearning, experience as aiMachineLearningExperience } from "./ai-machine-learning";
 import { narrative as brandingDesign, experience as brandingDesignExperience } from "./branding-design";
-import { narrative as businessCommunicationVoip } from "./business-communication-voip";
+import { narrative as businessCommunicationVoip, experience as businessCommunicationVoipExperience } from "./business-communication-voip";
 import { narrative as cloudDevops, experience as cloudDevopsExperience } from "./cloud-devops";
 import { narrative as customSoftwareDevelopment, experience as customSoftwareDevelopmentExperience } from "./custom-software-development";
-import { narrative as customerSupportOutsourcing } from "./customer-support-outsourcing";
+import { narrative as customerSupportOutsourcing, experience as customerSupportOutsourcingExperience } from "./customer-support-outsourcing";
 import { narrative as cybersecurity, experience as cybersecurityExperience } from "./cybersecurity";
 import { narrative as dataEngineeringAnalytics, experience as dataEngineeringAnalyticsExperience } from "./data-engineering-analytics";
-import { narrative as digitalMarketing } from "./digital-marketing";
+import { narrative as digitalMarketing, experience as digitalMarketingExperience } from "./digital-marketing";
 import { narrative as ecommerceDevelopment, experience as ecommerceDevelopmentExperience } from "./ecommerce-development";
-import { narrative as engineeringTeams } from "./engineering-teams";
+import { narrative as engineeringTeams, experience as engineeringTeamsExperience } from "./engineering-teams";
 import { narrative as gameDevelopment, experience as gameDevelopmentExperience } from "./game-development";
 import { narrative as generativeAi, experience as generativeAiExperience } from "./generative-ai";
-import { narrative as googleWorkspace } from "./google-workspace";
+import { narrative as googleWorkspace, experience as googleWorkspaceExperience } from "./google-workspace";
 import { narrative as itConsulting, experience as itConsultingExperience } from "./it-consulting";
-import { narrative as itTechnicalSupport } from "./it-technical-support";
+import { narrative as itTechnicalSupport, experience as itTechnicalSupportExperience } from "./it-technical-support";
 import { narrative as mobileAppDevelopment, experience as mobileAppDevelopmentExperience } from "./mobile-app-development";
 import { narrative as saasDevelopment, experience as saasDevelopmentExperience } from "./saas-development";
 import { narrative as softwareModernization, experience as softwareModernizationExperience } from "./software-modernization";
@@ -53,6 +53,12 @@ const narratives: Record<ServiceSlug, ServiceNarrative> = {
 };
 
 const experiences: Partial<Record<ServiceSlug, ServiceExperience | Pilot>> = {
+  "it-technical-support": itTechnicalSupportExperience,
+  "customer-support-outsourcing": customerSupportOutsourcingExperience,
+  "google-workspace": googleWorkspaceExperience,
+  "business-communication-voip": businessCommunicationVoipExperience,
+  "digital-marketing": digitalMarketingExperience,
+  "engineering-teams": engineeringTeamsExperience,
   "game-development": gameDevelopmentExperience,
   "branding-design": brandingDesignExperience,
   "ui-ux-design": uiUxDesignExperience,

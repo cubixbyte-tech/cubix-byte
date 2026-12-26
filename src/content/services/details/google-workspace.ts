@@ -1,4 +1,4 @@
-import type { ServiceNarrative } from "../types";
+import type { ServiceNarrative, ServiceExperience } from "../types";
 
 export const narrative = {
   description:
@@ -26,3 +26,42 @@ export const narrative = {
   cta: "Plan a workspace your team can own.",
   diagram: ["layers", "Domain and identity", "Group access", "Team information"],
 } satisfies ServiceNarrative;
+
+export const experience = {
+  structuredData: "Service",
+  heroVisual: {
+    heading: "Give your team", emphasis: "a workplace it owns.",
+    image: { src: "/services/google-workspace/hero.webp", alt: "Illustrative laptop, organized documents and account access tools in a business workspace." },
+    primary: "Start a Project", secondary: "Explore Workspace setup",
+    sections: [["Workspace design", "capabilities"], ["Access and ownership", "access"], ["Migration", "migration"], ["FAQs", "faq"]],
+  },
+  description: "Set up Google Workspace for business email, shared documents, team calendars and managed identities. Plan domains, licenses, permissions, migration and administrator handoff around the way your business operates.",
+  metadata: { title: "Google Workspace Setup and Management Services", description: "Google Workspace business email, domain setup, account provisioning, groups, shared drives, migration planning and administrator handoff." },
+  cta: "Give every team member the right access from day one.",
+  action: "Start a Project",
+  closing: { description: "Share your domain, current mail provider, team size and data migration needs." },
+} satisfies ServiceExperience;
+export const layers = [
+  ["Business identity", "Domain ownership, DNS verification, accounts and agreed licenses"],
+  ["Email and collaboration", "Gmail, Calendar, Drive and Meet configuration appropriate to the plan"],
+  ["Shared information", "Groups, shared drives where available, role-based access and file ownership"],
+  ["Administration", "Authorized administrators, multi-factor authentication, recovery and offboarding"],
+] as const;
+export const access = [
+  ["Dispatcher", "Dispatch files and calendar; approved team mail workflow", "No billing or administrator access"],
+  ["Operations lead", "Relevant team folders and shared scheduling", "Only approved group ownership"],
+  ["Account administrator", "Authorized identity and configuration tasks", "Separate privileged access and recovery"],
+] as const;
+export const migration = [
+  ["Inventory", "Map mailboxes, domains, files, ownership and source system limits."],
+  ["Pilot", "Verify domain control and test representative accounts and data."],
+  ["Cutover", "Agree mail routing, migration schedule, verification and rollback."],
+  ["Handoff", "Confirm access, document administration and train designated owners."],
+] as const;
+export const questions: [string, string][] = [
+  ...narrative.faq,
+  ["Can we use our existing business domain?", "Yes, if authorized domain control and verification are available. Review existing DNS and mail records before changes."],
+  ["Can different departments have different access?", "Plan group-based access and shared information boundaries according to role and supported edition."],
+  ["What happens when an employee leaves?", "Agree an authorized offboarding procedure for account access, data ownership, recovery and retention."],
+  ["Are Google Workspace licenses included?", "Google subscriptions and any migration tools are separate unless included in the agreed commercial scope."],
+];
