@@ -1,20 +1,37 @@
 import type { Metadata } from "next";
 import { PageShell } from "@/components/shared/page-shell";
+import {
+  ConsultationProcess,
+  ConsultationValue,
+  ContactChannels,
+  ContactFaq,
+  ContactHero,
+} from "@/components/pages/contact";
+import { contactPageCta } from "@/content/contact";
+import { servicesArtwork } from "@/config/artwork";
 
 export const metadata: Metadata = {
   title: "Contact CubixByte",
   alternates: { canonical: "/contact" },
   robots: { index: false, follow: false },
   description:
-    "Book a preferred time for a private 30-minute product consultation. Discuss your goals, timeline and budget and leave with clear technical recommendations.",
+    "Request a complimentary 30-minute private consultation. Share your goals, challenges and preferred timing and leave with clear next steps.",
   openGraph: {
     title: "Contact CubixByte | CubixByte",
     description:
-      "A focused 30-minute working session about your goals, product idea and practical build options.",
+      "A complimentary, private 30-minute consultation focused on your business goals and practical next steps.",
     url: "/contact",
   },
 };
 
 export default function ContactPage() {
-  return <PageShell title="Request a private consultation" />;
+  return (
+    <PageShell artwork={servicesArtwork} cta={contactPageCta}>
+      <ContactHero />
+      <ConsultationValue />
+      <ConsultationProcess />
+      <ContactChannels />
+      <ContactFaq />
+    </PageShell>
+  );
 }
