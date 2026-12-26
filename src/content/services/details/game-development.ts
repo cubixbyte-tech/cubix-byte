@@ -1,4 +1,4 @@
-import type { ServiceNarrative } from "../types";
+import type { ServiceNarrative, ServiceExperience } from "../types";
 
 export const narrative = {
   description:
@@ -43,3 +43,40 @@ export const narrative = {
   cta: "Describe the first minute of play.",
   diagram: ["interface", "Input", "Action", "Reward"],
 } satisfies ServiceNarrative;
+
+export const experience = {
+  structuredData: "Service",
+  heroVisual: {
+    heading: "Build the world.", emphasis: "Make it worth playing.",
+    image: { src: "/services/game-development/hero.webp", alt: "Original concept of an explorer in an atmospheric game environment with jade collectibles and stone pathways." },
+    primary: "Start a Project", secondary: "Explore game development",
+    sections: [["Try a game loop", "capabilities"], ["Production scope", "production"], ["Development stages", "milestones"], ["FAQs", "faq"]],
+  },
+  description: "Turn a game concept into something players can experience. Shape the core mechanics, interaction, art direction and technical foundations, then improve the build through playtesting and performance review.",
+  metadata: { title: "Game Development and Prototyping Services", description: "Explore game design, gameplay prototyping, 2D and 3D art direction, UI, engine development, playtesting and build optimization." },
+  cta: "What should the player want to do next?",
+  action: "Start a Project",
+  closing: { description: "Bring a game concept, an existing prototype or a specific mechanic you want to explore." },
+} satisfies ServiceExperience;
+
+export const production = [
+  ["Gameplay and systems", "Core loops, rules, progression, controls, level design and feedback."],
+  ["World and player experience", "Art direction, 2D or 3D assets, animation, HUD and interaction cues within the agreed scope."],
+  ["Engine and integration", "Gameplay implementation, input, scene management, saves and required integrations selected for the target platform."],
+  ["Playtesting and quality", "Observe player behavior, reproduce defects, profile target devices and review build readiness."],
+] as const;
+
+export const milestones = [
+  ["Prototype", "Prove the main mechanic", "A playable experiment and observations about the core loop."],
+  ["Vertical slice", "Establish the intended experience", "A representative portion combining art, gameplay, UI and technical direction."],
+  ["Production", "Build against the agreed scope", "Playable increments, asset pipeline, testing and prioritized issues."],
+  ["Release preparation", "Review target-platform readiness", "Performance findings, build instructions and agreed handoff materials."],
+] as const;
+
+export const questions: [string, string][] = [
+  ...narrative.faq,
+  ["Can we start with a small prototype?", "Yes. Identify the mechanic that makes the game interesting and exercise it before committing to a larger production scope."],
+  ["Which engine should we use?", "Compare target platforms, visual requirements, existing assets, team familiarity and distribution constraints before recommending an engine."],
+  ["Can you create both 2D and 3D games?", "Discuss the intended style, device, asset requirements and production budget. The agreed scope determines the suitable pipeline and deliverables."],
+  ["Do you publish the game for us?", "Release preparation can include builds and platform-readiness review. Publishing accounts, platform approvals, licensing and ongoing operation must be agreed separately."],
+];

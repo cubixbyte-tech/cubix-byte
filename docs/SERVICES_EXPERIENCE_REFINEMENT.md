@@ -144,3 +144,19 @@ Four dedicated compositions and original contact-sheet-derived hero illustration
 - [ISTQB foundation syllabus, risk-based testing](https://istqb.org/wp-content/uploads/2024/11/ISTQB-CTFL_Syllabus_2018_v3.1.1.pdf#page=74) informed coverage prioritized by customer impact and the release evidence panel. A test pass is limited to its scope; a missing or unstable check is not a pass. No formal certification is implied.
 
 All four retain existing draft metadata, route slugs, PageShell artwork, shared hero and closing CTA destinations. Review visual layout and all example states before publication.
+
+## Product & Experience research and implementation
+
+Research reviewed for page-specific buyer intent and visual storytelling. References are inspiration and technical context, not evidence of CubixByte client results, partnerships, credentials or capacity.
+
+| Reference | Observed approach | CubixByte decision |
+| --- | --- | --- |
+| [Netguru UX design](https://www.netguru.com/services/ux-design) | Research, flows, validation, systems and implementation handoff | Explain design scope by product maturity; demonstrate a reversible booking decision and explicit edge states. |
+| [Eleken UI/UX](https://www.eleken.co/ui-ux-design-services) | Existing product improvement and new product design shown through tangible examples | Distinguish new, repair and growth needs; use a working original interface rather than decorative service cards. |
+| [Clay services](https://clay.global/services) | Identity across visual and digital touchpoints; design systems and experience | Separate brand direction, identity, applications and editable toolkit. |
+| [Pentagram: Cleveland Orchestra](https://www.pentagram.com/work/the-cleveland-orchestra), [Scenario](https://www.pentagram.com/work/scenario?rel=discipline&rel-id=1) | Cohesive visual language applied across diverse formats | Original concept board with responsive graphic motif, poster, digital application and compact treatment; no copied identity. |
+| [Room 8 Studio development overview](https://room8studio.com/files/room8studio_full_game_development.pdf) | Game design, art, engineering and release disciplines | Scope production by player experience, engine and technical review rather than a general software development workflow. |
+| [Unity playtesting](https://unity.com/blog/how-to-playtest-your-first-video-game), [Unity QA guidance](https://unity.com/how-to/testing-and-quality-assurance-tips-unity-projects) | Test the main mechanic early; profile and validate target hardware | Original accessible button-operated crystal puzzle, then prototype, vertical slice, production and release preparation. |
+| [Devsinc services](https://devsinc.com/services/) | Enterprise service discovery and positioning | Maintain clear buyer paths without copying visual compositions or borrowing statistics. |
+
+Three separately generated original hero illustrations (product interface, physical identity specimens, game environment) are compressed WebP assets. All examples are illustrative; no invented customer work. Page-specific data and components remain under their respective service folders; common hero, CTA, related links and FAQ use established components. Draft publication controls remain unchanged.
