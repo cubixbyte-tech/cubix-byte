@@ -23,6 +23,14 @@ export type ProjectEnquiry = {
   additionalNotes?: string;
 };
 
+export type ProjectIntroductionEnquiry = {
+  kind: "project-introduction";
+  interests: readonly string[];
+  idea?: string;
+  fullName: string;
+  email: string;
+};
+
 export type PreparedEnquiry = {
   to: string;
   subject: string;
@@ -125,6 +133,51 @@ export function formatProjectEnquiry(
     ...(input.additionalNotes?.trim()
       ? ["", "Additional notes", input.additionalNotes.trim()]
       : []),
+    "",
+    "Best regards,",
+    cleanName,
+  ].join("\n");
+
+  const mailtoHref = buildMailtoHref(subject, body);
+
+  return {
+    to: siteConfig.email,
+    subject,
+    body,
+    mailtoHref,
+    isLongMailto: mailtoHref.length > MAILTO_LENGTH_WARNING_THRESHOLD,
+  };
+}
+
+export function formatProjectIntroduction(
+  input: Omit<ProjectIntroductionEnquiry, "kind">,
+): PreparedEnquiry {
+  const cleanName = input.fullName.trim();
+  const cleanEmail = input.email.trim();
+  const cleanIdea = input.idea?.trim() || "Not shared yet — happy to discuss during our conversation.";
+  const interestsList =
+    input.interests.length > 0
+      ? input.interests.join(", ")
+      : "Not specified";
+
+  const subject = `Project introduction — ${cleanName}`;
+
+  const body = [
+    "Hello CubixByte team,",
+    "",
+    "I would like to start a conversation about a project.",
+    "",
+    "From",
+    `Name: ${cleanName}`,
+    `Email: ${cleanEmail}`,
+    "",
+    "Areas of interest",
+    interestsList,
+    "",
+    "About the idea",
+    cleanIdea,
+    "",
+    "Looking forward to exploring next steps together.",
     "",
     "Best regards,",
     cleanName,
