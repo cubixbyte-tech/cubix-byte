@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { PageShell } from "@/components/shared/page-shell";
 import { WorkCaseStudy } from "@/components/pages/work";
+import { servicesArtwork } from "@/config/artwork";
 import { getWorkCaseStudies, getWorkProjectBySlug } from "@/content/work";
 import { shellMetadata } from "@/lib/shell-metadata";
 
@@ -28,7 +29,7 @@ async function CaseStudyContent({ params }: Props) {
 
 export default function WorkCaseStudyPage({ params }: Props) {
   return (
-    <PageShell>
+    <PageShell artwork={servicesArtwork} artworkScope="content">
       <Suspense fallback={<p className="typography-body text-muted-foreground">Loading case study…</p>}>
         <CaseStudyContent params={params} />
       </Suspense>

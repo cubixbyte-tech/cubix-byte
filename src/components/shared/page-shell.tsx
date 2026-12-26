@@ -20,32 +20,49 @@ export function PageShell({
   title,
   children,
   artwork = "default",
+  artworkScope = "page",
   cta = defaultPageCta,
 }: {
   as?: "main" | "div";
   title?: ReactNode;
   children?: ReactNode;
   artwork?: Artwork;
+  artworkScope?: "page" | "content";
   cta?: PageCtaProps;
 }) {
   const continuous = typeof artwork === "object" && artwork.continuous;
+  const connectedCta = continuous && artworkScope === "page";
+  const pageContent = (
+    <SiteContainer className="layout-section relative z-raised">
+      {title !== undefined && <PageTitle>{title}</PageTitle>}
+      {children ?? (
+        <p className="typography-body max-w-[65ch] text-muted-foreground">
+          This page shell is ready for the next approved implementation phase.
+        </p>
+      )}
+    </SiteContainer>
+  );
   const content = (
     <>
       <div className="relative isolate overflow-clip">
-        <SiteContainer className="layout-section relative z-raised">
-          {title !== undefined && <PageTitle>{title}</PageTitle>}
-          {children ?? (
-            <p className="typography-body max-w-[65ch] text-muted-foreground">
-              This page shell is ready for the next approved implementation
-              phase.
-            </p>
-          )}
-        </SiteContainer>
-        {continuous && <PageCta {...cta} connected />}
-        {/* CSS anchors must precede the positioned artwork in source order. */}
-        <ArtworkFlow artwork={artwork} />
+        {artworkScope === "content" ? (
+          <div className="relative">
+            {pageContent}
+            {/* CSS anchors must precede the positioned artwork in source order. */}
+            <div className="hidden md:block">
+              <ArtworkFlow artwork={artwork} />
+            </div>
+          </div>
+        ) : (
+          <>
+            {pageContent}
+            {connectedCta && <PageCta {...cta} connected />}
+            {/* CSS anchors must precede the positioned artwork in source order. */}
+            <ArtworkFlow artwork={artwork} />
+          </>
+        )}
       </div>
-      {!continuous && <PageCta {...cta} />}
+      {!connectedCta && <PageCta {...cta} />}
     </>
   );
 

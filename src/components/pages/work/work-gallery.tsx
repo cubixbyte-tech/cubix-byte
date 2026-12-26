@@ -67,7 +67,7 @@ export function WorkGallery() {
   return (
     <section
       aria-labelledby="work-gallery-title"
-      className="mt-12 border-t border-border pt-12 md:mt-16 md:pt-16"
+      className="mt-12 border-t border-border pt-12 md:mt-16 md:pt-16 [anchor-name:--ribbon-middle]"
     >
       <div className="mb-8 md:mb-10">
         <Eyebrow>Selected projects</Eyebrow>
