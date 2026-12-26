@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail, Send } from "lucide-react";
+import { ArrowUpRight, Mail, Send } from "lucide-react";
 import { SiteContainer } from "@/components/ui";
 import { company, serviceCategories, type NavItem } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
@@ -67,6 +67,11 @@ export function SiteFooter() {
                   <a href={siteConfig.github}>GitHub</a>
                 </li>
               )}
+              <li>
+                <Link href="/start-a-project">
+                  <ArrowUpRight size={18} aria-hidden="true" /> Start a Project
+                </Link>
+              </li>
               <li>
                 <Link href="/contact">
                   <Send size={18} aria-hidden="true" /> Contact Us

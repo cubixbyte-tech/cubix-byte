@@ -19,7 +19,7 @@ export function HomeHero() {
         connect the work your teams do with the products your customers use.
       </p>
       <div className="mt-8 flex flex-wrap gap-3 max-sm:[&>a]:w-full sm:gap-4">
-        <ButtonLink href="/contact">
+        <ButtonLink href="/start-a-project">
           Start a project <ArrowUpRight aria-hidden="true" size={18} />
         </ButtonLink>
         <ButtonLink href="#capabilities" variant="outline">

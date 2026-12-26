@@ -3,7 +3,7 @@ export const homeCta = {
   title: "What would you change if your systems could keep up?",
   description:
     "Bring us the complexity. We’ll help you find the shape of what comes next.",
-  primaryAction: { label: "Start a project", href: "/contact" },
+  primaryAction: { label: "Start a project", href: "/start-a-project" },
   secondaryAction: { label: "Explore our services", href: "/services" },
 };
 

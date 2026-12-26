@@ -182,7 +182,7 @@ export function SiteHeader() {
           })}
           <ButtonLink
             className={styles.mobileCta}
-            href="/contact"
+            href="/start-a-project"
             onClick={() => {
               menuToggleRef.current?.focus();
               closeAll();
@@ -191,7 +191,7 @@ export function SiteHeader() {
             Start a project <ArrowUpRight size={16} aria-hidden="true" />
           </ButtonLink>
         </nav>
-        <ButtonLink className={styles.desktopCta} href="/contact" onClick={closeAll}>
+        <ButtonLink className={styles.desktopCta} href="/start-a-project" onClick={closeAll}>
           Start a project <ArrowUpRight size={16} aria-hidden="true" />
         </ButtonLink>
       </SiteContainer>
