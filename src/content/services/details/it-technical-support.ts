@@ -1,4 +1,4 @@
-import type { ServiceNarrative } from "../types";
+import type { ServiceNarrative, ServiceExperience } from "../types";
 
 export const narrative = {
   description:
@@ -26,3 +26,42 @@ export const narrative = {
   cta: "Map the tools your team needs to keep working.",
   diagram: ["workflow", "Issue reported", "Triage", "Resolve or escalate"],
 } satisfies ServiceNarrative;
+
+export const experience = {
+  structuredData: "Service",
+  heroVisual: {
+    heading: "Keep the tools", emphasis: "your business depends on working.",
+    image: { src: "/services/it-technical-support/hero.webp", alt: "Illustrative technical support engineer inspecting a laptop and network equipment." },
+    primary: "Start a Project", secondary: "Explore incident triage",
+    sections: [["Incident triage", "capabilities"], ["Support boundaries", "scope"], ["Resolution and reporting", "resolution"], ["FAQs", "faq"]],
+  },
+  description: "Keep everyday account, application and configuration problems from consuming the working day. Define authorized technical support, impact-based triage, safe access and evidence-rich escalation to the right system owner.",
+  metadata: { title: "IT and Technical Support Services", description: "Plan business IT support, account and application troubleshooting, incident triage, escalation, access controls and technical support reporting." },
+  cta: "Which technical issues are interrupting the working day?",
+  action: "Start a Project",
+  closing: { description: "Bring your system inventory, common issues, current access practices and coverage requirements." },
+} satisfies ServiceExperience;
+export const incidents = [
+  { name: "One user cannot sign in", impact: "One person", urgency: "Work blocked", priority: "Assess promptly", owner: "Authorized account administrator", evidence: "Account identifier, error, affected application and verified recovery path." },
+  { name: "Dispatch system unavailable", impact: "Whole dispatch team", urgency: "Operations stopped", priority: "Escalate urgently", owner: "Application owner or approved vendor", evidence: "Affected service, start time, observed error, scope and approved status checks." },
+  { name: "Non-critical configuration request", impact: "One workflow", urgency: "Workaround available", priority: "Schedule review", owner: "Authorized support owner", evidence: "Requested change, business reason, approval and expected behavior." },
+] as const;
+export const scope = [
+  ["Account and identity", "Approved access recovery, provisioning and permission review."],
+  ["Business applications", "Reproduction, agreed configuration checks and user guidance."],
+  ["Workstation and calling tools", "In-scope device, connectivity and application troubleshooting."],
+  ["Vendor or engineering escalation", "Reproducible evidence and a responsible system owner for issues beyond support scope."],
+] as const;
+export const resolution = [
+  ["Record", "Symptoms, affected systems, impact and approved contact details."],
+  ["Triage", "Assess impact and urgency against the agreed priority policy."],
+  ["Act safely", "Perform authorized steps with minimum necessary access; no password sharing."],
+  ["Verify and learn", "Confirm recovery, document actions and flag recurring issues for investigation."],
+] as const;
+export const questions: [string, string][] = [
+  ...narrative.faq,
+  ["Can you help with Google Workspace and VoIP tools?", "Review the actual provider, configuration, account privileges and supported tasks before agreeing technical support."],
+  ["What happens if an issue requires software engineering?", "Preserve the evidence and hand off to the authorized application or engineering owner, with follow-up responsibilities agreed."],
+  ["How do you prioritize incidents?", "Use business impact, urgency and available workarounds against the agreed policy, rather than a universal priority label."],
+  ["Do we need to share administrator passwords?", "No. Agree named, authorized access, appropriate privileges and recorded approval for privileged actions."],
+];
