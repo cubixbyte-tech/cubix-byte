@@ -1,4 +1,4 @@
-import type { Section } from "../service-detail-types";
+import type { Section } from "@/content/services/types";
 import { RefreshCw } from "lucide-react";
 import { Eyebrow } from "@/components/ui";
 export function OutcomesModule({

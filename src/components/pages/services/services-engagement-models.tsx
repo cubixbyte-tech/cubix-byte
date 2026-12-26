@@ -6,7 +6,7 @@ import {
   Users,
 } from "lucide-react";
 import { Eyebrow } from "@/components/ui";
-import { models } from "./content";
+import { models } from "@/content/services/overview";
 
 const icons = [PackageCheck, Users, UserPlus, Compass, RefreshCw];
 

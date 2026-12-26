@@ -1,5 +1,5 @@
 import { Eyebrow } from "@/components/ui";
-import type { ServiceProps } from "./content";
+import type { ServiceProps } from "@/content/services/details";
 export function ServiceDetailCapabilities({ service }: ServiceProps) {
   return (
     <section className="py-16 md:py-24">

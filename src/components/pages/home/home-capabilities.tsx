@@ -5,20 +5,24 @@ import {
   Layers,
   Users,
   ChartNoAxesColumnIncreasing,
+  type LucideIcon,
 } from "lucide-react";
 import { ButtonLink, Eyebrow } from "@/components/ui";
 import { serviceCategories } from "@/config/navigation";
+import type { ServiceCategoryId } from "@/content/services/registry";
 import { capabilities } from "@/content/homepage";
 import { TextLink } from "./text-link";
 
-const capabilityIcons = [
-  CodeXml,
-  Workflow,
-  Cloud,
-  Layers,
-  Users,
-  ChartNoAxesColumnIncreasing,
-];
+// The homepage is a curated preview, not the complete catalogue.
+// Preserve its approved six-card composition as the Services inventory grows.
+const capabilityIcons: Partial<Record<ServiceCategoryId, LucideIcon>> = {
+  "software-engineering": CodeXml,
+  "ai-automation": Workflow,
+  "cloud-security-strategy": Cloud,
+  "product-experience": Layers,
+  "engineering-delivery": Users,
+  "digital-growth": ChartNoAxesColumnIncreasing,
+};
 export function HomeCapabilities() {
   return (
     <section id="capabilities" className="py-12 md:py-20 xl:py-24 scroll-mt-20">
@@ -30,8 +34,9 @@ export function HomeCapabilities() {
         </ButtonLink>
       </div>
       <div className="grid gap-px overflow-hidden rounded-lg border border-border bg-border md:grid-cols-2 lg:grid-cols-3">
-        {serviceCategories.map(({ label, items }, index) => {
-          const Icon = capabilityIcons[index];
+        {serviceCategories.map(({ id, label, items }) => {
+          const Icon = capabilityIcons[id];
+          if (!Icon) return null;
           return (
             <div
               key={label}

@@ -16,7 +16,7 @@ import {
   delivery,
   stack,
   ownership,
-} from "@/content/custom-software-development";
+} from "@/content/services/details/custom-software-development";
 
 const stages = [Search, Layers, Code2, Rocket, ChartColumn];
 const controls = [ShieldCheck, Activity, GitBranch];

@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
-import { services } from "@/config/navigation";
+import { getServiceRoute } from "@/content/services/registry";
 import { Eyebrow } from "@/components/ui";
-import { pathways } from "./content";
+import { pathways } from "@/content/services/overview";
 
 export function ServicesStartingPoints() {
   return (
@@ -41,17 +41,15 @@ export function ServicesStartingPoints() {
               </div>
               <ul className="space-y-2 border-l-2 border-primary pl-5">
                 {routes.map((slug) => {
-                  const url = "/services/" + slug;
+                  const route = getServiceRoute(slug);
+                  if (!route) throw new Error(`Unknown service pathway: ${slug}`);
                   return (
                     <li key={slug}>
                       <Link
                         className="inline-flex items-center gap-2 font-semibold text-primary hover:underline"
-                        href={url}
+                        href={route.href}
                       >
-                        {services
-                          .filter((item) => item.href === url)
-                          .map((item) => item.label)
-                          .join(" & ")}
+                        {route.title}
                         <ArrowUpRight
                           aria-hidden="true"
                           className="size-4 shrink-0"

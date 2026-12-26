@@ -1,5 +1,5 @@
 import { Eyebrow } from "@/components/ui";
-import type { Section } from "../service-detail-types";
+import type { Section } from "@/content/services/types";
 export function CapabilityModule({ title, items }: Section) {
   return (
     <section className="grid gap-8 lg:grid-cols-[2fr_3fr]">

@@ -11,11 +11,12 @@ import {
   ServicesProcess,
   ServicesFaq,
 } from "@/components/pages/services";
-import { finalCta } from "@/components/pages/services/content";
+import { finalCta } from "@/content/services/overview";
+import { services } from "@/content/services/registry";
 
 const title = "Software Engineering & AI Services";
 const description =
-  "Choose a starting point for software development, AI, cloud, design or digital growth. Compare 21 CubixByte services and how to work with our teams.";
+  `Choose a starting point for software development, AI, cloud, design, digital growth or business support. Explore ${services.length} CubixByte service offerings.`;
 export const metadata: Metadata = {
   title,
   description,

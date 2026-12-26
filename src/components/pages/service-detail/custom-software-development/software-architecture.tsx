@@ -10,7 +10,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { Button, Eyebrow } from "@/components/ui";
-import { architectureLayers } from "@/content/custom-software-development";
+import { architectureLayers } from "@/content/services/details/custom-software-development";
 
 const icons = [AppWindow, Workflow, Network, Database, Server];
 

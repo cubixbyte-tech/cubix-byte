@@ -1,4 +1,5 @@
 import type { PageCtaProps } from "@/components/shared/page-cta";
+import type { ServiceCategoryId, ServiceSlug } from "./registry";
 
 export const finalCta = {
   eyebrow: "Project enquiries",
@@ -12,7 +13,7 @@ type Pathway = {
   goal: string;
   question: string;
   guidance: string;
-  routes: string[];
+  routes: ServiceSlug[];
 };
 export const pathways: Pathway[] = [
   {
@@ -57,21 +58,30 @@ export const pathways: Pathway[] = [
       "Look at the journey from the search result to the first useful action. The gap may be in how the product is found, or in what happens after sign-up.",
     routes: ["ui-ux-design", "digital-marketing"],
   },
+  {
+    goal: "Set up reliable business communication and support",
+    question: "What keeps your team from responding?",
+    guidance:
+      "Consider how incoming calls reach the right person, how staff get access to business tools and where customer or technical issues are escalated.",
+    routes: ["business-communication-voip", "google-workspace", "customer-support-outsourcing", "it-technical-support"],
+  },
 ];
 
-export const categoryNotes: Record<string, string> = {
-  "Software Engineering":
+export const categoryNotes: Record<ServiceCategoryId, string> = {
+  "software-engineering":
     "When a sale passes through three spreadsheets, give sales and operations a single record they can both update.",
-  "AI & Automation":
+  "ai-automation":
     "When a queue fills with unstructured requests, extract the facts and flag the cases that still need judgment.",
-  "Cloud, Security & Strategy":
+  "cloud-security-strategy":
     "When every release feels risky, trace what can fail, who has access and how the team will recover.",
-  "Product & Experience":
+  "product-experience":
     "When people abandon a task, watch what they try first. Use that evidence to rethink the interface and its language.",
-  "Engineering Delivery":
+  "engineering-delivery":
     "When a migration competes with product work, decide who owns each release and where extra capacity belongs.",
-  "Digital Growth":
+  "digital-growth":
     "When traffic grows but enquiries stall, connect search intent to a landing page with a clear next step.",
+  "business-operations-support":
+    "When a dispatcher misses an enquiry or a team loses access to a shared tool, connect calling, workspace access and support ownership.",
 };
 
 export const models = [

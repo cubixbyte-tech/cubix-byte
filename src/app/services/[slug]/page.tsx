@@ -3,19 +3,19 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { servicesArtwork } from "@/config/artwork";
 import { PageShell } from "@/components/shared/page-shell";
-import { servicePages } from "@/components/pages/service-detail/content";
+import { serviceRoutes } from "@/content/services/registry";
 import {
   ServiceDetailPage,
   serviceDetailCta,
 } from "@/components/pages/service-detail";
-import { serviceDetail } from "@/components/pages/service-detail/service-detail-content";
+import { serviceDetail } from "@/content/services/details";
 
 export const ensureStatic = "navigation";
 
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return Array.from(servicePages.keys(), (slug) => ({ slug }));
+  return serviceRoutes.map(({ slug }) => ({ slug }));
 }
 
 async function getService(params: Props["params"]) {
@@ -26,13 +26,13 @@ async function getService(params: Props["params"]) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const {
     metadata: { title, description },
-    service: { href },
+    service: { href, publication },
   } = await getService(params);
   return {
     title,
     description,
     alternates: { canonical: href },
-    robots: { index: false, follow: false },
+    robots: { index: publication === "published", follow: publication === "published" },
     openGraph: {
       title: title + " | CubixByte",
       description,
@@ -49,10 +49,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 async function ServiceContent({ params }: Props) {
-  const { service, pilot } = await getService(params);
+  const { service, experience } = await getService(params);
   return (
-    <PageShell artwork={servicesArtwork} cta={serviceDetailCta(service, pilot)}>
-      <ServiceDetailPage service={service} pilot={pilot} />
+    <PageShell artwork={servicesArtwork} cta={serviceDetailCta(service, experience)}>
+      <ServiceDetailPage service={service} experience={experience} />
     </PageShell>
   );
 }

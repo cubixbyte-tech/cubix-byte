@@ -3,7 +3,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { Check, ArrowUpRight } from "lucide-react";
 import { Eyebrow, ButtonLink } from "@/components/ui";
-import { approaches } from "@/content/custom-software-development";
+import { approaches } from "@/content/services/details/custom-software-development";
 
 export function DecisionExplorer() {
   const [selected, select] = useState(1);

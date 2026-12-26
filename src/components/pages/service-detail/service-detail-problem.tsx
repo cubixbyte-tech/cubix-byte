@@ -1,5 +1,5 @@
 import { Eyebrow } from "@/components/ui";
-import type { ServiceProps } from "./content";
+import type { ServiceProps } from "@/content/services/details";
 export function ServiceDetailProblem({ service }: ServiceProps) {
   return (
     <section className="rounded-lg bg-surface-muted p-6 md:p-12">

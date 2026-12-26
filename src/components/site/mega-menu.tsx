@@ -7,19 +7,22 @@ import {
   Cpu,
   Layers3,
   UsersRound,
+  Headset,
   type LucideIcon,
 } from "lucide-react";
 import type { NavGroup, NavItem } from "@/config/navigation";
+import type { ServiceCategoryId } from "@/content/services/registry";
 import { cn } from "@/lib/utils";
 import styles from "./site-header.module.css";
 
-const categoryIcons: Record<string, LucideIcon> = {
-  "Software Engineering": CodeXml,
-  "AI & Automation": Cpu,
-  "Cloud, Security & Strategy": Cloud,
-  "Product & Experience": Layers3,
-  "Engineering Delivery": UsersRound,
-  "Digital Growth": ChartNoAxesColumnIncreasing,
+const categoryIcons: Record<ServiceCategoryId, LucideIcon> = {
+  "software-engineering": CodeXml,
+  "ai-automation": Cpu,
+  "cloud-security-strategy": Cloud,
+  "product-experience": Layers3,
+  "engineering-delivery": UsersRound,
+  "digital-growth": ChartNoAxesColumnIncreasing,
+  "business-operations-support": Headset,
 };
 
 const descriptions: Record<string, string> = {
@@ -91,9 +94,9 @@ export function MegaMenu({
       {group.categories ? (
         <div className={styles.categories}>
           {group.categories.map((category) => {
-            const Icon = categoryIcons[category.label];
+            const Icon = categoryIcons[category.id];
             return (
-              <section key={category.label} className={styles.category}>
+              <section key={category.id} className={styles.category}>
                 <h3 className={styles.categoryHeading}>
                   {Icon && (
                     <span className={styles.categoryIcon}>

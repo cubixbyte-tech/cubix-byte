@@ -1,5 +1,5 @@
 import { Check } from "lucide-react";
-import type { Section } from "../service-detail-types";
+import type { Section } from "@/content/services/types";
 export function SecurityModule({ title, items }: Section) {
   return (
     <section className="border-y border-border-strong py-10">

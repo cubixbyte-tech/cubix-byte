@@ -9,7 +9,7 @@ import {
   Database,
 } from "lucide-react";
 import { Eyebrow, ButtonLink } from "@/components/ui";
-import { platforms } from "./content";
+import { platforms } from "@/content/services/overview";
 const icons = [
   Boxes,
   BrainCircuit,

@@ -1,17 +1,8 @@
-import { SelectedCollaborations } from "@/components/shared/selected-collaborations";
-import { SoftwareApplications } from "./custom-software-development/software-applications";
-import {
-  SoftwareDelivery,
-  SoftwareStack,
-  SoftwareOwnership,
-} from "./custom-software-development/software-decisions";
-import { BusinessChallenge } from "./custom-software-development/business-challenge";
-import { SoftwareCapabilities } from "./custom-software-development/software-capabilities";
-import { SoftwareArchitecture } from "./custom-software-development/software-architecture";
-import { DecisionExplorer } from "./custom-software-development/decision-explorer";
-import { OrderWorkflow } from "./custom-software-development/order-workflow";
-import type { ServiceModule, Pilot } from "./service-detail-types";
-import type { ServiceProps } from "./content";
+import type { ComponentType } from "react";
+import type { ServiceSlug } from "@/content/services/registry";
+import { CustomSoftwarePage } from "./custom-software-development/custom-software-page";
+import type { ServiceModule, ServiceExperience, Pilot } from "@/content/services/types";
+import type { ServiceProps } from "@/content/services/details";
 import { ServiceDetailHero } from "./modules/service-detail-hero";
 import { ServiceDetailProblem } from "./service-detail-problem";
 import { ServiceDetailCapabilities } from "./service-detail-capabilities";
@@ -25,18 +16,18 @@ import { CapabilityModule } from "./modules/capability-module";
 import { ProcessModule } from "./modules/process-module";
 import { UseCasesModule } from "./modules/use-cases-module";
 import { ArchitectureModule } from "./modules/architecture-module";
-import { RelatedWorkModule } from "./modules/related-work-module";
+import { ServiceDetailRelatedWork } from "./service-detail-related-work";
 import { SecurityModule } from "./modules/security-module";
 import { OutcomesModule } from "./modules/outcomes-module";
 
+// Add bespoke compositions here only when their service-specific sections are
+// ready. The generic pilot/draft paths are transitional, not a design mandate.
+const bespokePages: Partial<Record<ServiceSlug, ComponentType<ServiceProps>>> = {
+  "custom-software-development": CustomSoftwarePage,
+};
+
 function renderModule(block: ServiceModule) {
   switch (block.kind) {
-    case "approach":
-      return <DecisionExplorer />;
-    case "simulation":
-      return <OrderWorkflow />;
-    case "problem":
-      return <BusinessChallenge />;
     case "readiness":
     case "exposure":
       return <ProblemModule {...block} kind={block.kind} />;
@@ -45,52 +36,40 @@ function renderModule(block: ServiceModule) {
     case "workflow":
       return <WorkflowModule {...block} kind={block.kind} />;
     case "capabilities":
-      if ("explorer" in block) return <SoftwareCapabilities />;
       return <CapabilityModule {...block} />;
-    case "applications":
-      return <SoftwareApplications />;
-    case "process":
-      return <SoftwareDelivery />;
-    case "technology":
-      return <SoftwareStack />;
-    case "safeguards":
-      return <SoftwareOwnership />;
-    case "collaborations":
-      return <SelectedCollaborations />;
     case "ownership":
     case "scenario":
       return <ProcessModule {...block} kind={block.kind} />;
     case "uses":
       return <UseCasesModule {...block} />;
     case "architecture":
-      if ("explorer" in block) return <SoftwareArchitecture />;
       return <ArchitectureModule {...block} />;
     case "security":
       return <SecurityModule {...block} />;
     case "evaluation":
     case "risk":
       return <OutcomesModule {...block} kind={block.kind} />;
-    case "related":
-      return <RelatedWorkModule {...block} />;
     case "faq":
       return <ServiceDetailFaq items={block.items} heading={block.heading} />;
   }
 }
 export function ServiceDetailPage({
   service,
-  pilot,
-}: ServiceProps & { pilot?: Pilot }) {
+  experience,
+}: ServiceProps & { experience?: ServiceExperience | Pilot }) {
+  const BespokePage = bespokePages[service.slug];
+  const pilot = experience && "modules" in experience ? experience : undefined;
   return (
     <>
-      {pilot?.structuredData && (
+      {experience?.structuredData && (
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
-              "@type": pilot.structuredData,
+              "@type": experience.structuredData,
               name: service.title,
-              description: pilot.metadata.description,
+              description: experience.metadata.description,
               url: new URL(service.href, "https://cubixbyte.com").href,
               provider: {
                 "@type": "Organization",
@@ -101,8 +80,10 @@ export function ServiceDetailPage({
           }}
         />
       )}
-      <ServiceDetailHero service={service} pilot={pilot} />
-      {pilot ? (
+      <ServiceDetailHero service={service} pilot={experience} />
+      {BespokePage ? (
+        <BespokePage service={service} />
+      ) : pilot ? (
         <div id="service-guide" className="grid scroll-mt-28 gap-16 lg:gap-24">
           {pilot.modules.map((block) => (
             <div
@@ -121,7 +102,7 @@ export function ServiceDetailPage({
           <ServiceDetailProcess service={service} />
           <ServiceDetailUseCases service={service} />
           <ServiceDetailTechnology service={service} />
-          {/* <ServiceDetailRelatedWork service={service} /> */}
+          <ServiceDetailRelatedWork service={service} />
           <ServiceDetailFaq items={service.faq} />
         </>
       )}

@@ -7,19 +7,23 @@ import {
   Layers,
   UsersRound,
   ChartNoAxesCombined,
+  Headset,
+  type LucideIcon,
 } from "lucide-react";
 import { serviceCategories } from "@/config/navigation";
 import { Eyebrow } from "@/components/ui";
-import { categoryNotes } from "./content";
+import { categoryNotes } from "@/content/services/overview";
+import type { ServiceCategoryId } from "@/content/services/registry";
 
-const icons = [
-  CodeXml,
-  Workflow,
-  Cloud,
-  Layers,
-  UsersRound,
-  ChartNoAxesCombined,
-];
+const icons: Record<ServiceCategoryId, LucideIcon> = {
+  "software-engineering": CodeXml,
+  "ai-automation": Workflow,
+  "cloud-security-strategy": Cloud,
+  "product-experience": Layers,
+  "engineering-delivery": UsersRound,
+  "digital-growth": ChartNoAxesCombined,
+  "business-operations-support": Headset,
+};
 export function ServicesCapabilityMap() {
   return (
     <section
@@ -27,12 +31,12 @@ export function ServicesCapabilityMap() {
       className="scroll-mt-24 [anchor-name:--ribbon-middle]"
     >
       <Eyebrow>Capability map</Eyebrow>
-      <h2 className="typography-h2 mb-10">Six ways we help</h2>
-      {serviceCategories.map(({ label, items }, index) => {
-        const Icon = icons[index];
+      <h2 className="typography-h2 mb-10">Our areas of expertise</h2>
+      {serviceCategories.map(({ id, label, items }) => {
+        const Icon = icons[id];
         return (
           <div
-            key={label}
+            key={id}
             className="grid gap-5 border-t border-border-strong py-8 lg:grid-cols-[1fr_1.15fr_1fr] lg:gap-10"
           >
             <h3 className="typography-h4 flex items-start gap-4">
@@ -43,7 +47,7 @@ export function ServicesCapabilityMap() {
               {label}
             </h3>
             <p className="typography-body max-w-[48ch] text-foreground">
-              {categoryNotes[label]}
+              {categoryNotes[id]}
             </p>
             <ul className="space-y-2">
               {items.map((item) => (

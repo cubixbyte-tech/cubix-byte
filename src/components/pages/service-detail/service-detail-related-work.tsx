@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Eyebrow } from "@/components/ui";
-import type { ServiceProps } from "./content";
+import type { ServiceProps } from "@/content/services/details";
 export function ServiceDetailRelatedWork({ service }: ServiceProps) {
   return (
     <section
