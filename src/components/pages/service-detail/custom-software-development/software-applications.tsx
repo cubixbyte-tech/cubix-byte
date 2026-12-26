@@ -6,7 +6,7 @@ import { applications } from "@/content/services/details/custom-software-develop
 export function SoftwareApplications() {
   return (
     <section>
-      <Eyebrow>PRACTICAL APPLICATIONS</Eyebrow>
+      <Eyebrow>ILLUSTRATIVE APPLICATIONS</Eyebrow>
       <h2 className="typography-h2 text-balance">
         Different businesses.{" "}
         <span className="text-primary">Different rules.</span>

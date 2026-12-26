@@ -102,9 +102,9 @@ export function ServicesHero() {
             Find the right <span className="text-jade">starting point</span>
           </h1>
           <p className="typography-body-large mt-6 max-w-[46ch] text-mineral">
-            Start with the work that’s getting harder. We’ll help you decide
-            where to build software, introduce AI or improve the systems you
-            already run.
+            Explore software engineering, AI, cloud, product design and
+            business support. Start with what you want to achieve and find
+            the expertise that fits the work.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <ButtonLink href="/contact" variant="light">

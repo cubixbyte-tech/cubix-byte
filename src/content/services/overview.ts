@@ -85,31 +85,11 @@ export const categoryNotes: Record<ServiceCategoryId, string> = {
 };
 
 export const models = [
-  [
-    "Defined project delivery",
-    "You can describe the finish line.",
-    "Set the scope and acceptance tests.",
-  ],
-  [
-    "Dedicated development team",
-    "A product needs its own delivery team.",
-    "Direct product priorities and review releases.",
-  ],
-  [
-    "Staff augmentation",
-    "Your team needs a particular skill.",
-    "Lead planning, technical decisions and reviews.",
-  ],
-  [
-    "Discovery and technical advisory",
-    "A decision depends on an untested assumption.",
-    "Choose the risks to investigate and decide whether to proceed.",
-  ],
-  [
-    "Ongoing improvement and support",
-    "A live product needs steady maintenance.",
-    "Prioritize fixes and approve production changes.",
-  ],
+  { id: "project", title: "Defined project delivery", fit: "A clear outcome and a release to work toward.", role: "Agree scope and acceptance criteria.", caption: "Scope → Build → Release" },
+  { id: "team", title: "Dedicated development team", fit: "A product that needs sustained engineering capacity.", role: "Set priorities and review progress.", caption: "One workstream. One aligned team." },
+  { id: "specialist", title: "Staff augmentation", fit: "A delivery team with a particular expertise or capacity gap.", role: "Lead planning and daily work.", caption: "Your team + the missing expertise" },
+  { id: "discovery", title: "Discovery & technical advisory", fit: "An important decision with assumptions that still need testing.", role: "Choose the questions to answer.", caption: "Evidence before commitment" },
+  { id: "support", title: "Ongoing improvement & support", fit: "A live product that needs agreed maintenance and refinement.", role: "Prioritize changes and approve releases.", caption: "Observe → Improve → Verify" },
 ] as const;
 
 export const platforms = [

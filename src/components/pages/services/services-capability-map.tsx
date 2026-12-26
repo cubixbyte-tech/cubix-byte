@@ -31,7 +31,10 @@ export function ServicesCapabilityMap() {
       className="scroll-mt-24 [anchor-name:--ribbon-middle]"
     >
       <Eyebrow>Capability map</Eyebrow>
-      <h2 className="typography-h2 mb-10">Our areas of expertise</h2>
+      <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+        <h2 className="typography-h2">Our areas of expertise</h2>
+        <p className="typography-body text-muted-foreground">Explore each service in detail.</p>
+      </div>
       {serviceCategories.map(({ id, label, items }) => {
         const Icon = icons[id];
         return (
@@ -49,12 +52,12 @@ export function ServicesCapabilityMap() {
             <p className="typography-body max-w-[48ch] text-foreground">
               {categoryNotes[id]}
             </p>
-            <ul className="space-y-2">
+            <ul className="divide-y divide-border">
               {items.map((item) => (
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className="inline-flex items-center gap-2 font-semibold hover:underline"
+                    className="flex min-h-11 items-center justify-between gap-3 py-2 font-semibold hover:text-primary hover:underline"
                   >
                     {item.label}
                     <ArrowUpRight

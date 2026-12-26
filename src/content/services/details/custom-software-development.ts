@@ -54,8 +54,8 @@ export const narrative = {
 export const experience = {
   structuredData: "Service",
   heroVisual: {
-    heading: "Software built around the way",
-    emphasis: "you work.",
+    heading: "Custom software development.",
+    emphasis: "Built around you.",
     image: {
       src: "/services/custom-software-development/ecosystem.webp",
       alt: "An order management system connects inventory, operations, finance and the customer portal.",
@@ -63,25 +63,25 @@ export const experience = {
     primary: "Discuss your project",
     secondary: "Explore what we build",
     sections: [
-      ["Approach", "approach"],
       ["Capabilities", "capabilities"],
+      ["Approach", "approach"],
       ["Workflow", "simulation"],
       ["Delivery", "process"],
     ],
   },
   description:
-    "Build portals, internal tools and integrations around the decisions your teams make every day. See how one delivery change moves from sales to the warehouse.",
+    "Build a new product, connect the systems you rely on or evolve the software that runs your business. Shape the scope, architecture and release around the way people actually work.",
   metadata: {
-    title: "Custom Software Development for Business Workflows",
+    title: "Custom Software Development Services",
     description:
-      "Explore custom software development for business workflows. Compare building, integrating and modernizing through an interactive order management example.",
+      "Explore custom software for new products, enterprise applications, internal tools and integrations. Compare build, integrate and modernize approaches and plan a release.",
   },
   cta: "What would you build if your software worked your way?",
   action: "Discuss your project",
   closing: {
-    eyebrow: "START WITH YOUR WORKFLOW",
+      eyebrow: "CUSTOM SOFTWARE DEVELOPMENT",
     description:
-      "Bring us a process that takes too long or an idea you’re ready to test.",
+      "Bring us a product idea, a process that takes too long or an existing system you want to improve.",
     secondaryAction: { href: "/services", label: "Explore all services" },
   },
 } satisfies ServiceExperience;
@@ -204,9 +204,23 @@ export const orderRecords = [
 
 export const capabilities = [
   {
+    id: "product",
+    label: "New digital products",
+    copy: "Turn a specific customer problem into a working application. Agree a useful first release, design the core journey and leave room for the product to evolve.",
+    href: "/services/saas-development",
+    link: "Explore SaaS development",
+    title: "Product launch workspace",
+    status: "Illustrative",
+    rows: [
+      ["Account setup", "Ready"],
+      ["First user journey", "In review"],
+      ["Release checks", "Planned"],
+    ],
+  },
+  {
     id: "enterprise",
     label: "Enterprise applications",
-    copy: "Keep fulfilment, stock and billing on the same version of an order.",
+    copy: "Design connected business applications around shared records, role-based permissions and approval rules. Fulfilment, stock and billing are one illustrative example.",
     href: "/solutions/enterprise-management-systems",
     link: "Explore enterprise systems",
     title: "Order 1048",
@@ -220,7 +234,7 @@ export const capabilities = [
   {
     id: "tools",
     label: "Internal tools",
-    copy: "Give operators a queue of exceptions with the context and permissions to resolve each one.",
+    copy: "Replace repetitive spreadsheet work with task-specific dashboards, review queues and internal workflows that fit how your team makes decisions.",
     href: "/solutions/crm-business-management",
     link: "Explore business systems",
     title: "Review queue",
@@ -234,7 +248,7 @@ export const capabilities = [
   {
     id: "portal",
     label: "Customer portals",
-    copy: "Let customers track orders, request changes and see what happens next.",
+    copy: "Give customers, employees or partners a secure self-service place to manage accounts, track requests and understand the next step.",
     href: "/solutions/customer-employee-portals",
     link: "Explore portal solutions",
     title: "Order 1048",
@@ -243,7 +257,7 @@ export const capabilities = [
   {
     id: "automation",
     label: "Process automation",
-    copy: "Route changes by dispatch status. Ask a supervisor only when an exception needs a decision.",
+    copy: "Convert predictable steps into software rules, reserve human judgment for exceptions and retain a record of important approvals.",
     href: "#simulation",
     link: "Try the workflow",
     title: "Change request",
@@ -257,7 +271,7 @@ export const capabilities = [
   {
     id: "api",
     label: "API integrations",
-    copy: "Send an approved delivery date to the warehouse and billing tools. Retry a failed update without duplicating an invoice.",
+    copy: "Connect applications through documented interfaces and define which system owns each record. Plan for failed updates without duplicating business actions.",
     href: "#architecture",
     link: "See the integration layer",
     title: "Order events",
@@ -271,7 +285,7 @@ export const capabilities = [
   {
     id: "reporting",
     label: "Reporting",
-    copy: "Trace a delayed order to the decision that held it up. Compare the time spent in each queue.",
+    copy: "Build operational reports around decisions people make. Make the source, meaning and timing of each measure clear.",
     href: "/solutions/business-intelligence",
     link: "Explore analytics",
     title: "Time in queue",
@@ -285,7 +299,7 @@ export const capabilities = [
   {
     id: "modernize",
     label: "Modernization",
-    copy: "Move one part of a live system at a time. Reconcile both versions before switching the source of truth.",
+    copy: "Extend or replace existing software in controlled increments, with data checks and rollback criteria before switching critical workflows.",
     href: "/services/software-modernization",
     link: "Explore modernization",
     title: "Migration plan",
@@ -352,28 +366,28 @@ export const applications = [
 export const delivery = [
   [
     "Discover",
-    "Workflow map",
-    "Walk through a routine order and one that needed a manual fix. Mark where the two paths diverge.",
+    "Scope & workflow map",
+    "Identify the audience, work to be done, constraints, success criteria and the assumptions that affect the estimate.",
   ],
   [
     "Model",
-    "Interactive prototype",
-    "Try a date change as a sales agent and a supervisor. Check who can approve it and what each person sees.",
+    "Prototype & architecture",
+    "Review the core user journey, application boundaries, integration choices and the smallest useful release.",
   ],
   [
     "Build",
-    "Working software",
-    "Connect the order screen to dispatch. Test a rejected change and a delayed reply from the warehouse.",
+    "Working software & tests",
+    "Review running increments against agreed acceptance criteria. Test important roles, integrations, failure paths and data integrity.",
   ],
   [
     "Release",
-    "Migration plan",
-    "Compare a sample of orders in both systems and rehearse switching back before moving live records.",
+    "Release & handover plan",
+    "Agree environment access, deployment, documentation and rollback criteria. Reconcile data before migration when applicable.",
   ],
   [
     "Improve",
     "Prioritized roadmap",
-    "Review unresolved exceptions with operators and choose the next rule to automate.",
+    "Review user feedback, operational issues and the next product decisions. Agree who owns future improvements and support.",
   ],
 ] as const;
 export const stack = [
