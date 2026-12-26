@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 async function JobContent({ params }: Props) {
   const job = await resolveJob(params);
   return (
-    <PageShell as="div" artwork={servicesArtwork} artworkScope="content" cta={careersCta}>
+    <PageShell as="div" artwork={servicesArtwork} cta={careersCta}>
       <CareerJobDetail job={job} />
     </PageShell>
   );
