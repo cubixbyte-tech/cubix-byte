@@ -1,3 +1,5 @@
+import { narrative as searchEngineOptimization, experience as searchEngineOptimizationExperience } from "./search-engine-optimization";
+import { narrative as staffAugmentation, experience as staffAugmentationExperience } from "./staff-augmentation";
 import { industries, solutions, type NavItem } from "@/config/navigation";
 import { getServiceRoute, type ServiceRoute, type ServiceSlug } from "../registry";
 import type { ServiceNarrative, ServiceExperience, Pilot } from "../types";
@@ -12,7 +14,7 @@ import { narrative as cybersecurity, experience as cybersecurityExperience } fro
 import { narrative as dataEngineeringAnalytics, experience as dataEngineeringAnalyticsExperience } from "./data-engineering-analytics";
 import { narrative as digitalMarketing, experience as digitalMarketingExperience } from "./digital-marketing";
 import { narrative as ecommerceDevelopment, experience as ecommerceDevelopmentExperience } from "./ecommerce-development";
-import { narrative as engineeringTeams, experience as engineeringTeamsExperience } from "./engineering-teams";
+import { narrative as dedicatedDevelopmentTeams, experience as dedicatedDevelopmentTeamsExperience } from "./dedicated-development-teams";
 import { narrative as gameDevelopment, experience as gameDevelopmentExperience } from "./game-development";
 import { narrative as generativeAi, experience as generativeAiExperience } from "./generative-ai";
 import { narrative as googleWorkspace, experience as googleWorkspaceExperience } from "./google-workspace";
@@ -27,6 +29,8 @@ import { narrative as webDevelopment, experience as webDevelopmentExperience } f
 
 // A missing (or extra) service content record fails TypeScript validation.
 const narratives: Record<ServiceSlug, ServiceNarrative> = {
+  "search-engine-optimization": searchEngineOptimization,
+  "staff-augmentation": staffAugmentation,
   "ai-agents-automation": aiAgentsAutomation,
   "ai-machine-learning": aiMachineLearning,
   "branding-design": brandingDesign,
@@ -38,7 +42,7 @@ const narratives: Record<ServiceSlug, ServiceNarrative> = {
   "data-engineering-analytics": dataEngineeringAnalytics,
   "digital-marketing": digitalMarketing,
   "ecommerce-development": ecommerceDevelopment,
-  "engineering-teams": engineeringTeams,
+  "dedicated-development-teams": dedicatedDevelopmentTeams,
   "game-development": gameDevelopment,
   "generative-ai": generativeAi,
   "google-workspace": googleWorkspace,
@@ -53,12 +57,14 @@ const narratives: Record<ServiceSlug, ServiceNarrative> = {
 };
 
 const experiences: Partial<Record<ServiceSlug, ServiceExperience | Pilot>> = {
+  "search-engine-optimization": searchEngineOptimizationExperience,
+  "staff-augmentation": staffAugmentationExperience,
   "it-technical-support": itTechnicalSupportExperience,
   "customer-support-outsourcing": customerSupportOutsourcingExperience,
   "google-workspace": googleWorkspaceExperience,
   "business-communication-voip": businessCommunicationVoipExperience,
   "digital-marketing": digitalMarketingExperience,
-  "engineering-teams": engineeringTeamsExperience,
+  "dedicated-development-teams": dedicatedDevelopmentTeamsExperience,
   "game-development": gameDevelopmentExperience,
   "branding-design": brandingDesignExperience,
   "ui-ux-design": uiUxDesignExperience,
