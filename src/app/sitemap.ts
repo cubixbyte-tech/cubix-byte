@@ -1,6 +1,12 @@
 import type { MetadataRoute } from "next";
+import { serviceRoutes } from "@/content/services/registry";
 
-const routes = [""];
+const routes = [
+  "",
+  ...serviceRoutes
+    .filter(({ publication }) => publication === "published")
+    .map(({ href }) => href),
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return routes.map((route) => ({

@@ -1,5 +1,5 @@
 import { ArrowRight } from "lucide-react";
-import type { Section } from "../service-detail-types";
+import type { Section } from "@/content/services/types";
 export function WorkflowModule({
   title,
   items,

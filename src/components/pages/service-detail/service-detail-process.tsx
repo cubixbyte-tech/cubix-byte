@@ -1,5 +1,5 @@
 import { Eyebrow } from "@/components/ui";
-import type { ServiceProps } from "./content";
+import type { ServiceProps } from "@/content/services/details";
 export function ServiceDetailProcess({ service }: ServiceProps) {
   const journey = service.diagram[0] === "interface";
   return (

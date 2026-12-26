@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Eyebrow } from "@/components/ui";
-import { applications } from "@/content/custom-software-development";
+import { applications } from "@/content/services/details/custom-software-development";
 export function SoftwareApplications() {
   return (
     <section>

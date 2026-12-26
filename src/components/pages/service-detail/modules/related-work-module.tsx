@@ -1,7 +1,7 @@
 import { Eyebrow } from "@/components/ui";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { servicePages } from "../content";
+import { getServicePage } from "@/content/services/details";
 export function RelatedWorkModule({ slugs }: { slugs: string[] }) {
   return (
     <section className="grid gap-10 lg:grid-cols-[2fr_3fr]">
@@ -39,7 +39,7 @@ export function RelatedWorkModule({ slugs }: { slugs: string[] }) {
       </div>
       <div>
         {slugs.map((slug, i) => {
-          const target = servicePages.get(slug);
+          const target = getServicePage(slug);
           if (!target) throw new Error("Unknown related service " + slug);
           return (
             <Link

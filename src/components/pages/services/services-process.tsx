@@ -1,6 +1,6 @@
 import { Search, Network, Code2, Activity } from "lucide-react";
 import { Eyebrow, ButtonLink } from "@/components/ui";
-import { delivery } from "./content";
+import { delivery } from "@/content/services/overview";
 
 const icons = [Search, Network, Code2, Activity];
 

@@ -12,7 +12,7 @@ import {
   Settings,
 } from "lucide-react";
 import { Eyebrow, ButtonLink } from "@/components/ui";
-import { capabilities } from "@/content/custom-software-development";
+import { capabilities } from "@/content/services/details/custom-software-development";
 
 function ProductPreview({ item }: { item: (typeof capabilities)[number] }) {
   return (

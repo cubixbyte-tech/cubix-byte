@@ -1,4 +1,4 @@
-import type { Section } from "../service-detail-types";
+import type { Section } from "@/content/services/types";
 import { ArrowDown } from "lucide-react";
 export function ArchitectureModule({ title, items }: Section) {
   return (

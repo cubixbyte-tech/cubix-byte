@@ -1,5 +1,5 @@
 import { PilotGraphic } from "./pilot-graphic";
-import type { Pilot } from "../service-detail-types";
+import type { ServiceExperience } from "@/content/services/types";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -12,7 +12,7 @@ import {
   Layers3,
 } from "lucide-react";
 import { ButtonLink, Eyebrow } from "@/components/ui";
-import type { ServicePageData, ServiceProps } from "../content";
+import type { ServicePageData, ServiceProps } from "@/content/services/details";
 
 function DecisionDiagram({ service }: ServiceProps) {
   const [variant, ...labels] = service.diagram;
@@ -91,7 +91,7 @@ function DecisionDiagram({ service }: ServiceProps) {
 }
 
 type HeroProps = ServiceProps & {
-  pilot?: Pilot;
+  pilot?: ServiceExperience;
   image?: ServicePageData["heroImage"];
 };
 

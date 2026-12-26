@@ -1,4 +1,4 @@
-import type { HeroVisual } from "../service-detail-types";
+import type { HeroVisual } from "@/content/services/types";
 
 const descriptions = {
   review:

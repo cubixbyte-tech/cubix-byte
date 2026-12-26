@@ -1,6 +1,6 @@
 import { CalendarDays, FileText, Users, Warehouse } from "lucide-react";
 import { Eyebrow } from "@/components/ui";
-import { orderRecords } from "@/content/custom-software-development";
+import { orderRecords } from "@/content/services/details/custom-software-development";
 
 const teams = [Users, Warehouse, FileText];
 

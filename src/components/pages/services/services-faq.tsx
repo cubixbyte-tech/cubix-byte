@@ -1,6 +1,6 @@
 import { Plus } from "lucide-react";
 import { Eyebrow } from "@/components/ui";
-import { questions } from "./content";
+import { questions } from "@/content/services/overview";
 export function ServicesFaq() {
   return (
     <section
