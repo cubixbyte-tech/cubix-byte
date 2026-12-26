@@ -3,7 +3,7 @@ import { getServiceRoute, type ServiceRoute, type ServiceSlug } from "../registr
 import type { ServiceNarrative, ServiceExperience, Pilot } from "../types";
 import { narrative as aiAgentsAutomation, experience as aiAgentsAutomationExperience } from "./ai-agents-automation";
 import { narrative as aiMachineLearning, experience as aiMachineLearningExperience } from "./ai-machine-learning";
-import { narrative as brandingDesign } from "./branding-design";
+import { narrative as brandingDesign, experience as brandingDesignExperience } from "./branding-design";
 import { narrative as businessCommunicationVoip } from "./business-communication-voip";
 import { narrative as cloudDevops, experience as cloudDevopsExperience } from "./cloud-devops";
 import { narrative as customSoftwareDevelopment, experience as customSoftwareDevelopmentExperience } from "./custom-software-development";
@@ -13,7 +13,7 @@ import { narrative as dataEngineeringAnalytics, experience as dataEngineeringAna
 import { narrative as digitalMarketing } from "./digital-marketing";
 import { narrative as ecommerceDevelopment, experience as ecommerceDevelopmentExperience } from "./ecommerce-development";
 import { narrative as engineeringTeams } from "./engineering-teams";
-import { narrative as gameDevelopment } from "./game-development";
+import { narrative as gameDevelopment, experience as gameDevelopmentExperience } from "./game-development";
 import { narrative as generativeAi, experience as generativeAiExperience } from "./generative-ai";
 import { narrative as googleWorkspace } from "./google-workspace";
 import { narrative as itConsulting, experience as itConsultingExperience } from "./it-consulting";
@@ -22,7 +22,7 @@ import { narrative as mobileAppDevelopment, experience as mobileAppDevelopmentEx
 import { narrative as saasDevelopment, experience as saasDevelopmentExperience } from "./saas-development";
 import { narrative as softwareModernization, experience as softwareModernizationExperience } from "./software-modernization";
 import { narrative as softwareQualityAssurance, experience as softwareQualityAssuranceExperience } from "./software-quality-assurance";
-import { narrative as uiUxDesign } from "./ui-ux-design";
+import { narrative as uiUxDesign, experience as uiUxDesignExperience } from "./ui-ux-design";
 import { narrative as webDevelopment, experience as webDevelopmentExperience } from "./web-development";
 
 // A missing (or extra) service content record fails TypeScript validation.
@@ -53,6 +53,9 @@ const narratives: Record<ServiceSlug, ServiceNarrative> = {
 };
 
 const experiences: Partial<Record<ServiceSlug, ServiceExperience | Pilot>> = {
+  "game-development": gameDevelopmentExperience,
+  "branding-design": brandingDesignExperience,
+  "ui-ux-design": uiUxDesignExperience,
   "custom-software-development": customSoftwareDevelopmentExperience,
   "ai-machine-learning": aiMachineLearningExperience,
   "ai-agents-automation": aiAgentsAutomationExperience,
