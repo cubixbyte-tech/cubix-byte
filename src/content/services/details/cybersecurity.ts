@@ -1,4 +1,4 @@
-import type { ServiceNarrative, Pilot } from "../types";
+import type { ServiceNarrative, ServiceExperience, Section } from "../types";
 
 export const narrative = {
   description:
@@ -50,166 +50,62 @@ export const narrative = {
   diagram: ["layers", "Identity", "Role", "Resource"],
 } satisfies ServiceNarrative;
 
+
 export const experience = {
-  heroVisual: "perimeter",
-  description:
-    "Trace who can reach sensitive data, prioritize the exposures that matter and give your team a response plan they can rehearse.",
-  metadata: {
-    title: "Cybersecurity Services for Exposure and Incident Readiness",
-    description:
-      "Map identity, application, cloud and vendor access. Prioritize risk, rehearse incident decisions and document how controls perform.",
+  structuredData: "Service",
+  heroVisual: {
+    heading: "Protect the work.", emphasis: "Know who can reach it.",
+    image: { src: "/services/cybersecurity/hero.webp", alt: "Layered glass shield around a data cube connected to identities and devices." },
+    primary: "Start a Project", secondary: "Explore safeguards",
+    sections: [["Safeguards", "capabilities"], ["Access review", "access-review"], ["Incident readiness", "incident"], ["FAQs", "faq"]],
   },
-  modules: [
-    {
-      kind: "exposure",
-      title: "What can a supplier account reach?",
-      items: [
-        ["Vendors", "A support contract ends. Who closes the account?"],
-        ["Identity", "Check active sessions and inherited group membership."],
-        ["Applications", "Identify which roles can export records."],
-        ["Cloud", "Trace the service permissions behind that export."],
-        ["Data", "Identify what the file contains and who can open it."],
-      ],
-    },
-    {
-      kind: "risk",
-      title: "Which exposure should we address first?",
-      items: [
-        [
-          "Contain now",
-          "An active former supplier account can export customer records.",
-        ],
-        [
-          "Restrict access",
-          "A sensitive backup sits behind a tightly limited recovery role. Verify that boundary.",
-        ],
-        [
-          "Schedule a fix",
-          "An unnecessary public test page contains sample data only.",
-        ],
-        [
-          "Monitor",
-          "An isolated demo workspace has no production connection. Recheck when its scope changes.",
-        ],
-      ],
-    },
-    {
-      kind: "controls",
-      title: "Four controls around one export",
-      items: [
-        [
-          "Prevent",
-          "Expire vendor access and require separate permission for exports.",
-        ],
-        [
-          "Detect",
-          "Flag an export from an account outside its approved window.",
-        ],
-        [
-          "Respond",
-          "Route the event to the incident lead and contain affected sessions.",
-        ],
-        [
-          "Recover",
-          "Restore approved access after testing the corrected permissions.",
-        ],
-      ],
-    },
-    {
-      kind: "ownership",
-      title: "Who makes the call?",
-      items: [
-        [
-          "Service owner",
-          "Defines which access is essential and what an interruption would affect.",
-        ],
-        [
-          "Security lead",
-          "Assesses the signal, coordinates containment and records the decision.",
-        ],
-        [
-          "Operations",
-          "Tests recovery with the service owner before reopening access.",
-        ],
-      ],
-    },
-    {
-      kind: "scenario",
-      title: "An export starts after the contract ends",
-      items: [
-        [
-          "Confirm",
-          "Compare the account, export event and contract end date. Preserve the relevant logs.",
-        ],
-        [
-          "Contain",
-          "Follow the agreed authority to suspend access and restrict the exported file.",
-        ],
-        [
-          "Assess",
-          "Determine what was accessed and involve the designated privacy or legal lead for any notification decisions.",
-        ],
-        [
-          "Rehearse",
-          "Replay the scenario with the backup responder and record any decision that lacked an owner.",
-        ],
-      ],
-    },
-    {
-      kind: "security",
-      title: "What evidence would stand up to review?",
-      items: [
-        [
-          "Access decision",
-          "A dated approval links each role to its sponsor and expiry date.",
-        ],
-        [
-          "Control test",
-          "A recorded test shows whether an expired account could still export.",
-        ],
-        [
-          "Remediation",
-          "A named owner records the fix, retest and any remaining exception.",
-        ],
-      ],
-    },
-    {
-      kind: "response",
-      title: "From a signal to a verified fix",
-      items: [
-        [
-          "Observe",
-          "Collect access and export events with a shared request identifier.",
-        ],
-        ["Triage", "Check the affected data and assign a response owner."],
-        [
-          "Act",
-          "Use the agreed playbook and record the scope of containment.",
-        ],
-        [
-          "Verify",
-          "Repeat the access check and update the alert if it missed a step.",
-        ],
-      ],
-    },
-    {
-      kind: "faq",
-      items: [
-        [
-          "Where should an exposure review start?",
-          "Choose one business-critical action. Trace every identity, integration and vendor that can perform it, then compare actual access with the owner’s expectations.",
-        ],
-        [
-          "How do we prioritize findings with the same severity?",
-          "Look at reachability, business impact, existing safeguards and signs of active misuse. Record the reasoning and when the priority should be revisited.",
-        ],
-        [
-          "Does an evidence review certify compliance?",
-          "No. It identifies what a control covers, how it was tested and where evidence is missing. Formal assurance depends on the applicable requirements and the scope of an independent assessment.",
-        ],
-      ],
-    },
+  description: "See which identities, applications and partners can reach your most important records. Prioritize practical safeguards, test their behavior and prepare your team to respond when something changes.",
+  metadata: { title: "Cybersecurity Services | Risk, Access and Incident Readiness", description: "Review identity, application and cloud security, prioritize exposure, plan remediation and rehearse incident response." },
+  cta: "Bring one critical access path into focus.",
+  action: "Start a Project",
+  closing: { description: "Start with the systems you depend on and the permissions or incidents that concern you. Do not send secrets or confidential records." },
+} satisfies ServiceExperience;
+
+export const safeguards = {
+  title: "Protection starts with a defined business boundary.",
+  items: [
+    ["Identity & access", "Review role assignments, privileged accounts, authentication and joiner, mover and leaver processes against actual business responsibilities."],
+    ["Application & API security", "Review authorized access boundaries, validation, dependencies and sensitive data handling within an agreed testing scope."],
+    ["Cloud configuration", "Inspect identity policies, network exposure, storage permissions, logging and backup access with environment owners."],
+    ["Security monitoring", "Agree which signals warrant review, who owns investigation and how evidence is retained without exposing unnecessary personal data."],
+    ["Remediation & verification", "Prioritize by business impact and reachable exposure. Record the owner, planned fix, retest and exceptions."],
   ],
-  cta: "Bring one access path into focus.",
-  action: "Discuss a risk review",
-} satisfies Pilot;
+} satisfies Section;
+
+export const accessCases = [
+  { label: "Accounts employee", role: "Finance analyst", sponsor: "Finance manager", expiry: "Current assignment", access: "View assigned invoices", status: "Review and retain", reason: "The access matches a documented responsibility. Confirm the sponsor and review schedule." },
+  { label: "Former supplier", role: "Vendor support", sponsor: "Contract ended", expiry: "Expired", access: "Customer export", status: "Escalate for removal", reason: "The access no longer has a valid business purpose. Follow authorized containment and preserve relevant evidence." },
+  { label: "Service integration", role: "Automated process", sponsor: "Not recorded", expiry: "Not recorded", access: "Read order status", status: "Confirm ownership", reason: "Identify the service owner and required scope. Do not revoke a live integration blindly; plan a controlled change." },
+] as const;
+
+export const response = {
+  title: "Practice decisions before they are urgent.",
+  items: [
+    ["Confirm", "Validate the signal and affected business action. Preserve relevant records under agreed access and retention rules."],
+    ["Contain", "Use the approved authority and playbook to limit exposure while considering business continuity."],
+    ["Recover", "Correct the control, verify it with an authorized test and reopen access only with the responsible owner’s approval."],
+    ["Learn", "Record what happened, the decisions taken and changes to prevention, detection and response."],
+  ],
+} satisfies Section;
+
+export const evidence = {
+  title: "Make every safeguard reviewable.",
+  items: [
+    ["Scope and inventory", "A record of reviewed assets, identities and agreed exclusions."],
+    ["Prioritized findings", "Business impact, existing safeguards, suggested remediation and named ownership."],
+    ["Control verification", "Documented retest results, unresolved exceptions and response rehearsal notes."],
+  ],
+} satisfies Section;
+
+export const questions: [string, string][] = [
+  ...narrative.faq,
+  ["Will testing affect live systems?", "Agree scope, permitted techniques, environments, timing and stop conditions before authorized testing. Use isolated test environments where practical."],
+  ["Can you support security improvements without replacing our tools?", "Start with existing identity, application and cloud controls. Recommend changes only where capability or evidence is insufficient."],
+  ["Can you guarantee that a system is secure?", "No review eliminates all risk. Define the scope, test controls within it and document remaining uncertainty and follow-up."],
+  ["What happens after we find an issue?", "Agree its impact, remediation owner and verification steps. For suspected incidents, use the designated response and notification decision process."],
+];

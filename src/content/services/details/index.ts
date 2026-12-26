@@ -5,7 +5,7 @@ import { narrative as aiAgentsAutomation, experience as aiAgentsAutomationExperi
 import { narrative as aiMachineLearning, experience as aiMachineLearningExperience } from "./ai-machine-learning";
 import { narrative as brandingDesign } from "./branding-design";
 import { narrative as businessCommunicationVoip } from "./business-communication-voip";
-import { narrative as cloudDevops } from "./cloud-devops";
+import { narrative as cloudDevops, experience as cloudDevopsExperience } from "./cloud-devops";
 import { narrative as customSoftwareDevelopment, experience as customSoftwareDevelopmentExperience } from "./custom-software-development";
 import { narrative as customerSupportOutsourcing } from "./customer-support-outsourcing";
 import { narrative as cybersecurity, experience as cybersecurityExperience } from "./cybersecurity";
@@ -16,12 +16,12 @@ import { narrative as engineeringTeams } from "./engineering-teams";
 import { narrative as gameDevelopment } from "./game-development";
 import { narrative as generativeAi, experience as generativeAiExperience } from "./generative-ai";
 import { narrative as googleWorkspace } from "./google-workspace";
-import { narrative as itConsulting } from "./it-consulting";
+import { narrative as itConsulting, experience as itConsultingExperience } from "./it-consulting";
 import { narrative as itTechnicalSupport } from "./it-technical-support";
 import { narrative as mobileAppDevelopment, experience as mobileAppDevelopmentExperience } from "./mobile-app-development";
 import { narrative as saasDevelopment, experience as saasDevelopmentExperience } from "./saas-development";
 import { narrative as softwareModernization, experience as softwareModernizationExperience } from "./software-modernization";
-import { narrative as softwareQualityAssurance } from "./software-quality-assurance";
+import { narrative as softwareQualityAssurance, experience as softwareQualityAssuranceExperience } from "./software-quality-assurance";
 import { narrative as uiUxDesign } from "./ui-ux-design";
 import { narrative as webDevelopment, experience as webDevelopmentExperience } from "./web-development";
 
@@ -59,6 +59,9 @@ const experiences: Partial<Record<ServiceSlug, ServiceExperience | Pilot>> = {
   "generative-ai": generativeAiExperience,
   "data-engineering-analytics": dataEngineeringAnalyticsExperience,
   cybersecurity: cybersecurityExperience,
+  "software-quality-assurance": softwareQualityAssuranceExperience,
+  "it-consulting": itConsultingExperience,
+  "cloud-devops": cloudDevopsExperience,
   "web-development": webDevelopmentExperience,
   "mobile-app-development": mobileAppDevelopmentExperience,
   "software-modernization": softwareModernizationExperience,
