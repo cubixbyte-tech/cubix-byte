@@ -1,7 +1,7 @@
 import { industries, solutions, type NavItem } from "@/config/navigation";
 import { getServiceRoute, type ServiceRoute, type ServiceSlug } from "../registry";
 import type { ServiceNarrative, ServiceExperience, Pilot } from "../types";
-import { narrative as aiAgentsAutomation } from "./ai-agents-automation";
+import { narrative as aiAgentsAutomation, experience as aiAgentsAutomationExperience } from "./ai-agents-automation";
 import { narrative as aiMachineLearning, experience as aiMachineLearningExperience } from "./ai-machine-learning";
 import { narrative as brandingDesign } from "./branding-design";
 import { narrative as businessCommunicationVoip } from "./business-communication-voip";
@@ -9,12 +9,12 @@ import { narrative as cloudDevops } from "./cloud-devops";
 import { narrative as customSoftwareDevelopment, experience as customSoftwareDevelopmentExperience } from "./custom-software-development";
 import { narrative as customerSupportOutsourcing } from "./customer-support-outsourcing";
 import { narrative as cybersecurity, experience as cybersecurityExperience } from "./cybersecurity";
-import { narrative as dataEngineeringAnalytics } from "./data-engineering-analytics";
+import { narrative as dataEngineeringAnalytics, experience as dataEngineeringAnalyticsExperience } from "./data-engineering-analytics";
 import { narrative as digitalMarketing } from "./digital-marketing";
 import { narrative as ecommerceDevelopment, experience as ecommerceDevelopmentExperience } from "./ecommerce-development";
 import { narrative as engineeringTeams } from "./engineering-teams";
 import { narrative as gameDevelopment } from "./game-development";
-import { narrative as generativeAi } from "./generative-ai";
+import { narrative as generativeAi, experience as generativeAiExperience } from "./generative-ai";
 import { narrative as googleWorkspace } from "./google-workspace";
 import { narrative as itConsulting } from "./it-consulting";
 import { narrative as itTechnicalSupport } from "./it-technical-support";
@@ -55,6 +55,9 @@ const narratives: Record<ServiceSlug, ServiceNarrative> = {
 const experiences: Partial<Record<ServiceSlug, ServiceExperience | Pilot>> = {
   "custom-software-development": customSoftwareDevelopmentExperience,
   "ai-machine-learning": aiMachineLearningExperience,
+  "ai-agents-automation": aiAgentsAutomationExperience,
+  "generative-ai": generativeAiExperience,
+  "data-engineering-analytics": dataEngineeringAnalyticsExperience,
   cybersecurity: cybersecurityExperience,
   "web-development": webDevelopmentExperience,
   "mobile-app-development": mobileAppDevelopmentExperience,

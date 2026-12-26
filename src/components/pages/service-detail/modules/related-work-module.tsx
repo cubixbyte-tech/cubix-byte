@@ -2,13 +2,19 @@ import { Eyebrow } from "@/components/ui";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { getServicePage } from "@/content/services/details";
-export function RelatedWorkModule({ slugs }: { slugs: string[] }) {
+export function RelatedWorkModule({
+  slugs,
+  heading = ["Where your software", "goes next."],
+}: {
+  slugs: string[];
+  heading?: [string, string];
+}) {
   return (
     <section className="grid gap-10 lg:grid-cols-[2fr_3fr]">
       <div>
         <Eyebrow>RELATED SERVICES</Eyebrow>
         <h2 className="typography-h2 max-w-[16ch]">
-          Where your software <span className="text-primary">goes next.</span>
+          {heading[0]} <span className="text-primary">{heading[1]}</span>
         </h2>
         <svg
           aria-hidden

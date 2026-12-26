@@ -122,3 +122,14 @@ new optimized concept artwork and a local client-side decision demonstration.
 These sources inform buyer questions and technical choices, not copied text,
 customer proof, partnerships or guaranteed outcomes. No publish-state,
 navigation, shared layout or dependency changes are included.
+
+## AI & Automation service pages
+
+The examples run locally on fictional records. They make no model calls, issue no real approvals and never upload files. They describe proposed project scope and demonstrate trade-offs. None of the figures represents client performance.
+
+- [Google’s Rules of ML](https://developers.google.com/machine-learning/guides/rules-of-ml) informed the baseline comparison. The support desk example includes a launch week in which the existing rule wins. [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) informed the review and monitoring questions. No certification is implied.
+- [Microsoft’s retrieval guidance](https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview) informed the source inspection example. Test both supported answers and a question outside the fictional source collection.
+- [Anthropic’s workflows and agents guide](https://www.anthropic.com/research/building-effective-agents) informed the distinction between fixed steps and tool selection. The dispatch example adds human approval, a missing reference and reconciliation after a timeout.
+- [dbt data tests](https://docs.getdbt.com/docs/build/data-tests) informed the unique-record and validation checks. The sample dashboard withholds a metric while a source is late and shows the corrected total after reconciliation.
+
+For review, test each example with keyboard controls, check the changing result and follow every hero anchor. All four routes retain their existing draft publication status.

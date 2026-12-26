@@ -1,3 +1,4 @@
+import { defaultPageCta } from "@/content/page-cta";
 import { PilotGraphic } from "./pilot-graphic";
 import type { ServiceExperience } from "@/content/services/types";
 import Image from "next/image";
@@ -152,8 +153,8 @@ export function ServiceDetailHero({
             {pilot?.description ?? service.description}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <ButtonLink href="/contact" variant="light">
-              {feature?.primary ?? "Start a project"}{" "}
+            <ButtonLink href={defaultPageCta.primaryAction.href} variant="light">
+              {defaultPageCta.primaryAction.label}{" "}
               <ArrowUpRight size={17} aria-hidden="true" />
             </ButtonLink>
             <ButtonLink

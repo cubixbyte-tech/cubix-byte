@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import { defaultPageCta } from "@/content/page-cta";
 import { useState } from "react";
 import { Check, ArrowUpRight } from "lucide-react";
 import { Eyebrow, ButtonLink } from "@/components/ui";
@@ -91,7 +92,7 @@ export function DecisionExplorer() {
                     </li>
                   ))}
                 </ul>
-                <ButtonLink href="/contact">
+                <ButtonLink href={defaultPageCta.secondaryAction.href}>
                   {action}
                   <ArrowUpRight aria-hidden size={17} />
                 </ButtonLink>
