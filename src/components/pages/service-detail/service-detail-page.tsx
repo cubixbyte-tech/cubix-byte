@@ -1,9 +1,11 @@
+import { SearchEngineOptimizationPage } from "./search-engine-optimization";
+import { StaffAugmentationPage } from "./staff-augmentation";
 import { TechnicalSupportPage } from "./it-technical-support";
 import { CustomerSupportPage } from "./customer-support-outsourcing";
 import { GoogleWorkspacePage } from "./google-workspace";
 import { BusinessCommunicationPage } from "./business-communication-voip";
 import { DigitalMarketingPage } from "./digital-marketing";
-import { EngineeringTeamsPage } from "./engineering-teams";
+import { DedicatedDevelopmentTeamsPage } from "./dedicated-development-teams";
 import { GameDevelopmentPage } from "./game-development";
 import { BrandingPage } from "./branding-design";
 import { UiUxDesignPage } from "./ui-ux-design";
@@ -45,12 +47,14 @@ import { OutcomesModule } from "./modules/outcomes-module";
 // Add bespoke compositions here only when their service-specific sections are
 // ready. The generic pilot/draft paths are transitional, not a design mandate.
 const bespokePages: Partial<Record<ServiceSlug, ComponentType<ServiceProps>>> = {
+  "search-engine-optimization": SearchEngineOptimizationPage,
+  "staff-augmentation": StaffAugmentationPage,
   "it-technical-support": TechnicalSupportPage,
   "customer-support-outsourcing": CustomerSupportPage,
   "google-workspace": GoogleWorkspacePage,
   "business-communication-voip": BusinessCommunicationPage,
   "digital-marketing": DigitalMarketingPage,
-  "engineering-teams": EngineeringTeamsPage,
+  "dedicated-development-teams": DedicatedDevelopmentTeamsPage,
   "game-development": GameDevelopmentPage,
   "branding-design": BrandingPage,
   "ui-ux-design": UiUxDesignPage,

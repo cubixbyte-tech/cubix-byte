@@ -51,14 +51,14 @@ export const pathways: Pathway[] = [
     question: "Who will manage the work?",
     guidance:
       "If your team runs planning and review, consider adding a specialist. If a separate group can own a product area, explore a dedicated team.",
-    routes: ["engineering-teams"],
+    routes: ["dedicated-development-teams", "staff-augmentation"],
   },
   {
     goal: "Improve product experience or digital growth",
     question: "Where do people turn back?",
     guidance:
       "Look at the journey from the search result to the first useful action. The gap may be in how the product is found, or in what happens after sign-up.",
-    routes: ["ui-ux-design", "digital-marketing"],
+    routes: ["ui-ux-design", "search-engine-optimization", "digital-marketing"],
   },
   {
     goal: "Set up reliable business communication and support",

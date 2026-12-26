@@ -173,3 +173,14 @@ Three separately generated original hero illustrations (product interface, physi
 | [Atlassian service management priorities](https://support.atlassian.com/jira-service-management-cloud/docs/what-are-priority-levels-in-jira-service-management/) | Illustrative incident triage by business impact and urgency, with evidence and authorized ownership, not universal priority or response promises. |
 
 Six independently generated, compressed WebP hero images are illustrative and do not depict verified CubixByte personnel, offices, customer projects or provider interfaces. Preserve the existing route registry (25 offerings, 23 detail routes), publication status and shared CTA. Confirm actual team capacity, technologies, operating hours, provider eligibility, migration scope and commercial terms before publishing. All six compositions remain page-local. The two selection demos operate locally and do not send data or alter real systems.
+
+
+## Independent routes for Engineering Delivery and Digital Growth
+
+The earlier combined-route configuration is superseded by the approved split: 25 offerings and 25 unique detail pages. The two existing experience images are kept for Dedicated Development Teams and Digital Marketing; separate generated illustrative hero images are used for Staff Augmentation and SEO.
+
+- [Devsinc services](https://devsinc.com/services/): distinguish an accountable product workstream from a client-directed skill gap. Dedicated Teams now describes team formation, ownership, roles and release review; Staff Augmentation describes specialist matching, integration and handover.
+- [Google Search Central SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) and [Search Console](https://developers.google.com/search/docs/monitor-debug/search-console-start): SEO has its own technical discovery, search intent and organic monitoring experience.
+- [Google Ads qualified leads](https://support.google.com/google-ads/answer/11459091): Digital Marketing focuses on campaigns, channel selection, landing pages, consent-ready measurement and qualified demand. Demonstration counts are synthetic.
+
+The registry enforces unique slugs. Both navigation and overview use the catalogue; related-service links connect each pair. The old engineering-teams URL redirects permanently to dedicated-development-teams. All services remain noindex and excluded from the sitemap until approval.

@@ -1,83 +1,48 @@
 import type { ServiceNarrative, ServiceExperience } from "../types";
 
 export const narrative = {
-  description:
-    "Connect search engine optimization and digital marketing to the actions that matter after a visit, from a qualified enquiry to a completed order.",
-  outcome: "Connect search intent to qualified demand",
-  problem: "Traffic rises while enquiries stay flat",
-  context:
-    "A campaign brings people to a broad category page. Their specific question goes unanswered and the next step is buried below unrelated offers.",
-  capabilities: [
-    [
-      "Search engine optimization",
-      "Match search intent to useful, discoverable pages.",
-    ],
-    [
-      "Campaign planning",
-      "Connect each audience and message to a relevant landing page.",
-    ],
-    ["Measurement", "Distinguish a visit from a qualified action."],
-  ],
-  process: [
-    "Map intent to landing pages",
-    "Check tracking against actual submissions",
-    "Compare enquiry quality across channels",
-  ],
-  uses: [
-    "A retailer helps shoppers find compatible accessories.",
-    "A consultancy routes service enquiries to the right team.",
-  ],
-  technology: [
-    "Measurement boundaries",
-    "Define conversion events, consent requirements and reporting ownership before comparing channels.",
-  ],
-  example:
-    "A campaign report separates form starts from completed enquiries and checks the latter against accepted records in the sales system.",
-  faq: [
-    [
-      "Should we start with SEO or a campaign?",
-      "Use search research to understand existing demand. A campaign can test a specific message when there is a clear audience and budget.",
-    ],
-    [
-      "Can rankings or lead volumes be guaranteed?",
-      "No. Competition, demand and platform changes affect both. Agree on measurable actions and how to interpret changes.",
-    ],
-  ],
-  solution: "ecommerce-marketplaces",
-  industry: "retail-ecommerce",
-  related: "branding-design",
-  cta: "Trace the path from search to enquiry.",
-  diagram: ["interface", "Search", "Visit", "Enquiry"],
+  description: "Plan campaigns around a defined audience, offer, creative, landing page and meaningful conversion.",
+  outcome: "Turn relevant campaign interest into qualified demand",
+  problem: "Advertising generates clicks, but demand remains unclear",
+  context: "A campaign sends people to a broad landing page and reports button clicks rather than accepted enquiries.",
+  capabilities: [["Campaign strategy","Define audience, channel, offer and budget."],["Creative and landing pages","Test a message that matches the visitor’s need."],["Conversion measurement","Validate completions and qualification against agreed records."]],
+  process: ["Define the audience and offer","Launch approved tests","Review qualified actions"],
+  uses: ["A service business tests distinct campaign messages.","A retailer evaluates campaign visits through completed purchases."],
+  technology: ["Measurement boundaries","Agree event definitions, consent, account ownership and reporting."],
+  example: "A campaign report distinguishes visits, form starts, completed enquiries and accepted leads.",
+  faq: [["Do you guarantee lead volume?", "No. Demand, competition, creative, budget and conversion experience affect results."],["Who controls the ad accounts and spend?", "Agree ownership, authorized access, billing, budget ceilings and approvals before launch."]],
+  solution: "ecommerce-marketplaces", industry: "retail-ecommerce", related: "search-engine-optimization",
+  cta: "What should the next campaign actually achieve?",
+  diagram: ["interface","Campaign","Landing page","Qualified action"],
 } satisfies ServiceNarrative;
-
 export const experience = {
   structuredData: "Service",
   heroVisual: {
-    heading: "Get discovered.", emphasis: "Give interest a direction.",
-    image: { src: "/services/digital-marketing/hero.webp", alt: "Illustrative search, website and analytics interfaces on desktop and mobile." },
-    primary: "Start a Project", secondary: "Explore the growth journey",
-    sections: [["Growth journey", "capabilities"], ["Search and campaigns", "channels"], ["Measurement", "measurement"], ["FAQs", "faq"]],
+    heading: "Reach the right audience.", emphasis: "Make the next action count.",
+    image: { src: "/services/digital-marketing/hero.webp", alt: "Illustrative digital campaign landing page and analytics workspace." },
+    primary: "Start a Project", secondary: "Explore campaign planning",
+    sections: [["Campaign journey","capabilities"],["Channels and creative","channels"],["Measurement","measurement"],["FAQs","faq"]],
   },
-  description: "Connect technical SEO, useful search-led content, paid campaigns and landing-page experience around the actions your business needs. Measure the path from relevant discovery to qualified demand without treating clicks as a sales result.",
-  metadata: { title: "SEO and Digital Marketing Services", description: "Explore technical SEO, search intent, content strategy, paid campaign planning, landing pages and conversion measurement." },
-  cta: "Where does your customer journey lose momentum?",
-  action: "Start a Project",
-  closing: { description: "Bring your website, audience, growth goals and any available performance data." },
+  description: "Plan digital marketing campaigns around audiences, offers, creative and relevant landing pages. Connect paid search, social, content and approved lifecycle campaigns to meaningful outcomes with clear budget and measurement boundaries.",
+  metadata: { title: "Digital Marketing and Campaign Strategy Services", description: "Explore paid search, social campaigns, creative strategy, landing pages, content and conversion measurement for qualified demand." },
+  cta: "What should the next campaign actually achieve?", action: "Start a Project",
+  closing: { description: "Bring your audience, offer, goals, current campaign data and planned budget." },
 } satisfies ServiceExperience;
 export const channels = [
-  { title: "Organic search", scope: ["Technical crawl and indexing review", "Search-intent research and content mapping", "On-page clarity, internal links and metadata", "Search Console monitoring and prioritization"], note: "Build useful, accessible pages that answer relevant questions; neither indexing nor rankings can be guaranteed." },
-  { title: "Digital campaigns", scope: ["Audience and offer definition", "Paid search or social campaign planning", "Relevant landing pages and creative testing", "Budget, conversion and quality review"], note: "Select channels around customer behavior, budget and consent-ready measurement. Spend and commercial targets are agreed separately." },
+  { title:"Paid search",scope:["Audience intent and keyword research","Campaign and offer alignment","Approved spend and conversion goals"],note:"Reach people with relevant intent; validate actual enquiry quality."},
+  { title:"Paid social and creative",scope:["Audience definition","Creative concepts and approved variants","Landing-page message continuity"],note:"Test a specific message and avoid treating engagement as sales."},
+  { title:"Content and lifecycle",scope:["Useful content around the customer journey","Approved email and follow-up workflows","Consent and audience preferences"],note:"Select channels and contact practices appropriate to the actual audience."},
 ] as const;
 export const funnel = [
-  ["Discovery", "Relevant search or campaign", "Impressions and qualified reach"],
-  ["Consideration", "A page answers the visitor’s intent", "Relevant visits and engagement"],
-  ["Action", "A clear form, call or checkout", "Validated completions, not button clicks"],
-  ["Quality", "Sales or operations reviews the outcome", "Accepted enquiries or completed orders"],
+  ["Campaign","Audience and offer","Relevant reach"],
+  ["Landing page","Clear message and next step","Relevant visits"],
+  ["Action","Completed form, call or purchase","Validated conversions"],
+  ["Quality","Sales or operations review","Accepted enquiries or orders"],
 ] as const;
-export const questions: [string, string][] = [
+export const questions: [string,string][] = [
   ...narrative.faq,
-  ["How long does SEO take?", "It depends on site health, competition, content and demand. Set a baseline and milestones rather than promising a ranking date."],
-  ["Do you manage advertising spend?", "Agree channels, account access, spend limits, billing and approval before any campaign launches."],
-  ["Can you improve an existing website?", "Yes, assess indexability, page intent, speed, navigation and conversion friction; coordinate implementation with the site owner."],
-  ["How do we measure meaningful results?", "Agree the definition of a qualified action, validate events against actual records and respect applicable consent preferences."],
+  ["How do we select channels?", "Compare the intended audience, offer, budget, sales cycle and measurable action before selecting paid or organic distribution."],
+  ["Can you improve campaign landing pages?", "Yes, review message alignment, form usability, trust information and conversion paths with the website owner."],
+  ["How do we know a lead is qualified?", "Agree the business definition and reconcile completed enquiries with accepted records."],
+  ["Is SEO included?", "SEO is a separate service focused on organic discovery. We can coordinate both where the growth plan calls for it."],
 ];

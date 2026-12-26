@@ -2,12 +2,13 @@
 
 ## Catalogue and routing
 
-The approved catalogue contains 25 offerings in seven categories and 23 unique
-detail URLs. Dedicated teams and staff augmentation share one route; SEO and
-digital marketing share another. Keep the existing slugs stable.
+The approved catalogue contains 25 offerings in seven categories and 25 unique
+detail URLs. Every offering has its own slug, metadata and experience. The
+former engineering-teams route permanently redirects to dedicated-development-teams;
+digital-marketing remains valid and search-engine-optimization is independent.
 
 - `src/content/services/registry.ts` owns category IDs, display labels, slugs,
-  navigation URLs, grouped route titles and publication state. Navigation,
+  navigation URLs, unique route titles and publication state. Navigation,
   static route discovery and sitemap consume this lightweight catalogue.
 - `src/content/services/overview.ts` owns the Services overview's copy and
   links; its sections stay in `src/components/pages/services/`.

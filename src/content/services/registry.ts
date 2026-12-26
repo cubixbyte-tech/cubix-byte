@@ -52,15 +52,15 @@ export const serviceCategories = [
     id: "engineering-delivery",
     label: "Engineering Delivery",
     items: [
-      service("Dedicated Development Teams", "engineering-teams"),
-      service("Staff Augmentation", "engineering-teams"),
+      service("Dedicated Development Teams", "dedicated-development-teams"),
+      service("Staff Augmentation", "staff-augmentation"),
     ],
   },
   {
     id: "digital-growth",
     label: "Digital Growth",
     items: [
-      service("Search Engine Optimization", "digital-marketing"),
+      service("Search Engine Optimization", "search-engine-optimization"),
       service("Digital Marketing", "digital-marketing"),
     ],
   },
@@ -99,10 +99,7 @@ for (const category of serviceCategories) {
   for (const item of category.items) {
     const existing = routes.get(item.slug);
     if (existing) {
-      if (existing.categoryId !== category.id) {
-        throw new Error(`Service ${item.slug} belongs to multiple categories`);
-      }
-      existing.title += " & " + item.label;
+      throw new Error(`Duplicate service route: ${item.slug}`);
     } else {
       routes.set(item.slug, {
         slug: item.slug,
