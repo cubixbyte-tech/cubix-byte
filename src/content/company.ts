@@ -153,10 +153,25 @@ export const companyPrinciplesContent = {
 
 export const companyGlobalPresenceContent = {
   eyebrow: "GLOBAL PRESENCE",
-  heading: "Rooted in Pakistan. Connected to the world.",
+  heading: "Rooted in Pakistan. Established in the United States.",
   description:
-    "Based in Lahore, Pakistan, CubixByte brings a globally minded approach to software engineering and digital collaboration. We aim to make working across geographical boundaries straightforward through clear communication, shared objectives and collaborative delivery.",
-  baseLabel: "Base: Lahore, Pakistan",
+    "With an LLC registered in Virginia, United States and our engineering base in Lahore, Pakistan, CubixByte brings an internationally focused approach to software engineering and digital collaboration. Clear communication, shared objectives and structured delivery keep work connected across timezones.",
+  locations: [
+    {
+      id: "virginia",
+      label: "UNITED STATES",
+      region: "Virginia, United States",
+      role: "Registered LLC",
+      details: ["Registered LLC", "US business presence"],
+    },
+    {
+      id: "lahore",
+      label: "PAKISTAN",
+      region: "Lahore, Pakistan",
+      role: "Engineering Base",
+      details: ["Engineering base", "Technology and delivery"],
+    },
+  ],
   themes: [
     "Engineering talent rooted in Pakistan",
     "International business focus",
