@@ -11,7 +11,6 @@ const sections: Record<string, string> = {
   work: "Work",
   industries: "Industries",
   solutions: "Solutions",
-  careers: "Careers",
   insights: "Insights",
   "privacy-policy": "Privacy Policy",
   "terms-of-use": "Terms of Use",
