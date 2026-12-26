@@ -11,7 +11,7 @@ import { narrative as customerSupportOutsourcing } from "./customer-support-outs
 import { narrative as cybersecurity, experience as cybersecurityExperience } from "./cybersecurity";
 import { narrative as dataEngineeringAnalytics } from "./data-engineering-analytics";
 import { narrative as digitalMarketing } from "./digital-marketing";
-import { narrative as ecommerceDevelopment } from "./ecommerce-development";
+import { narrative as ecommerceDevelopment, experience as ecommerceDevelopmentExperience } from "./ecommerce-development";
 import { narrative as engineeringTeams } from "./engineering-teams";
 import { narrative as gameDevelopment } from "./game-development";
 import { narrative as generativeAi } from "./generative-ai";
@@ -19,8 +19,8 @@ import { narrative as googleWorkspace } from "./google-workspace";
 import { narrative as itConsulting } from "./it-consulting";
 import { narrative as itTechnicalSupport } from "./it-technical-support";
 import { narrative as mobileAppDevelopment, experience as mobileAppDevelopmentExperience } from "./mobile-app-development";
-import { narrative as saasDevelopment } from "./saas-development";
-import { narrative as softwareModernization } from "./software-modernization";
+import { narrative as saasDevelopment, experience as saasDevelopmentExperience } from "./saas-development";
+import { narrative as softwareModernization, experience as softwareModernizationExperience } from "./software-modernization";
 import { narrative as softwareQualityAssurance } from "./software-quality-assurance";
 import { narrative as uiUxDesign } from "./ui-ux-design";
 import { narrative as webDevelopment, experience as webDevelopmentExperience } from "./web-development";
@@ -58,6 +58,9 @@ const experiences: Partial<Record<ServiceSlug, ServiceExperience | Pilot>> = {
   cybersecurity: cybersecurityExperience,
   "web-development": webDevelopmentExperience,
   "mobile-app-development": mobileAppDevelopmentExperience,
+  "software-modernization": softwareModernizationExperience,
+  "ecommerce-development": ecommerceDevelopmentExperience,
+  "saas-development": saasDevelopmentExperience,
 };
 
 function destination(items: readonly NavItem[], href: string): NavItem {
