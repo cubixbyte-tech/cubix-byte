@@ -97,3 +97,28 @@ permission decisions, and a release artifact timeline. Both are illustrative
 and do not transmit data, imply customer results or promise platform approval.
 Related links resolve through the existing registry. The remaining service
 routes are unchanged.
+
+## Software Engineering: SaaS, E-commerce and Modernization (2026-12-26)
+
+Three independent compositions use the same route registry and shell. Each has
+new optimized concept artwork and a local client-side decision demonstration.
+
+- [Netguru SaaS development](https://www.netguru.com/services/saas-development)
+  and [Microsoft multitenant architecture](https://learn.microsoft.com/en-us/azure/architecture/guide/saas-multitenant-solution-architecture/):
+  distinguish initial product scope from scale, tenant isolation from user roles,
+  and commercial entitlements from actual server authorization. The workspace
+  demo has fictional plan/role combinations, not persistent user data.
+- [Netguru e-commerce](https://www.netguru.com/services/ecommerce-development)
+  and [Shopify order management](https://shopify.dev/docs/apps/build/orders-fulfillment/order-management-apps):
+  distinguish retail, B2B and marketplaces; explain the connection between
+  inventory reservation, payment acknowledgment and fulfillment/returns. The
+  simulated order never calls a payment, stock or fulfillment service.
+- [Netguru modernization](https://www.netguru.com/services/replatforming-and-modernization-services)
+  and [Microsoft Strangler Fig pattern](https://learn.microsoft.com/azure/architecture/patterns/strangler-fig):
+  use a risk-based retain/refactor/replatform/replace comparison and an example
+  of testing a bounded replacement in parallel before cutover. Do not promise
+  zero downtime or assume rollback after data writes is safe.
+
+These sources inform buyer questions and technical choices, not copied text,
+customer proof, partnerships or guaranteed outcomes. No publish-state,
+navigation, shared layout or dependency changes are included.
