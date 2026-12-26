@@ -1,19 +1,14 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
+import { servicesArtwork } from "@/config/artwork";
 import { PageShell } from "@/components/shared/page-shell";
 import { servicePages } from "@/components/pages/service-detail/content";
 import {
-  ServiceDetailHero,
-  ServiceDetailProblem,
-  ServiceDetailCapabilities,
-  ServiceDetailProcess,
-  ServiceDetailUseCases,
-  ServiceDetailTechnology,
-  ServiceDetailRelatedWork,
-  ServiceDetailFaq,
+  ServiceDetailPage,
   serviceDetailCta,
 } from "@/components/pages/service-detail";
+import { serviceDetail } from "@/components/pages/service-detail/service-detail-content";
 
 export const ensureStatic = "navigation";
 
@@ -25,11 +20,14 @@ export function generateStaticParams() {
 
 async function getService(params: Props["params"]) {
   const { slug } = await params;
-  return servicePages.get(slug) ?? notFound();
+  return serviceDetail(slug) ?? notFound();
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { title, description, href } = await getService(params);
+  const {
+    metadata: { title, description },
+    service: { href },
+  } = await getService(params);
   return {
     title,
     description,
@@ -51,24 +49,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 async function ServiceContent({ params }: Props) {
-  const service = await getService(params);
+  const { service, pilot } = await getService(params);
   return (
-    <PageShell artwork="subtle" cta={serviceDetailCta(service)}>
-      <ServiceDetailHero service={service} />
-      <ServiceDetailProblem service={service} />
-      <ServiceDetailCapabilities service={service} />
-      <ServiceDetailProcess service={service} />
-      <ServiceDetailUseCases service={service} />
-      <ServiceDetailTechnology service={service} />
-      <ServiceDetailRelatedWork service={service} />
-      <ServiceDetailFaq service={service} />
+    <PageShell artwork={servicesArtwork} cta={serviceDetailCta(service, pilot)}>
+      <ServiceDetailPage service={service} pilot={pilot} />
     </PageShell>
   );
 }
 
 export default function ServicePage({ params }: Props) {
   return (
-    <Suspense fallback={null}>
+    <Suspense
+      fallback={
+        <main id="main-content" tabIndex={-1} aria-busy="true" className="min-h-screen">
+          <span className="sr-only" role="status">Loading service details…</span>
+        </main>
+      }
+    >
       <ServiceContent params={params} />
     </Suspense>
   );

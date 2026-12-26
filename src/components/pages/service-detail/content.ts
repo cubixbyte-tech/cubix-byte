@@ -8,6 +8,7 @@ import {
 
 type Pair = [string, string];
 type Narrative = {
+  heroImage?: { src: `/${string}`; alt: string };
   description: string;
   problem: string;
   outcome: string;
