@@ -29,6 +29,7 @@ function ProductPreview({ item }: { item: (typeof capabilities)[number] }) {
         ))}
       </div>
       <div className="min-w-0 flex-1 p-4 sm:p-8">
+        <div className="typography-label mb-4 text-muted-foreground">Illustrative interface</div>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <strong className="typography-h4">{item.title}</strong>
           <span className="rounded-full bg-mineral px-3 py-1 text-sm font-semibold">
@@ -108,7 +109,7 @@ function ProductPreview({ item }: { item: (typeof capabilities)[number] }) {
 }
 
 export function SoftwareCapabilities() {
-  const [selected, select] = useState(2);
+  const [selected, select] = useState(0);
   const item = capabilities[selected];
   return (
     <section aria-labelledby="capabilities-title">
@@ -116,6 +117,10 @@ export function SoftwareCapabilities() {
       <h2 id="capabilities-title" className="typography-h2 text-balance">
         What we can build around your business.
       </h2>
+      <p className="typography-body-large mt-4 max-w-[64ch] text-muted-foreground">
+        Explore new products, business systems and integrations. The examples
+        below demonstrate possible capabilities, not completed client projects.
+      </p>
       <div className="mt-10 grid items-center gap-6 lg:grid-cols-[.85fr_1.3fr] lg:gap-16">
         <label className="grid gap-2 font-semibold lg:hidden">
           Choose a capability

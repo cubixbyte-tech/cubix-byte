@@ -14,14 +14,14 @@ import { SoftwareDelivery, SoftwareOwnership, SoftwareStack } from "./software-d
 export function CustomSoftwarePage() {
   return (
     <div id="service-guide" className="grid scroll-mt-28 gap-16 lg:gap-24">
-      <div id="problem" className="min-w-0 scroll-mt-24">
-        <BusinessChallenge />
+      <div id="capabilities" className="min-w-0 scroll-mt-24">
+        <SoftwareCapabilities />
       </div>
       <div id="approach" className="min-w-0 scroll-mt-24">
         <DecisionExplorer />
       </div>
-      <div id="capabilities" className="min-w-0 scroll-mt-24">
-        <SoftwareCapabilities />
+      <div id="problem" className="min-w-0 scroll-mt-24">
+        <BusinessChallenge />
       </div>
       <div id="simulation" className="min-w-0 scroll-mt-24">
         <OrderWorkflow />

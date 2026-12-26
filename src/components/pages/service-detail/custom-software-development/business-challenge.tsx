@@ -8,7 +8,7 @@ export function BusinessChallenge() {
   return (
     <section className="grid items-center gap-y-10 lg:grid-cols-[45%_10%_45%]">
       <div>
-        <Eyebrow>THE BUSINESS CHALLENGE</Eyebrow>
+        <Eyebrow>ILLUSTRATIVE BUSINESS CHALLENGE</Eyebrow>
         <h2 className="typography-h2 text-balance">
           One request.
           <br />

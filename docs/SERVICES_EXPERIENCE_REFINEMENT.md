@@ -1,0 +1,70 @@
+# Services experience — overview and Custom Software
+
+Date: 26 December 2026. This refinement depends on the services architecture
+branch and retains its 25 offerings, 23 detail URLs, draft indexing policy,
+PageShell and site-wide branding.
+
+## Research notes
+
+The earlier Service Experience Master Brief is the editorial basis. The following
+published references were checked again for this implementation:
+
+- [Devsinc custom software services](https://devsinc.com/services/custom-software-development/):
+  the buyer needs to understand complete applications, integrations and the fit
+  of existing systems, not just one workflow example.
+- [Netguru web application development](https://www.netguru.com/services/web-application-development-services):
+  concrete discovery, design, architecture and delivery artifacts help a buyer
+  understand what a software engagement produces. The reference is also useful
+  for the next web development page.
+- [Netguru web development](https://www.netguru.com/services/web-development) and
+  [web.dev Web Vitals](https://web.dev/articles/vitals): future web content should
+  distinguish content websites from applications and explain performance criteria.
+- [Apple App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/)
+  and [device testing guidance](https://developer.apple.com/help/app-review/before-submitting-for-review/test-compatible-devices):
+  future mobile content should distinguish development, real-device testing,
+  submission preparation and platform review. No approval guarantee.
+
+The benchmarks informed buyer questions and structure, not copy, artwork,
+client lists, statistics or exact layouts. No claim about CubixByte's commercial
+commitments or results is inferred from these sources.
+
+## Implemented decisions
+
+### Overview
+
+- Keep the approved dark hero, existing beginning-to-end editorial structure
+  and company-level collaboration strip. Make the breadth of services clear in
+  the hero and give directory links comfortable target sizes.
+- Replace the vertical engagement list with a Mineral-background, five-item
+  horizontal scroller. The diagrams represent sequential scoped delivery,
+  an aligned team, a specialist joining a team, evidence-based discovery and
+  ongoing improvement. They are original HTML/CSS compositions and existing
+  icon primitives, not purchased stock, copied layouts or AI-generated client
+  evidence.
+- Use native scroll, snap, previous/next buttons, a visible position indicator
+  and a keyboard-focusable list. No scroll hijacking, auto-play, dependency,
+  global CSS change or additional artwork downloads. Reduced-motion preference
+  disables smooth programmed scrolling.
+
+### Custom Software Development
+
+- The hero explicitly names the service and describes new-product development,
+  existing-system evolution and integration.
+- Put the product-capability explorer first, including a new digital product
+  option and examples beyond order management. Follow with the existing
+  build/integrate/modernize decision and a labelled illustrative business
+  challenge and workflow.
+- Preserve the current hero artwork, architecture layers, workflow simulation,
+  sector examples and security/ownership interactions. Broaden delivery
+  milestones to cover scoped discovery, prototype/architecture, working
+  software and tests, release/handover, and improvements.
+- No unverified client results. The sample interfaces and industry examples
+  are illustrative; approved collaborations are company-level.
+
+## Next production batch
+
+Web Development and Mobile App Development get independently authored
+compositions, technical decision aids and original hero artwork. The remaining
+routes stay unindexed until their individual experiences and scope are reviewed.
+The four recently added business operations/support offerings need confirmed
+provider and operating scope before publication.
