@@ -1,3 +1,7 @@
+import { CloudDevopsPage } from "./cloud-devops";
+import { CybersecurityPage } from "./cybersecurity";
+import { ConsultingPage } from "./it-consulting";
+import { QualityAssurancePage } from "./software-quality-assurance";
 import { AnalyticsPage } from "./data-engineering-analytics";
 import { AutomationPage } from "./ai-agents-automation";
 import { GenerativePage } from "./generative-ai";
@@ -32,6 +36,11 @@ import { OutcomesModule } from "./modules/outcomes-module";
 // Add bespoke compositions here only when their service-specific sections are
 // ready. The generic pilot/draft paths are transitional, not a design mandate.
 const bespokePages: Partial<Record<ServiceSlug, ComponentType<ServiceProps>>> = {
+  "cloud-devops": CloudDevopsPage,
+  "cybersecurity": CybersecurityPage,
+  "it-consulting": ConsultingPage,
+  "software-quality-assurance": QualityAssurancePage,
+
   "ai-machine-learning": MachineLearningPage,
   "generative-ai": GenerativePage,
   "ai-agents-automation": AutomationPage,

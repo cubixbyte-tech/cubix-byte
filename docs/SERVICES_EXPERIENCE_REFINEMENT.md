@@ -133,3 +133,14 @@ The examples run locally on fictional records. They make no model calls, issue n
 - [dbt data tests](https://docs.getdbt.com/docs/build/data-tests) informed the unique-record and validation checks. The sample dashboard withholds a metric while a source is late and shows the corrected total after reconciliation.
 
 For review, test each example with keyboard controls, check the changing result and follow every hero anchor. All four routes retain their existing draft publication status.
+
+## Cloud, Security & Strategy service pages
+
+Four dedicated compositions and original contact-sheet-derived hero illustrations (individual WebP files). The interactions use fictional examples and local state, not infrastructure integrations, live security assessments, or actual client release data.
+
+- [AWS Well-Architected: reversible changes](https://docs.aws.amazon.com/wellarchitected/latest/operational-excellence-pillar/ops_dev_integ_freq_sm_rev_chg.html) and [testing and rollback](https://docs.aws.amazon.com/wellarchitected/latest/operational-excellence-pillar/ops_mit_deploy_risks_auto_testing_and_rollback.html): stage a release, pause when signals break a predefined limit, and verify compatibility before restoration. Missing telemetry is a hold, not a pass.
+- [NIST SP 800-61 Rev. 3](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf): integrate incident readiness with governance, identification, protection, detection and response/recovery. The access register is a fictional review with different ownership conditions; it performs no real changes. No formal certification or guaranteed security is claimed.
+- [Microsoft Cloud Adoption Framework](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/overview) informed business objectives, governance and operating responsibility. The consulting exercise is vendor-neutral and compares three approaches rather than inventing cost/time estimates or ranking options without evidence.
+- [ISTQB foundation syllabus, risk-based testing](https://istqb.org/wp-content/uploads/2024/11/ISTQB-CTFL_Syllabus_2018_v3.1.1.pdf#page=74) informed coverage prioritized by customer impact and the release evidence panel. A test pass is limited to its scope; a missing or unstable check is not a pass. No formal certification is implied.
+
+All four retain existing draft metadata, route slugs, PageShell artwork, shared hero and closing CTA destinations. Review visual layout and all example states before publication.
