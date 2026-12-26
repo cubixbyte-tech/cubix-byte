@@ -1,5 +1,7 @@
 import type { ComponentType } from "react";
 import type { ServiceSlug } from "@/content/services/registry";
+import { WebDevelopmentPage } from "./web-development/web-development-page";
+import { MobileDevelopmentPage } from "./mobile-app-development/mobile-development-page";
 import { CustomSoftwarePage } from "./custom-software-development/custom-software-page";
 import type { ServiceModule, ServiceExperience, Pilot } from "@/content/services/types";
 import type { ServiceProps } from "@/content/services/details";
@@ -24,6 +26,8 @@ import { OutcomesModule } from "./modules/outcomes-module";
 // ready. The generic pilot/draft paths are transitional, not a design mandate.
 const bespokePages: Partial<Record<ServiceSlug, ComponentType<ServiceProps>>> = {
   "custom-software-development": CustomSoftwarePage,
+  "web-development": WebDevelopmentPage,
+  "mobile-app-development": MobileDevelopmentPage,
 };
 
 function renderModule(block: ServiceModule) {

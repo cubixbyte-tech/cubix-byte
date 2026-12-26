@@ -68,3 +68,32 @@ compositions, technical decision aids and original hero artwork. The remaining
 routes stay unindexed until their individual experiences and scope are reviewed.
 The four recently added business operations/support offerings need confirmed
 provider and operating scope before publication.
+
+## Software Engineering: Web and Mobile experiences (2026-12-26)
+
+Web and Mobile now have separate page compositions and optimized, original concept art.
+They use the existing service registry, PageShell, hero and FAQ primitives without
+changing other pages or the indexing gate. The illustrations are mockups, not client work.
+
+Research references and decisions:
+- [Netguru web development](https://www.netguru.com/services/web-development):
+  distinguish a public website, a browser application and an authenticated portal;
+  explain rendering, editorial ownership and integrations from a buyer perspective.
+- [Netguru mobile development](https://www.netguru.com/services/mobile-development):
+  discuss native, cross-platform and PWA paths against device constraints instead of
+  presenting a technology logo wall.
+- [Google Search Central: site moves](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes):
+  cover URL mapping, redirects and canonical validation in launch readiness;
+  do not guarantee preservation of rankings.
+- [Android offline-first architecture](https://developer.android.com/topic/architecture/data-layer/offline-first):
+  demonstrate local persistence, retry and acknowledged synchronization as separate states.
+- [Apple App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/):
+  plan on-device testing, submission materials and reviewer access; no promise of approval.
+
+Web uses an editorial capability directory, a desktop/mobile booking-layout
+preview, and a release readiness checklist. Mobile uses a platform trade-off
+comparison, a manually controlled offline inspection simulation, device and
+permission decisions, and a release artifact timeline. Both are illustrative
+and do not transmit data, imply customer results or promise platform approval.
+Related links resolve through the existing registry. The remaining service
+routes are unchanged.

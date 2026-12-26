@@ -18,12 +18,12 @@ import { narrative as generativeAi } from "./generative-ai";
 import { narrative as googleWorkspace } from "./google-workspace";
 import { narrative as itConsulting } from "./it-consulting";
 import { narrative as itTechnicalSupport } from "./it-technical-support";
-import { narrative as mobileAppDevelopment } from "./mobile-app-development";
+import { narrative as mobileAppDevelopment, experience as mobileAppDevelopmentExperience } from "./mobile-app-development";
 import { narrative as saasDevelopment } from "./saas-development";
 import { narrative as softwareModernization } from "./software-modernization";
 import { narrative as softwareQualityAssurance } from "./software-quality-assurance";
 import { narrative as uiUxDesign } from "./ui-ux-design";
-import { narrative as webDevelopment } from "./web-development";
+import { narrative as webDevelopment, experience as webDevelopmentExperience } from "./web-development";
 
 // A missing (or extra) service content record fails TypeScript validation.
 const narratives: Record<ServiceSlug, ServiceNarrative> = {
@@ -56,6 +56,8 @@ const experiences: Partial<Record<ServiceSlug, ServiceExperience | Pilot>> = {
   "custom-software-development": customSoftwareDevelopmentExperience,
   "ai-machine-learning": aiMachineLearningExperience,
   cybersecurity: cybersecurityExperience,
+  "web-development": webDevelopmentExperience,
+  "mobile-app-development": mobileAppDevelopmentExperience,
 };
 
 function destination(items: readonly NavItem[], href: string): NavItem {
