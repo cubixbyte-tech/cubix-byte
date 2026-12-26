@@ -1,3 +1,129 @@
+import type { ServiceNarrative, ServiceExperience, ServiceFaq } from "../types";
+import type { ServiceSlug } from "../registry";
+
+export const narrative = {
+  description:
+    "Build software around the way your operation works. Connect approvals, exceptions and records across teams without losing the history of a decision.",
+  outcome: "Keep the same order in view from quote to invoice",
+  problem: "One request, three versions of the truth",
+  context:
+    "Sales changes a quote after finance approves it. Operations still sees yesterday’s price. The problem begins when each team owns a different copy of the agreement.",
+  capabilities: [
+    ["Workflow design", "Map who can change a request at each stage."],
+    [
+      "System integration",
+      "Pass approved changes to billing and fulfillment once.",
+    ],
+    [
+      "Audit history",
+      "Show the previous value, the author and the reason for a change.",
+    ],
+  ],
+  process: [
+    "Trace a disputed order",
+    "Prototype the approval boundary",
+    "Reconcile old and new records in parallel",
+  ],
+  uses: [
+    "A purchasing desk routes exceptions by spend limit.",
+    "A dispatch team reschedules a job without retyping the order.",
+  ],
+  technology: [
+    "Record ownership",
+    "Decide which system can write each field before connecting APIs. Use a stable request ID to recognize retries.",
+  ],
+  example:
+    "A revised quote keeps its original ID. A price change invalidates approval and blocks invoicing until finance reviews the difference.",
+  faq: [
+    [
+      "Should we customize an existing tool first?",
+      "Check whether its standard permissions and extension points can express your approval rules. Build only the missing pieces.",
+    ],
+    [
+      "How do we move existing records?",
+      "Match identifiers, rehearse the import on a copy and compare totals before switching writes.",
+    ],
+  ],
+  solution: "enterprise-management-systems",
+  industry: "logistics",
+  related: "software-modernization",
+  cta: "Bring a workflow that keeps breaking.",
+  diagram: ["workflow", "Quote", "Approval", "Invoice"],
+} satisfies ServiceNarrative;
+
+export const experience = {
+  structuredData: "Service",
+  heroVisual: {
+    heading: "Software built around the way",
+    emphasis: "you work.",
+    image: {
+      src: "/services/custom-software-development/ecosystem.webp",
+      alt: "An order management system connects inventory, operations, finance and the customer portal.",
+    },
+    primary: "Discuss your project",
+    secondary: "Explore what we build",
+    sections: [
+      ["Approach", "approach"],
+      ["Capabilities", "capabilities"],
+      ["Workflow", "simulation"],
+      ["Delivery", "process"],
+    ],
+  },
+  description:
+    "Build portals, internal tools and integrations around the decisions your teams make every day. See how one delivery change moves from sales to the warehouse.",
+  metadata: {
+    title: "Custom Software Development for Business Workflows",
+    description:
+      "Explore custom software development for business workflows. Compare building, integrating and modernizing through an interactive order management example.",
+  },
+  cta: "What would you build if your software worked your way?",
+  action: "Discuss your project",
+  closing: {
+    eyebrow: "START WITH YOUR WORKFLOW",
+    description:
+      "Bring us a process that takes too long or an idea you’re ready to test.",
+    secondaryAction: { href: "/services", label: "Explore all services" },
+  },
+} satisfies ServiceExperience;
+
+export const relatedServices: ServiceSlug[] = [
+  "software-modernization",
+  "web-development",
+  "mobile-app-development",
+  "cloud-devops",
+  "software-quality-assurance",
+];
+
+export const faq = {
+  heading: ["Questions before you", "build."],
+  items: [
+    [
+      "How do you estimate cost and timeline?",
+      "We trace one complete task, including exceptions, integrations and data migration. That gives us a first release to estimate and a list of assumptions to check before committing to dates.",
+    ],
+    [
+      "Can we keep our existing systems?",
+      "Yes, where they still fit. For example, your warehouse can keep its picking software while a new order portal checks dispatch status before accepting a change.",
+    ],
+    [
+      "Can operations continue during migration?",
+      "Compare a read-only copy against live records first. Move one team at a time and agree when to roll back. If writes must pause, plan how to replay queued requests.",
+    ],
+    [
+      "Who owns the source code?",
+      "The agreement defines ownership and access. Clarify repository access, rights to custom code and any third-party licences before development starts.",
+    ],
+    [
+      "What if our priorities change during development?",
+      "Review the change against the next release. Decide together what to swap out, what can wait and whether the estimate needs to change.",
+    ],
+    [
+      "What happens after launch?",
+      "Agree who receives alerts, who can deploy fixes and how to escalate incidents. Your team can take over with a handover plan or discuss ongoing support.",
+    ],
+  ],
+} satisfies ServiceFaq;
+
 export const approaches = [
   {
     label: "Build new",

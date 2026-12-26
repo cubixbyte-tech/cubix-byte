@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Check, ArrowRight, RotateCcw } from "lucide-react";
 import { Button, Eyebrow } from "@/components/ui";
-import { scenarios } from "@/content/custom-software-development";
+import { scenarios } from "@/content/services/details/custom-software-development";
 
 function OrderPath({
   question,

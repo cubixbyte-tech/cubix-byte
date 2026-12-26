@@ -1,5 +1,5 @@
 import { Eyebrow } from "@/components/ui";
-import type { ServiceProps } from "./content";
+import type { ServiceProps } from "@/content/services/details";
 export function ServiceDetailTechnology({ service }: ServiceProps) {
   return (
     <section className="grid gap-6 border-y border-border-strong py-10 md:grid-cols-2">
