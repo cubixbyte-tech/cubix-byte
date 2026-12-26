@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { defaultPageCta } from "@/content/page-cta";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { ButtonLink, Eyebrow } from "@/components/ui";
 
@@ -107,8 +108,8 @@ export function ServicesHero() {
             the expertise that fits the work.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <ButtonLink href="/contact" variant="light">
-              Start a project <ArrowUpRight size={17} aria-hidden="true" />
+            <ButtonLink href={defaultPageCta.primaryAction.href} variant="light">
+              {defaultPageCta.primaryAction.label} <ArrowUpRight size={17} aria-hidden="true" />
             </ButtonLink>
             <ButtonLink
               href="#delivery"

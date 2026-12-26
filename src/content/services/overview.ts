@@ -1,3 +1,4 @@
+import { defaultPageCta } from "@/content/page-cta";
 import type { PageCtaProps } from "@/components/shared/page-cta";
 import type { ServiceCategoryId, ServiceSlug } from "./registry";
 
@@ -6,7 +7,8 @@ export const finalCta = {
   title: "Start with the work that matters most.",
   description:
     "Tell us what needs to change and what has to keep working along the way.",
-  primaryAction: { label: "Start a project", href: "/contact" },
+  primaryAction: defaultPageCta.primaryAction,
+  secondaryAction: defaultPageCta.secondaryAction,
 } satisfies PageCtaProps;
 
 type Pathway = {
