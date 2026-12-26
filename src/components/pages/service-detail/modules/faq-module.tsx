@@ -1,11 +1,11 @@
 import { Plus } from "lucide-react";
-import type { ServiceProps } from "./content";
-export function ServiceDetailFaq({ service }: ServiceProps) {
+
+export function ServiceDetailFaq({ items }: { items: [string, string][] }) {
   return (
     <section className="grid gap-7 lg:grid-cols-[1fr_2fr]">
       <h2 className="typography-h3">Before you begin</h2>
       <div>
-        {service.faq.map(([question, answer]) => (
+        {items.map(([question, answer]) => (
           <details
             key={question}
             className="group border-t border-border-strong"

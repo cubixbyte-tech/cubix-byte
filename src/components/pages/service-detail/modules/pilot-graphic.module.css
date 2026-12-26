@@ -1,0 +1,12 @@
+@media (prefers-reduced-motion: no-preference) {
+  .flow {
+    stroke-dasharray: 8 6;
+    animation: trace var(--motion-duration-cinematic) linear 4;
+  }
+}
+
+@keyframes trace {
+  to {
+    stroke-dashoffset: -28;
+  }
+}

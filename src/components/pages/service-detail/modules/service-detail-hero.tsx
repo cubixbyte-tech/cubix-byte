@@ -1,3 +1,6 @@
+import { PilotGraphic } from "./pilot-graphic";
+import type { Pilot } from "../service-detail-types";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -8,16 +11,16 @@ import {
   Layers3,
 } from "lucide-react";
 import { ButtonLink, Eyebrow } from "@/components/ui";
-import type { ServiceProps } from "./content";
+import type { ServicePageData, ServiceProps } from "../content";
 
 function DecisionDiagram({ service }: ServiceProps) {
   const [variant, ...labels] = service.diagram;
   return (
     <figure
-      className="rounded-lg bg-surface-inverse p-6 text-ivory md:p-9"
+      className="mx-auto w-full max-w-md text-ivory"
       data-surface="inverse"
     >
-      <figcaption className="typography-label mb-8 flex items-center gap-2 text-mineral">
+      <figcaption className="typography-label mb-8 flex items-center justify-center gap-2 text-mineral">
         <span className="size-2 rounded-full bg-jade" />
         Illustrative{" "}
         {variant === "interface"
@@ -86,36 +89,79 @@ function DecisionDiagram({ service }: ServiceProps) {
   );
 }
 
-export function ServiceDetailHero({ service }: ServiceProps) {
+type HeroProps = ServiceProps & {
+  pilot?: Pilot;
+  image?: ServicePageData["heroImage"];
+};
+
+export function ServiceDetailHero({
+  service,
+  pilot,
+  image = service.heroImage,
+}: HeroProps) {
+  const split = service.title.includes(" & ")
+    ? service.title.lastIndexOf(" & ") + 1
+    : service.title.lastIndexOf(" ") + 1;
+
   return (
-    <section className="-mt-6 pb-16">
-      <Link
-        href="/services"
-        className="mb-10 inline-flex items-center gap-2 text-sm font-semibold hover:underline"
-      >
-        <ArrowLeft size={16} aria-hidden="true" />
-        All services
-      </Link>
-      <div className="grid items-center gap-10 lg:grid-cols-[1.5fr_1fr]">
+    <section
+      data-surface="inverse"
+      className="relative isolate -mt-(--layout-section-spacing) mb-16 text-foreground-inverse before:absolute before:inset-y-0 before:-inset-x-[100vw] before:-z-10 before:bg-surface-inverse"
+    >
+      <div className="grid items-center gap-12 py-14 md:grid-cols-[1.1fr_1fr] md:gap-6 md:py-20 lg:py-16">
         <div className="min-w-0">
-          <Eyebrow>{service.category}</Eyebrow>
-          <h1 className="typography-h1 text-balance [overflow-wrap:anywhere]">
-            {service.title}
+          <Link
+            href="/services"
+            className="mb-10 inline-flex items-center gap-2 text-sm font-semibold text-mineral hover:underline"
+          >
+            <ArrowLeft size={16} aria-hidden="true" />
+            All services
+          </Link>
+          <Eyebrow light>{service.category}</Eyebrow>
+          <h1 className="typography-h1 max-w-[16ch] text-balance [overflow-wrap:anywhere] max-[375px]:typography-h2 md:max-lg:typography-h2">
+            {service.title.slice(0, split)}
+            <span className="text-jade">{service.title.slice(split)}</span>
           </h1>
-          <p className="typography-body-large my-6 max-w-xl text-foreground">
-            {service.description}
+          <p className="typography-body-large mt-6 max-w-[46ch] text-mineral">
+            {pilot?.description ?? service.description}
           </p>
-          <div className="flex flex-wrap gap-3">
-            <ButtonLink href="/contact">
-              Start a project <ArrowUpRight size={16} aria-hidden="true" />
+          <div className="mt-8 flex flex-wrap gap-3">
+            <ButtonLink href="/contact" variant="light">
+              Start a project <ArrowUpRight size={17} aria-hidden="true" />
             </ButtonLink>
-            <ButtonLink variant="outline" href="#related">
-              Explore related services{" "}
+            <ButtonLink
+              variant="quiet"
+              href={pilot ? "#service-guide" : "#related"}
+              className="text-ivory hover:bg-forest"
+            >
+              {pilot ? "Explore the approach" : "Explore related services"}{" "}
               <ArrowRight size={16} aria-hidden="true" />
             </ButtonLink>
           </div>
         </div>
-        <DecisionDiagram service={service} />
+        {image ? (
+          <div className="relative aspect-[5/4]">
+            <Image
+              src={image.src}
+              alt={image.alt}
+              fill
+              sizes="(min-width: 1440px) 614px, (min-width: 768px) 46vw, 100vw"
+              className="object-contain"
+            />
+          </div>
+        ) : (
+          <div className="relative isolate grid items-center md:aspect-[5/4]">
+            <div
+              aria-hidden="true"
+              className="absolute -inset-8 -z-10 bg-radial from-jade/20 to-transparent to-70%"
+            />
+            {pilot ? (
+              <PilotGraphic visual={pilot.heroVisual} />
+            ) : (
+              <DecisionDiagram service={service} />
+            )}
+          </div>
+        )}
       </div>
     </section>
   );

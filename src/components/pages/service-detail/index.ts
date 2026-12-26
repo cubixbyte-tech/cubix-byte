@@ -1,9 +1,10 @@
-export { ServiceDetailHero } from "./service-detail-hero";
+export { ServiceDetailHero } from "./modules/service-detail-hero";
 export { ServiceDetailProblem } from "./service-detail-problem";
 export { ServiceDetailCapabilities } from "./service-detail-capabilities";
 export { ServiceDetailProcess } from "./service-detail-process";
 export { ServiceDetailUseCases } from "./service-detail-use-cases";
 export { ServiceDetailTechnology } from "./service-detail-technology";
 export { ServiceDetailRelatedWork } from "./service-detail-related-work";
-export { ServiceDetailFaq } from "./service-detail-faq";
-export { serviceDetailCta } from "./service-detail-cta";
+export { ServiceDetailFaq } from "./modules/faq-module";
+export { serviceDetailCta } from "./modules/service-detail-cta";
+export { ServiceDetailPage } from "./service-detail-page";

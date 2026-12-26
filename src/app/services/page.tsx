@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SelectedCollaborations } from "@/components/shared/selected-collaborations";
+import { servicesArtwork } from "@/config/artwork";
 import { PageShell } from "@/components/shared/page-shell";
 import {
   ServicesHero,
@@ -10,7 +11,7 @@ import {
   ServicesProcess,
   ServicesFaq,
 } from "@/components/pages/services";
-import { artwork, finalCta } from "@/components/pages/services/content";
+import { finalCta } from "@/components/pages/services/content";
 
 const title = "Software Engineering & AI Services";
 const description =
@@ -35,7 +36,7 @@ export const metadata: Metadata = {
 };
 export default function ServicesPage() {
   return (
-    <PageShell artwork={artwork} cta={finalCta}>
+    <PageShell artwork={servicesArtwork} cta={finalCta}>
       <ServicesHero />
       <ServicesStartingPoints />
       <ServicesCapabilityMap />

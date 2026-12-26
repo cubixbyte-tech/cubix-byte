@@ -44,3 +44,11 @@ export const homeArtwork = {
     },
   ],
 } satisfies Flow;
+
+export const servicesArtwork = {
+  variant: "subtle",
+  continuous: true,
+  segments: [
+    { position: "middle", asset: "transition", opacity: 0.12, mobile: "hide" },
+  ],
+} satisfies Flow;

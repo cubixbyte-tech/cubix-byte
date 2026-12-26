@@ -1,13 +1,4 @@
-import type { Artwork } from "@/config/artwork";
 import type { PageCtaProps } from "@/components/shared/page-cta";
-
-export const artwork = {
-  variant: "subtle",
-  continuous: true,
-  segments: [
-    { position: "middle", asset: "transition", opacity: 0.12, mobile: "hide" },
-  ],
-} satisfies Artwork;
 
 export const finalCta = {
   eyebrow: "Project enquiries",
