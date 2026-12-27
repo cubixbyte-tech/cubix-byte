@@ -31,7 +31,7 @@ function LearningView({ rows }: { rows: Concept["rows"] }) {
 }
 
 function BookingView({ rows }: { rows: Concept["rows"] }) {
-  return <div><div className="mb-4 rounded-lg bg-surface-inverse p-4 text-foreground-inverse"><CalendarDays size={24} aria-hidden="true"/><p className="typography-label mt-3">12–15 Sep</p><p className="typography-h4 mt-1">Your stay</p></div><div className="divide-y divide-border">{rows.map(row=><div key={row.name} className="flex items-center justify-between gap-2 py-3"><RowContent row={row}/></div>)}</div></div>;
+  return <div><div className="mb-4 rounded-lg bg-surface-inverse p-4 text-foreground-inverse"><CalendarDays size={24} aria-hidden="true"/><p className="typography-label mt-3 text-mineral">12–15 Sep</p><p className="typography-h4 mt-1 text-foreground-inverse">Your stay</p></div><div className="divide-y divide-border">{rows.map(row=><div key={row.name} className="flex items-center justify-between gap-2 py-3"><RowContent row={row}/></div>)}</div></div>;
 }
 
 function DispatchView({ rows }: { rows: Concept["rows"] }) {
