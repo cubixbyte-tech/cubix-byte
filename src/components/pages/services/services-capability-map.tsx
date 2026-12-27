@@ -40,7 +40,8 @@ export function ServicesCapabilityMap() {
         return (
           <div
             key={id}
-            className="grid gap-5 border-t border-border-strong py-8 lg:grid-cols-[1fr_1.15fr_1fr] lg:gap-10"
+            id={id}
+            className="grid scroll-mt-28 gap-5 border-t border-border-strong py-8 lg:grid-cols-[1fr_1.15fr_1fr] lg:gap-10"
           >
             <h3 className="typography-h4 flex items-start gap-4">
               <Icon

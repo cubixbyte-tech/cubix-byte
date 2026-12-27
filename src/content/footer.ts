@@ -8,7 +8,7 @@ export const footerContent = {
 };
 
 export const footerColumns = [
-  { title: "Expertise", links: serviceCategories.map(({ label }) => ({ label, href: "/services" })) },
+  { title: "Expertise", links: serviceCategories.map(({ id, label }) => ({ label, href: `/services#${id}` })) },
   { title: "Explore", links: [
     { label: "Our Work", href: "/work" },
     { label: "Industries", href: "/industries" },
