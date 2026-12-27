@@ -6,6 +6,7 @@ type Feature = { title: string; description: string };
 type Stage = { title: string; detail: string };
 export type SolutionProfile = {
   slug: string;
+  image?: { src: string; alt: string; width: number; height: number };
   short: string;
   headline: string;
   intro: string;
@@ -27,6 +28,12 @@ export type SolutionProfile = {
 export const profiles: SolutionProfile[] = [
   {
     slug: "learning-management-systems", short: "Learning management", headline: "Learning that moves with the learner.",
+    image: {
+      src: "/solutions/learning-management-systems.png",
+      alt: "AI-powered learning management dashboards showing courses, progress and learning assistance on a laptop, tablet and phone.",
+      width: 1248,
+      height: 832,
+    },
     intro: "Build an AI-assisted learning platform that connects course delivery, assessment, instructor feedback and meaningful progress — without turning education into a dashboard of attendance.",
     audience: "Training teams, academies, education providers and founders building learning products.",
     challenge: "A learner watches a lesson but struggles to apply it. The instructor needs evidence of understanding, not another completion percentage. A learning platform should make the next useful step visible to both.",
@@ -46,6 +53,12 @@ export const profiles: SolutionProfile[] = [
   },
   {
     slug:"travel-booking-platforms",short:"Travel & booking",headline:"Make changing plans part of the journey.",
+    image: {
+      src: "/solutions/travel-booking-platforms.png",
+      alt: "Travel booking platform with flight search, destination recommendations and an AI travel assistant.",
+      width: 1248,
+      height: 832,
+    },
     intro:"Design booking products that keep discovery, live availability, pricing, reservations and post-booking service connected for travelers and operations teams.",
     audience:"Travel agencies, tour operators, accommodation businesses and travel marketplace founders.",
     challenge:"A traveler selects a stay, but availability or price changes before payment. The experience must explain the difference and avoid creating a reservation that neither the supplier nor the customer can reconcile.",
@@ -60,6 +73,12 @@ export const profiles: SolutionProfile[] = [
   },
   {
     slug:"crm-business-management",short:"CRM & business management",headline:"One relationship. Every next step.",
+    image: {
+      src: "/solutions/crm-business-management.png",
+      alt: "CRM and business management dashboard showing contacts, deals, revenue, sales pipeline, customer activity and team performance on a laptop.",
+      width: 1536,
+      height: 1024,
+    },
     intro:"Connect leads, accounts, opportunities, service delivery and follow-up in a CRM that reflects how your team earns and keeps customer trust.",
     audience:"Sales-led businesses, agencies, service operators and growing organizations outgrowing disconnected spreadsheets.",
     challenge:"Sales promises a delivery date, operations has a different scope, and the account owner has no reliable activity history. Build a shared customer record without making everyone use the same screen.",
@@ -74,6 +93,12 @@ export const profiles: SolutionProfile[] = [
   },
   {
     slug:"ecommerce-marketplaces",short:"Commerce & marketplaces",headline:"An order is a promise. Keep it connected.",
+    image: {
+      src: "/solutions/ecommerce-marketplaces.png",
+      alt: "E-commerce storefront displaying clothing and accessories, product listings and shopping carts on a laptop and phone in a clothing store.",
+      width: 1248,
+      height: 832,
+    },
     intro:"Build commerce platforms where product discovery, available stock, checkout, seller operations, fulfillment and returns stay in agreement.",
     audience:"Retailers, direct-to-consumer brands, B2B sellers and multi-vendor marketplace operators.",
     challenge:"A product appears available online, but the warehouse and seller have different stock counts. A storefront alone cannot resolve the order; the underlying inventory and fulfillment rules matter.",
@@ -88,6 +113,12 @@ export const profiles: SolutionProfile[] = [
   },
   {
     slug:"ai-business-automation",short:"AI business automation",headline:"Let routine work move. Keep judgment human.",
+    image: {
+      src: "/solutions/ai-business-automation.png",
+      alt: "AI business automation platform showing a lead qualification workflow, AI agents and execution activity on a laptop, tablet and foldable phone.",
+      width: 1536,
+      height: 1024,
+    },
     intro:"Connect documents, business applications and repeatable decisions through automation that makes approvals, exceptions and human ownership visible.",
     audience:"Operations, finance, service and support teams managing repetitive requests across multiple tools.",
     challenge:"An incoming invoice appears straightforward until the purchase order differs. An automation must recognize the exception, preserve evidence and stop for an authorized decision instead of quietly guessing.",
@@ -102,6 +133,12 @@ export const profiles: SolutionProfile[] = [
   },
   {
     slug:"saas-platforms",short:"SaaS & multi-tenant platforms",headline:"One product. Many businesses. Clear boundaries.",
+    image: {
+      src: "/solutions/saas-platforms.png",
+      alt: "Multi-tenant SaaS platform showing organization management, subscriptions, revenue and workspace administration on a laptop, tablet and foldable phone.",
+      width: 1536,
+      height: 1024,
+    },
     intro:"Create a subscription-ready software platform with tenant onboarding, permissions, billing, configuration and operational controls built around a sustainable product model.",
     audience:"Founders, software vendors and teams converting internal products into software for multiple organizations.",
     challenge:"Two organizations use the same product but cannot share records or administrative privileges. A feature that works for one customer must remain safe and maintainable across every tenant.",
@@ -116,6 +153,12 @@ export const profiles: SolutionProfile[] = [
   },
   {
     slug:"enterprise-management-systems",short:"ERP & enterprise management",headline:"The business should agree on its own records.",
+    image: {
+      src: "/solutions/enterprise-management-systems.png",
+      alt: "Enterprise management dashboards showing finance, inventory, procurement, supply chain and operational alerts on a desktop monitor and phone.",
+      width: 1536,
+      height: 1024,
+    },
     intro:"Bring purchasing, inventory, finance and operational workflows together around controlled records, traceable transactions and a staged implementation plan.",
     audience:"Organizations coordinating procurement, stock, finance and delivery across teams or locations.",
     challenge:"A purchase order says ten units, receiving confirms eight and finance receives an invoice for ten. The system must preserve the discrepancy rather than force everyone to agree with the latest spreadsheet.",
@@ -130,6 +173,12 @@ export const profiles: SolutionProfile[] = [
   },
   {
     slug:"business-intelligence",short:"Business intelligence & analytics",headline:"A decision deserves a number you can explain.",
+    image: {
+      src: "/solutions/business-intelligence.png",
+      alt: "Business intelligence dashboard showing earnings, commissions, inventory, order metrics, daily revenue charts and product performance tables.",
+      width: 1248,
+      height: 832,
+    },
     intro:"Build analytics products that connect reliable data, agreed metric definitions, role-specific dashboards and actionable investigations.",
     audience:"Leadership, operations, finance and product teams that need to understand performance across multiple systems.",
     challenge:"Revenue appears differently in two reports because one includes pending refunds and another does not. The difference should be explainable from the metric definition and the source records.",
@@ -144,6 +193,12 @@ export const profiles: SolutionProfile[] = [
   },
   {
     slug:"customer-employee-portals",short:"Customer & employee portals",headline:"Give people their own front door.",
+    image: {
+      src: "/solutions/customer-employee-portals.png",
+      alt: "Employee self-service and customer account portals showing requests, payslips, services and support across a laptop, tablet and phone.",
+      width: 1536,
+      height: 1024,
+    },
     intro:"Create secure self-service spaces where customers or employees can find information, request help, track progress and complete authorized actions without chasing another department.",
     audience:"Service businesses, employers, property operators and teams handling recurring requests or document exchanges.",
     challenge:"A customer sends a document by email and has to call for a status update. A portal should show the next action and responsible owner without exposing another customer's information.",
@@ -158,6 +213,12 @@ export const profiles: SolutionProfile[] = [
   },
   {
     slug:"appointment-reservation-systems",short:"Appointments & reservations",headline:"Make time available without double-booking it.",
+    image: {
+      src: "/solutions/appointment-reservation-systems.png",
+      alt: "Appointment and reservation platform showing a calendar, staff availability and mobile appointment booking on a laptop, tablet and phone.",
+      width: 1344,
+      height: 756,
+    },
     intro:"Develop reservation and scheduling platforms that respect staff availability, capacity, policies, time zones and the realities of changing appointments.",
     audience:"Professional practices, hospitality operators, venues, clinics and service businesses managing real capacity.",
     challenge:"Two people select the same appointment time while a staff member changes availability. The booking must confirm only after the relevant resource is secured, and clearly explain alternatives.",

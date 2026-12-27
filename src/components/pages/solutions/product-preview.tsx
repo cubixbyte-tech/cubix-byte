@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowDown, ArrowRight, CalendarDays, Check, ChevronRight, CircleDot, Clock3, FileText, LayoutDashboard, LockKeyhole, Search, Users, Workflow } from "lucide-react";
 import type { SolutionProfile } from "@/content/solutions/profiles";
 
@@ -47,10 +48,22 @@ const visual: Record<string, (props:{concept:Concept})=>React.ReactNode> = {
 export function ProductPreview({profile, compact=false}:{profile:SolutionProfile;compact?:boolean}) {
  const Visual=visual[profile.slug];
  return <figure className={`m-0 min-w-0 ${compact?"":"w-full"}`}>
-   <div className={shell}>
+   {profile.image ? (
+     <div className="min-w-0 overflow-hidden rounded-xl">
+       <Image
+         src={profile.image.src}
+         alt={profile.image.alt}
+         width={profile.image.width}
+         height={profile.image.height}
+         sizes="(min-width: 1440px) 640px, (min-width: 1024px) 45vw, 90vw"
+         preload={!compact}
+         className="h-auto w-full"
+       />
+     </div>
+   ) : <div className={shell}>
      <div className="flex items-center justify-between gap-2 border-b border-border bg-surface-muted px-3 py-2 sm:px-4"><span className="flex items-center gap-1.5 text-xs font-semibold"><LayoutDashboard size={14} className="shrink-0 text-primary"/>{profile.concept.name}</span><span className="flex gap-1" aria-hidden="true">{[0,1,2].map(n=><span key={n} className="size-1.5 rounded-full bg-primary/40"/>)}</span></div>
      <div className="p-3 sm:p-4"><div className="mb-3 flex flex-wrap items-end justify-between gap-1"><span className="text-sm font-semibold sm:text-base">{profile.concept.heading}</span><span className="font-mono text-[0.65rem] text-primary">{profile.concept.metric}: {profile.concept.value}</span></div><Visual concept={profile.concept}/></div>
-   </div>
+   </div>}
    <figcaption className="mt-2 text-[0.7rem] text-muted-foreground">Illustrative product concept · sample data</figcaption>
  </figure>;
 }
