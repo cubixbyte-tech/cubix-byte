@@ -78,7 +78,7 @@ export function CareerJobDetail({ job }: { job: CareerJob }) {
             <p className="typography-body mt-4 text-muted-foreground">{job.application}</p>
             <p className="typography-body-small mt-4 break-words text-muted-foreground">Email subject: <strong className="text-foreground">{subject}</strong></p>
             <ButtonLink href={href} className="mt-5">Prepare application email <ArrowUpRight size={16} aria-hidden="true" /></ButtonLink>
-            <p className="typography-body-small mt-5 text-muted-foreground">HR handles applications privately for recruitment. We do not sell applicant data or use it for unrelated marketing. Avoid including sensitive personal information or confidential client data in your application. For questions about how your CV is handled, contact <a href={`mailto:${siteConfig.email}?subject=Recruitment%20privacy%20enquiry`} className="break-all text-primary underline underline-offset-4">{siteConfig.email}</a>.</p>
+            <p className="typography-body-small mt-5 text-muted-foreground">HR handles applications privately for recruitment. We do not sell applicant data or use it for unrelated marketing. Avoid including sensitive personal information or confidential client data in your application. Read our <Link href="/privacy-policy#recruitment" className="font-medium text-primary underline underline-offset-4">applicant privacy information</Link>. For questions about how your CV is handled, contact <a href={`mailto:${siteConfig.email}?subject=Recruitment%20privacy%20enquiry`} className="break-all text-primary underline underline-offset-4">{siteConfig.email}</a>.</p>
           </section>
         </article>
       </div>

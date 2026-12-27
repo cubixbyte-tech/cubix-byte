@@ -12,10 +12,6 @@ const sections: Record<string, string> = {
   industries: "Industries",
   solutions: "Solutions",
   insights: "Insights",
-  "privacy-policy": "Privacy Policy",
-  "terms-of-use": "Terms of Use",
-  "cookie-policy": "Cookie Policy",
-  accessibility: "Accessibility",
 };
 
 export function generateStaticParams() {
