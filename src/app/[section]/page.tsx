@@ -9,7 +9,6 @@ type Props = { params: Promise<{ section: string }> };
 
 const sections: Record<string, string> = {
   work: "Work",
-  industries: "Industries",
   solutions: "Solutions",
   insights: "Insights",
 };
