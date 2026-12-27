@@ -4,7 +4,7 @@ export const education = {
   description:"Design accessible learning experiences, enrollment, assessment, instructor workflows and learning-platform integrations.",
   headline:"Give learning a place",accent:"to continue.",
   intro:"Create digital education environments where learners know what comes next and instructors have a useful view of participation without reducing learning to a single score.",
-  image:"/industries/education.webp",alt:"Educator and adult learner discussing coursework in a learning studio",
+  image: "/industries/education-editorial.webp", alt: "Adult learners and an instructor collaborating in a training classroom",
   contextTitle:"Progress needs context, not another dashboard.",
   context:"A completion record can be useful, but it does not explain every barrier. Design around the learning journey, accessible materials, instructor review and the institution's actual assessment rules.",
   audiences:[{title:"Education institutions",description:"Enrollment, course operations, communication and administrative workflows."},{title:"Training providers",description:"Cohorts, learning journeys, assessments and feedback."},{title:"EdTech product teams",description:"Accessible web and mobile experiences, integrations and content management."}],

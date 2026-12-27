@@ -26,3 +26,14 @@ export const industriesCta = {
   primaryAction: { label: "Start a Project", href: "/start-a-project" },
   secondaryAction: { label: "Request a Private Consultation", href: "/contact" },
 };
+
+export const industryOpportunities = {
+  title: "Different markets. Three familiar kinds of work.",
+  intro: "Start with the business problem, not the technology. These paths help identify the software, people and information that need to work together, before a scope or platform is selected.",
+  paths: [
+    { title: "Make a customer promise reliable", description: "Retail, hospitality and property businesses rely on accurate availability, understandable conditions and timely updates. Start by identifying the point where a customer decision becomes an operational commitment.", image: "/industries/travel-hospitality.webp", alt: "A traveler speaking to a hotel receptionist", label: "Explore travel & hospitality", href: "/industries/travel-hospitality" },
+    { title: "Keep operational work connected", description: "Care teams, dispatchers and professional services teams make decisions across roles and systems. Determine the primary record, what each colleague needs to see and who is responsible when work is delayed.", image: "/industries/retail-ecommerce.webp", alt: "A retail operations team checking stock in a fulfillment environment", label: "Explore retail & e-commerce", href: "/industries/retail-ecommerce" },
+    { title: "Build products around changing demands", description: "Media, learning and SaaS products need to evolve without losing their content, access and data boundaries. Identify how audiences engage, which systems own information and how the product will be operated after launch.", image: "/industries/media-entertainment.webp", alt: "A media production team reviewing footage", label: "Explore media & entertainment", href: "/industries/media-entertainment" }
+  ],
+  next: "Already know the kind of system you need? Browse Solutions. If the problem is a particular engineering capability, Services is the better starting point."
+};

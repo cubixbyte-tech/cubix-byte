@@ -4,7 +4,7 @@ export const technology = {
   description:"Build evolving software products with tenant isolation, role permissions, product entitlements, integrations and dependable release practices.",
   headline:"Grow the product.",accent:"Keep its foundations coherent.",
   intro:"A software product evolves as customers, plans and integrations multiply. Design the underlying boundaries so each new capability does not become an exception to the previous one.",
-  image:"/industries/technology-saas.webp",alt:"Software product team collaborating around a laptop in a bright studio",
+  image: "/industries/technology-saas-editorial.webp", alt: "A modern server aisle with green status lights and organized cabling",
   contextTitle:"Growth is not just another feature request.",
   context:"New plans, teams and integrations change how data may be accessed and which features are available. The right architecture makes these decisions explicit rather than scattered through the product.",
   audiences:[{title:"Founders and product teams",description:"Product discovery, releases, feature scope and product feedback."},{title:"SaaS operators",description:"Tenant onboarding, usage, subscriptions, support and entitlement decisions."},{title:"Engineering teams",description:"Modernization, integration boundaries, test coverage and delivery capacity."}],

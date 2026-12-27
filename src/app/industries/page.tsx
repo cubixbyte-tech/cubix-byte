@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PageShell } from "@/components/shared/page-shell";
-import { IndustriesHero, IndustryDirectory, IndustryApproach } from "@/components/pages/industries";
+import { IndustriesHero, IndustryDirectory, IndustryApproach, IndustryOpportunities } from "@/components/pages/industries";
 import { industriesCta } from "@/content/industries/overview";
 import { servicesArtwork } from "@/config/artwork";
 
@@ -21,6 +21,7 @@ export default function IndustriesPage() {
       <div className="flex flex-col gap-[var(--layout-section-spacing)]">
         <IndustriesHero />
         <IndustryDirectory />
+        <IndustryOpportunities />
         <IndustryApproach />
       </div>
     </PageShell>

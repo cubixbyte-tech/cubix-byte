@@ -4,7 +4,7 @@ export const logistics = {
   description:"Explore dispatch workflows, delivery events, driver coordination, exception handling and connected shipment information.",
   headline:"The delivery plan changes.",accent:"Everyone should know.",
   intro:"Connect dispatchers, drivers, operators and customer communication around the same movement of goods, especially when the original schedule no longer fits.",
-  image:"/industries/operations.webp",alt:"Operations managers reviewing work in a distribution center",
+  image: "/industries/logistics-editorial.webp", alt: "Freight trucks lined up at distribution center loading docks at sunrise",
   contextTitle:"A shipment has a history, not just a location.",
   context:"An updated status needs a shipment identifier, an event time, an accountable source and the next action. Design around actual movement and confirmed information rather than treating a map pin as certainty.",
   audiences:[{title:"Dispatch businesses",description:"Assignment, scheduling, availability, driver communication and exception queues."},{title:"Delivery operators",description:"Shipment events, proof of delivery, customer updates and reconciliation."},{title:"Logistics platforms",description:"Partner data exchange, status mapping, access boundaries and operational reporting."}],
