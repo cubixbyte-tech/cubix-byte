@@ -70,7 +70,6 @@ export function WorkGallery() {
       className="mt-12 border-t border-border pt-12 md:mt-16 md:pt-16 [anchor-name:--ribbon-middle]"
     >
       <div className="mb-8 md:mb-10">
-        <Eyebrow>Selected projects</Eyebrow>
         <h2 id="work-gallery-title" className="typography-h2 text-foreground">
           Project gallery
         </h2>

@@ -66,9 +66,9 @@ export const workProjects: WorkProject[] = [
     description:
       "A mobile application designed to help construction contractors manage projects, labour payments, material purchases and daily expenses from one workspace.",
     image: {
-      src: "",
+      src: "/work/buildmate/cover.webp",
       alt: "BuildMate mobile application screenshot",
-      suggestedPath: "/work/buildmate.png",
+      suggestedPath: "/work/buildmate/cover.webp",
     },
     caseStudy: {
       industry: "Construction",
@@ -124,22 +124,22 @@ export const workProjects: WorkProject[] = [
       mockupVariant: "buildmate",
       gallery: [
         {
-          src: "",
+          src: "/work/buildmate/gallery-1.webp",
           alt: "BuildMate dashboard screenshot",
-          suggestedPath: "/work/buildmate/screenshot-1.png",
-          caption: "Screenshot 1 placeholder — replace with real application view",
+          suggestedPath: "/work/buildmate/gallery-1.webp",
+          caption: "Centralized project dashboard for multi-site construction tracking",
         },
         {
-          src: "",
+          src: "/work/buildmate/gallery-2.webp",
           alt: "BuildMate expense tracking screenshot",
-          suggestedPath: "/work/buildmate/screenshot-2.png",
-          caption: "Screenshot 2 placeholder — replace with real application view",
+          suggestedPath: "/work/buildmate/gallery-2.webp",
+          caption: "Project-wise expense tracking and categorized transaction records",
         },
         {
-          src: "",
+          src: "/work/buildmate/gallery-3.webp",
           alt: "BuildMate labour payments screenshot",
-          suggestedPath: "/work/buildmate/screenshot-3.png",
-          caption: "Screenshot 3 placeholder — replace with real application view",
+          suggestedPath: "/work/buildmate/gallery-3.webp",
+          caption: "Daily labour payments and material purchase summaries",
         },
       ],
       client: {
@@ -154,9 +154,9 @@ export const workProjects: WorkProject[] = [
     description:
       "An AI-powered monitoring system designed to automate laboratory equipment monitoring, identify missing or misplaced equipment, and improve asset accountability through computer vision.",
     image: {
-      src: "",
-      alt: "AI-Powered Lab Security System monitoring dashboard screenshot",
-      suggestedPath: "/work/ai-lab-security/cover.png",
+      src: "/work/ai-lab-security/cover.webp",
+      alt: "AI-Powered Lab Security System monitoring dashboard",
+      suggestedPath: "/work/ai-lab-security/cover.webp",
     },
     caseStudy: {
       industry: "Laboratory & Equipment Monitoring",
@@ -258,22 +258,22 @@ export const workProjects: WorkProject[] = [
       mockupVariant: "ai-lab-security",
       gallery: [
         {
-          src: "",
+          src: "/work/ai-lab-security/gallery-1.webp",
           alt: "AI-Powered Lab Security System monitoring dashboard",
-          suggestedPath: "/work/ai-lab-security/dashboard.png",
-          caption: "Monitoring dashboard screenshot slot (public/work/ai-lab-security/dashboard.png)",
+          suggestedPath: "/work/ai-lab-security/gallery-1.webp",
+          caption: "Centralized monitoring dashboard with laboratory overview",
         },
         {
-          src: "",
+          src: "/work/ai-lab-security/gallery-2.webp",
           alt: "AI-Powered Lab Security System equipment detection view",
-          suggestedPath: "/work/ai-lab-security/equipment-detection.png",
-          caption: "Equipment detection screenshot slot (public/work/ai-lab-security/equipment-detection.png)",
+          suggestedPath: "/work/ai-lab-security/gallery-2.webp",
+          caption: "Computer vision equipment detection and workstation mapping",
         },
         {
-          src: "",
+          src: "/work/ai-lab-security/gallery-3.webp",
           alt: "AI-Powered Lab Security System alert monitoring view",
-          suggestedPath: "/work/ai-lab-security/alert-monitoring.png",
-          caption: "Alert monitoring screenshot slot (public/work/ai-lab-security/alert-monitoring.png)",
+          suggestedPath: "/work/ai-lab-security/gallery-3.webp",
+          caption: "Automated alert generation and baseline comparison view",
         },
       ],
       client: {
@@ -288,9 +288,9 @@ export const workProjects: WorkProject[] = [
     description:
       "A modern cryptocurrency exchange platform concept designed to provide a centralized interface for digital asset discovery, market monitoring and cryptocurrency trading workflows.",
     image: {
-      src: "",
+      src: "/work/apex-crypto-exchange/cover.webp",
       alt: "Apex Crypto Exchange dashboard screenshot",
-      suggestedPath: "/work/apex-crypto-exchange/cover.png",
+      suggestedPath: "/work/apex-crypto-exchange/cover.webp",
     },
     caseStudy: {
       industry: "Digital Assets & Financial Technology",
@@ -312,22 +312,22 @@ export const workProjects: WorkProject[] = [
       mockupVariant: "apex-crypto",
       gallery: [
         {
-          src: "",
+          src: "/work/apex-crypto-exchange/gallery-1.webp",
           alt: "Apex Crypto Exchange market dashboard",
-          suggestedPath: "/work/apex-crypto-exchange/market-dashboard.png",
-          caption: "Market dashboard screenshot slot (public/work/apex-crypto-exchange/market-dashboard.png)",
+          suggestedPath: "/work/apex-crypto-exchange/gallery-1.webp",
+          caption: "Market dashboard for digital asset discovery and live overview",
         },
         {
-          src: "",
+          src: "/work/apex-crypto-exchange/gallery-2.webp",
           alt: "Apex Crypto Exchange trading interface",
-          suggestedPath: "/work/apex-crypto-exchange/trading-interface.png",
-          caption: "Trading interface screenshot slot (public/work/apex-crypto-exchange/trading-interface.png)",
+          suggestedPath: "/work/apex-crypto-exchange/gallery-2.webp",
+          caption: "Structured trading interface and order workflow view",
         },
         {
-          src: "",
+          src: "/work/apex-crypto-exchange/gallery-3.webp",
           alt: "Apex Crypto Exchange portfolio view",
-          suggestedPath: "/work/apex-crypto-exchange/portfolio.png",
-          caption: "Portfolio screenshot slot (public/work/apex-crypto-exchange/portfolio.png)",
+          suggestedPath: "/work/apex-crypto-exchange/gallery-3.webp",
+          caption: "Portfolio overview and asset allocation tracking",
         },
       ],
       client: {

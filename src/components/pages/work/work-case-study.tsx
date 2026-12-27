@@ -24,7 +24,7 @@ function ImageSlot({
   const hasImage = image.src.trim().length > 0;
 
   return (
-    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-border bg-surface-muted">
+    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-border bg-surface-muted transition-[border-color,box-shadow,transform] duration-300 ease-standard group-hover/gallery:-translate-y-0.5 group-hover/gallery:border-jade/60 group-hover/gallery:shadow-[0_12px_28px_-12px_rgba(30,138,110,0.28)] motion-reduce:transition-none motion-reduce:group-hover/gallery:translate-y-0">
       {hasImage ? (
         <Image
           src={image.src}
@@ -32,7 +32,7 @@ function ImageSlot({
           fill
           sizes={sizes}
           priority={priority}
-          className="object-cover"
+          className="object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-standard motion-reduce:transition-none motion-safe:group-hover/gallery:scale-[1.03]"
         />
       ) : (
         <div className="flex h-full w-full flex-col items-center justify-center gap-2 p-6 text-center">
@@ -288,23 +288,33 @@ export function WorkCaseStudy({ project }: { project: WorkProject }) {
         {hasGallery && (
           <div className="[anchor-name:--ribbon-middle]">
             <EditorialSection id="case-study-gallery-title" eyebrow="Screenshots" title="Project Gallery">
-              <ul className="grid grid-cols-1 gap-8 md:grid-cols-2">
-                {caseStudy.gallery.map((image, index) => (
-                  <li key={`${project.id}-gallery-${index}`} className="min-w-0">
-                    <figure className="m-0">
-                      <ImageSlot
-                        image={image}
-                        title={`${project.title} screenshot ${index + 1}`}
-                        sizes="(min-width: 1024px) 34vw, (min-width: 768px) 50vw, 100vw"
-                      />
-                      {image.caption && (
-                        <figcaption className="typography-caption mt-3 text-muted-foreground">
-                          {image.caption}
-                        </figcaption>
-                      )}
-                    </figure>
-                  </li>
-                ))}
+              <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
+                {caseStudy.gallery.map((image, index) => {
+                  const isFeatured = caseStudy.gallery.length === 3 && index === 0;
+                  return (
+                    <li
+                      key={`${project.id}-gallery-${index}`}
+                      className={isFeatured ? "min-w-0 md:col-span-2" : "min-w-0"}
+                    >
+                      <figure className="group/gallery m-0">
+                        <ImageSlot
+                          image={image}
+                          title={`${project.title} screenshot ${index + 1}`}
+                          sizes={
+                            isFeatured
+                              ? "(min-width: 1024px) 68vw, 100vw"
+                              : "(min-width: 1024px) 34vw, (min-width: 768px) 50vw, 100vw"
+                          }
+                        />
+                        {image.caption && (
+                          <figcaption className="typography-caption mt-3 text-muted-foreground">
+                            {image.caption}
+                          </figcaption>
+                        )}
+                      </figure>
+                    </li>
+                  );
+                })}
               </ul>
             </EditorialSection>
           </div>
