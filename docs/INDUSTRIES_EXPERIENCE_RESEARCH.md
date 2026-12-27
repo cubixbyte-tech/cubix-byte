@@ -43,3 +43,17 @@ Research basis (first-party standards and guidance, not certification/partnershi
 - [IPTC Photo Metadata](https://iptc.org/standards/photo-metadata/iptc-standard/): preserve administrative, descriptive and rights information; do not infer license from possession.
 
 References support design decisions, not claims of company-specific industry credentials. All ten detail pages now contain draft review content. Keep noindex until publication sign-off. Live accessibility and visual checks remain an explicit review requirement.
+
+## December 27: quality refinement
+
+The first implementation was intentionally concise, but the audit found only approximately 375–519 words per detail page, one hero photograph per industry, and a limited solution inventory. The target is decision-useful editorial depth rather than a fixed SEO word count. Benchmark pages were researched for structure and scope, never copied:
+
+- [Netguru: Healthcare](https://www.netguru.com/industries/healthcare) — separate audiences, operational challenges, examples and FAQs.
+- [Netguru: Finance](https://www.netguru.com/industries/finance) — financial product and integration coverage.
+- [ELEKS: Logistics](https://eleks.com/industries/logistics-software-solutions/) — transportation, fleet, warehouse and fulfillment scope, technical considerations.
+- [ScienceSoft: Healthcare](https://www.scnsoft.com/healthcare) — diversity of healthcare systems and integration requirements.
+- [Itransition: Retail](https://www.itransition.com/retail), [eLearning](https://www.itransition.com/elearning), [Industries](https://www.itransition.com/industries), [Media & Entertainment](https://www.itransition.com/media-and-entertainment) — sector-specific product families and integrations.
+- [AltexSoft: Travel Technology](https://www.altexsoft.com/travel-technology/) and [Booking & Reservation](https://www.altexsoft.com/travel-technology/booking-reservation-systems/) — travel supplier interfaces, reservation lifecycle and distinct market segments.
+- [Devsinc Custom Software](https://devsinc.com/services/custom-software-development/) — specific sectors in engineering positioning.
+
+Design decisions: keep the approved Jade & Mineral foundation, preserve the unique existing operational exhibits, add a distinct accessible HTML product concept per industry, expand each page with four concrete software opportunities, three implementation decisions, three suggested measures and two additional buyer questions. The overview retains its directory and Healthcare feature, adds three cross-sector paths, and switches the hero mosaic to distinct payment, learning and freight imagery. Four new AI-generated editorial photos use a real-world, illustrative rather than testimonial treatment; original existing assets remain available. Product concepts contain fictional records and are not delivered-client evidence. Measurement indicators are proposed baselines, not claimed results. No unverified certifications, guarantees, partner claims or client metrics. All content needs business-owner confirmation before lifting the existing indexing gate.

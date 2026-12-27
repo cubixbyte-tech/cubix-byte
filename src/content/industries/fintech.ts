@@ -4,7 +4,7 @@ export const fintech = {
   description: "Explore tailored financial onboarding, transaction review, reconciliation, customer portals and secure integration design.",
   headline: "Every financial decision", accent: "needs a clear record.",
   intro: "Design digital financial experiences that connect customer requests, operational review and auditable decisions without obscuring who is responsible for them.",
-  image: "/industries/fintech.webp", alt: "Financial operations colleagues reviewing a case in a modern office",
+  image: "/industries/fintech-editorial.webp", alt: "A contactless payment at a modern point-of-sale terminal",
   contextTitle: "The transaction is not the whole story.",
   context: "A transaction has a customer, a status, a source record and sometimes an exception that needs a person. We start by identifying the system of record and how operational teams see changes across the journey.",
   audiences: [

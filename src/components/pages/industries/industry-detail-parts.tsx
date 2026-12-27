@@ -57,12 +57,12 @@ export function IndustryRelated({ profile }: { profile: IndustryProfile }) {
   );
 }
 
-export function IndustryFaq({ profile }: { profile: IndustryProfile }) {
+export function IndustryFaq({ profile, additional = [] }: { profile: IndustryProfile; additional?: readonly { q: string; a: string }[] }) {
   return (
     <section className="grid gap-7 lg:grid-cols-[0.75fr_1.25fr]">
       <div><Eyebrow>Frequently asked questions</Eyebrow><h2 className="typography-h2 mt-4">Before you start.</h2></div>
       <div className="divide-y divide-border-strong border-y border-border-strong">
-        {profile.faq.map((item) => <details key={item.q} className="group py-4"><summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 typography-body font-semibold">{item.q}<Plus size={18} className="shrink-0 text-primary group-open:rotate-45" aria-hidden="true" /></summary><p className="typography-body mt-2 pb-3 text-muted-foreground">{item.a}</p></details>)}
+        {[...profile.faq, ...additional].map((item) => <details key={item.q} className="group py-4"><summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 typography-body font-semibold">{item.q}<Plus size={18} className="shrink-0 text-primary group-open:rotate-45" aria-hidden="true" /></summary><p className="typography-body mt-2 pb-3 text-muted-foreground">{item.a}</p></details>)}
       </div>
     </section>
   );
