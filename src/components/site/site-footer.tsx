@@ -12,7 +12,6 @@ const explore: NavItem[] = [
   { label: "Our Work", href: "/work" },
   { label: "Industries", href: "/industries" },
   { label: "Platforms & Solutions", href: "/solutions" },
-  { label: "Insights", href: "/insights" },
 ];
 
 const legal: NavItem[] = [

@@ -9,7 +9,6 @@ type Props = { params: Promise<{ section: string }> };
 
 const sections: Record<string, string> = {
   work: "Work",
-  insights: "Insights",
 };
 
 export function generateStaticParams() {
