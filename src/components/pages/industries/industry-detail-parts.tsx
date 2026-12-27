@@ -1,6 +1,7 @@
+import { FaqSection } from "@/components/shared/faq-section";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, Plus } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { ButtonLink, Eyebrow } from "@/components/ui";
 import type { IndustryProfile } from "@/content/industries/types";
 
@@ -57,13 +58,12 @@ export function IndustryRelated({ profile }: { profile: IndustryProfile }) {
   );
 }
 
-export function IndustryFaq({ profile, additional = [] }: { profile: IndustryProfile; additional?: readonly { q: string; a: string }[] }) {
+export function IndustryFaq({ profile, additional = [] }: { profile: Pick<IndustryProfile, "faq">; additional?: readonly { q: string; a: string }[] }) {
   return (
-    <section className="grid gap-7 lg:grid-cols-[0.75fr_1.25fr]">
-      <div><Eyebrow>Frequently asked questions</Eyebrow><h2 className="typography-h2 mt-4">Before you start.</h2></div>
-      <div className="divide-y divide-border-strong border-y border-border-strong">
-        {[...profile.faq, ...additional].map((item) => <details key={item.q} className="group py-4"><summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 typography-body font-semibold">{item.q}<Plus size={18} className="shrink-0 text-primary group-open:rotate-45" aria-hidden="true" /></summary><p className="typography-body mt-2 pb-3 text-muted-foreground">{item.a}</p></details>)}
-      </div>
-    </section>
+    <FaqSection
+      className="lg:grid-cols-[0.75fr_1.25fr]"
+      items={[...profile.faq, ...additional].map(({ q, a }) => ({ question: q, answer: a }))}
+      heading={<><Eyebrow>Frequently asked questions</Eyebrow><h2 className="typography-h2 mt-4">Before you start.</h2></>}
+    />
   );
 }

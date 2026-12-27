@@ -1,5 +1,6 @@
+import { FaqSection } from "@/components/shared/faq-section";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, ChevronDown } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { ButtonLink, Eyebrow } from "@/components/ui";
 import { getIndustryLinks, getServiceLinks, getSolutionLabel, type SolutionProfile } from "@/content/solutions/profiles";
 import { ProductPreview } from "./product-preview";
@@ -31,7 +32,7 @@ function Related({profile}:{profile:SolutionProfile}) {
   return <section className="grid gap-8 md:grid-cols-2"><div><h2 className="typography-h3">Engineering behind the solution</h2><ul className="mt-4 divide-y divide-border border-y border-border">{getServiceLinks(profile).map(item=><li key={item.href}><Link href={item.href} className="flex items-center justify-between gap-3 py-4 font-semibold hover:text-primary">{item.label}<ArrowUpRight size={16} className="shrink-0 text-primary"/></Link></li>)}</ul></div><div><h2 className="typography-h3">Related business environments</h2><ul className="mt-4 divide-y divide-border border-y border-border">{getIndustryLinks(profile).map(item=><li key={item.href}><Link href={item.href} className="flex items-center justify-between gap-3 py-4 font-semibold hover:text-primary">{item.label}<ArrowUpRight size={16} className="shrink-0 text-primary"/></Link></li>)}</ul></div></section>;
 }
 function Questions({profile}:{profile:SolutionProfile}) {
-  return <section className="grid gap-8 md:grid-cols-[0.75fr_1.25fr]"><div><Eyebrow>FAQ</Eyebrow><h2 className="typography-h2 mt-3">Before you build.</h2></div><div className="divide-y divide-border border-y border-border">{profile.faq.map(item=><details key={item.question} className="group py-4"><summary className="flex cursor-pointer list-none items-start justify-between gap-3 font-semibold [&::-webkit-details-marker]:hidden">{item.question}<ChevronDown size={18} className="mt-1 shrink-0 text-primary group-open:rotate-180"/></summary><p className="typography-body mt-3 pr-4">{item.answer}</p></details>)}</div></section>;
+  return <FaqSection className="gap-8 md:grid-cols-[0.75fr_1.25fr] lg:grid-cols-[0.75fr_1.25fr]" items={profile.faq} heading={<><Eyebrow>FAQ</Eyebrow><h2 className="typography-h2 mt-3">Before you build.</h2></>} />;
 }
 export function SolutionExperience({profile}:{profile:SolutionProfile}) {
   return <div className="flex flex-col gap-[var(--layout-section-spacing)]"><SolutionHero profile={profile}/><Context profile={profile}/>{profile.layout==="journey"&&<Journey profile={profile}/>}<Capabilities profile={profile}/>{profile.layout==="workspace"&&<Journey profile={profile}/>}<Decisions profile={profile}/>{profile.layout==="architecture"&&<Journey profile={profile}/>}<Measures profile={profile}/><Related profile={profile}/><Questions profile={profile}/></div>;
