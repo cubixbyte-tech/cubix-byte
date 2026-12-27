@@ -1,4 +1,5 @@
 import { industries } from "@/config/navigation";
+import { getIndustryMetadata } from "./details";
 
 const descriptions: Record<string, { question: string; description: string }> = {
   healthcare: { question: "Can the next care handoff be simpler?", description: "Connect scheduling, patient communication and operational information without losing sight of privacy and human review." },
@@ -15,7 +16,7 @@ const descriptions: Record<string, { question: string; description: string }> = 
 
 export const industryDirectory = industries.map((item) => {
   const slug = item.href.split("/").at(-1)!;
-  return { ...item, slug, ...descriptions[slug], ready: slug === "healthcare" };
+  return { ...item, slug, ...descriptions[slug], ready: Boolean(getIndustryMetadata(slug)) };
 });
 
 export const industriesCta = {

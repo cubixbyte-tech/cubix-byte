@@ -4,23 +4,27 @@ import { Eyebrow, ButtonLink } from "@/components/ui";
 
 export function IndustriesHero() {
   return (
-    <section className="[anchor-name:--ribbon-hero]">
-      <div className="grid items-end gap-6 lg:grid-cols-[1.25fr_0.75fr] lg:gap-12">
-        <div>
-          <Eyebrow>Industries</Eyebrow>
-          <h1 className="typography-display mt-5 max-w-[18ch] text-balance">Different businesses. <span className="text-primary">Different realities.</span></h1>
-        </div>
-        <div>
-          <p className="typography-body-large max-w-[48ch] text-muted-foreground">A useful system starts with the people, decisions and constraints that shape the work. Explore how we approach software and AI in ten distinct business environments.</p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <ButtonLink href="#industry-directory">Explore industries <ArrowDown size={16} aria-hidden="true" /></ButtonLink>
-            <ButtonLink href="/contact" variant="outline">Discuss your context <ArrowUpRight size={16} aria-hidden="true" /></ButtonLink>
-          </div>
+    <section className="grid items-center gap-9 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12 [anchor-name:--ribbon-hero]">
+      <div className="relative z-raised">
+        <Eyebrow>Industries</Eyebrow>
+        <h1 className="typography-h1 mt-5 max-w-[17ch] text-balance">Technology that fits <span className="text-primary">your world.</span></h1>
+        <p className="typography-body-large mt-5 max-w-[43ch] text-muted-foreground">Every industry works differently. We design software and AI around the people, decisions and realities behind the work.</p>
+        <div className="mt-7 flex flex-wrap gap-3">
+          <ButtonLink href="#industry-directory">Explore industries <ArrowDown size={16} aria-hidden="true" /></ButtonLink>
+          <ButtonLink href="/contact" variant="outline">Discuss your context <ArrowUpRight size={16} aria-hidden="true" /></ButtonLink>
         </div>
       </div>
-      <figure className="mt-10 overflow-hidden rounded-xl bg-surface-muted">
-        <Image src="/industries/operations.webp" alt="Two operations managers discussing a workflow inside a distribution center" width={1440} height={960} sizes="(max-width: 1440px) 92vw, 1312px" preload className="aspect-[4/3] w-full object-cover sm:aspect-[16/7]" />
-      </figure>
+      <div className="grid min-w-0 grid-cols-[1.15fr_0.85fr] grid-rows-2 gap-3 rounded-xl bg-surface-muted p-3 sm:gap-4 sm:p-4">
+        <figure className="row-span-2 min-w-0 overflow-hidden rounded-lg">
+          <Image src="/industries/healthcare.webp" alt="Healthcare professionals working together" width={1200} height={800} sizes="(max-width: 1023px) 48vw, 27vw" preload className="aspect-[4/5] h-full w-full object-cover object-[50%_center]" />
+        </figure>
+        <figure className="min-w-0 overflow-hidden rounded-lg">
+          <Image src="/industries/fintech.webp" alt="Financial operations colleagues reviewing an enquiry" width={1200} height={800} sizes="(max-width: 1023px) 36vw, 20vw" className="aspect-[4/3] h-full w-full object-cover" />
+        </figure>
+        <figure className="min-w-0 overflow-hidden rounded-lg">
+          <Image src="/industries/operations.webp" alt="Operations managers in a distribution center" width={1440} height={960} sizes="(max-width: 1023px) 36vw, 20vw" className="aspect-[4/3] h-full w-full object-cover object-[25%_center]" />
+        </figure>
+      </div>
     </section>
   );
 }

@@ -3,8 +3,9 @@ import { shellMetadata } from "@/lib/shell-metadata";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { PageShell } from "@/components/shared/page-shell";
-import { HealthcareExperience } from "@/components/pages/industries";
+import { HealthcareExperience, IndustryExperience } from "@/components/pages/industries";
 import { healthcare } from "@/content/industries/healthcare";
+import { getIndustryMetadata, getIndustryProfile } from "@/content/industries/details";
 import { industries } from "@/config/navigation";
 import { servicesArtwork } from "@/config/artwork";
 
@@ -25,19 +26,22 @@ async function getIndustry(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug, item } = await getIndustry(params);
-  if (slug !== "healthcare") return shellMetadata(item.label, item.href);
+  const profile = getIndustryMetadata(slug);
+  if (!profile) notFound();
   return {
-    ...shellMetadata(healthcare.title, item.href),
-    description: healthcare.description,
-    openGraph: { title: healthcare.title + " | CubixByte", description: healthcare.description, url: item.href, images: ["/brand/social/og-image.png"] },
-    twitter: { card: "summary_large_image", title: healthcare.title, description: healthcare.description, images: ["/brand/social/twitter-image.png"] },
+    ...shellMetadata(profile.title, item.href),
+    description: profile.description,
+    openGraph: { title: profile.title + " | CubixByte", description: profile.description, url: item.href, images: ["/brand/social/og-image.png"] },
+    twitter: { card: "summary_large_image", title: profile.title, description: profile.description, images: ["/brand/social/twitter-image.png"] },
   };
 }
 
 async function IndustryContent({ params }: Props) {
-  const { slug, item } = await getIndustry(params);
+  const { slug } = await getIndustry(params);
   if (slug === "healthcare") return <PageShell artwork={servicesArtwork} cta={healthcare.cta}><HealthcareExperience /></PageShell>;
-  return <PageShell title={item.label} artwork={servicesArtwork} />;
+  const profile = getIndustryProfile(slug);
+  if (!profile) notFound();
+  return <PageShell artwork={servicesArtwork} cta={profile.cta}><IndustryExperience profile={profile} /></PageShell>;
 }
 
 export default function IndustryPage({ params }: Props) {
