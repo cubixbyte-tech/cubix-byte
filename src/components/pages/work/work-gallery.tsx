@@ -67,28 +67,28 @@ export function WorkGallery() {
   return (
     <section
       aria-labelledby="work-gallery-title"
-      className="mt-12 border-t border-border pt-12 md:mt-16 md:pt-16 [anchor-name:--ribbon-middle]"
+      className="pt-[var(--layout-section-spacing)] [anchor-name:--ribbon-middle]"
     >
-      <div className="mb-8 md:mb-10">
+      <div className="mb-8 border-b border-border pb-6 md:mb-10 md:pb-8">
         <h2 id="work-gallery-title" className="typography-h2 text-foreground">
           Project gallery
         </h2>
       </div>
 
-      <ul className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-8 lg:gap-10">
+      <ul className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:gap-x-10 lg:gap-y-16">
         {workProjects.map((project) => {
           const technologies = project.caseStudy?.technologies ?? [];
           const hasCaseStudy = Boolean(project.caseStudy);
 
           const cardBody = (
-            <article className="flex h-full flex-col overflow-hidden rounded-lg border border-border bg-surface transition-[border-color,box-shadow] duration-normal ease-standard group-hover/card:border-border-strong group-hover/card:shadow-md">
-              <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border bg-surface-muted">
+            <article className="flex h-full min-w-0 flex-col">
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-surface-muted">
                 <CardCover project={project} />
               </div>
 
-              <div className="flex flex-1 flex-col p-6 md:p-8">
+              <div className="flex flex-1 flex-col pt-6 md:pt-8">
                 <Eyebrow>{project.category}</Eyebrow>
-                <h3 className="typography-h4 text-foreground text-balance">
+                <h3 className="typography-h3 mt-2 text-foreground text-balance">
                   {project.title}
                 </h3>
                 <p className="typography-body mt-3 text-muted-foreground">
@@ -103,7 +103,7 @@ export function WorkGallery() {
                     {technologies.map((tech) => (
                       <li
                         key={`${project.id}-${tech}`}
-                        className="rounded-full border border-border bg-surface-muted px-3 py-1 font-mono text-[11px] font-medium text-foreground"
+                        className="typography-caption rounded-full border border-border px-3 py-1 font-mono text-muted-foreground"
                       >
                         {tech}
                       </li>

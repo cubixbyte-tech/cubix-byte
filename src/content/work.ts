@@ -5,6 +5,8 @@ export type WorkImage = {
    */
   src: string;
   alt: string;
+  width?: number;
+  height?: number;
   /** Helper path shown in documentation/comments when replacing the placeholder. */
   suggestedPath: string;
   caption?: string;
@@ -125,18 +127,24 @@ export const workProjects: WorkProject[] = [
       gallery: [
         {
           src: "/work/buildmate/gallery-1.webp",
+          width: 1344,
+          height: 756,
           alt: "BuildMate dashboard screenshot",
           suggestedPath: "/work/buildmate/gallery-1.webp",
           caption: "Centralized project dashboard for multi-site construction tracking",
         },
         {
           src: "/work/buildmate/gallery-2.webp",
+          width: 1344,
+          height: 756,
           alt: "BuildMate expense tracking screenshot",
           suggestedPath: "/work/buildmate/gallery-2.webp",
           caption: "Project-wise expense tracking and categorized transaction records",
         },
         {
           src: "/work/buildmate/gallery-3.webp",
+          width: 1344,
+          height: 756,
           alt: "BuildMate labour payments screenshot",
           suggestedPath: "/work/buildmate/gallery-3.webp",
           caption: "Daily labour payments and material purchase summaries",
@@ -259,18 +267,24 @@ export const workProjects: WorkProject[] = [
       gallery: [
         {
           src: "/work/ai-lab-security/gallery-1.webp",
+          width: 1344,
+          height: 756,
           alt: "AI-Powered Lab Security System monitoring dashboard",
           suggestedPath: "/work/ai-lab-security/gallery-1.webp",
           caption: "Centralized monitoring dashboard with laboratory overview",
         },
         {
           src: "/work/ai-lab-security/gallery-2.webp",
+          width: 1152,
+          height: 864,
           alt: "AI-Powered Lab Security System equipment detection view",
           suggestedPath: "/work/ai-lab-security/gallery-2.webp",
           caption: "Computer vision equipment detection and workstation mapping",
         },
         {
           src: "/work/ai-lab-security/gallery-3.webp",
+          width: 1344,
+          height: 756,
           alt: "AI-Powered Lab Security System alert monitoring view",
           suggestedPath: "/work/ai-lab-security/gallery-3.webp",
           caption: "Automated alert generation and baseline comparison view",
@@ -313,18 +327,24 @@ export const workProjects: WorkProject[] = [
       gallery: [
         {
           src: "/work/apex-crypto-exchange/gallery-1.webp",
+          width: 1344,
+          height: 756,
           alt: "Apex Crypto Exchange market dashboard",
           suggestedPath: "/work/apex-crypto-exchange/gallery-1.webp",
           caption: "Market dashboard for digital asset discovery and live overview",
         },
         {
           src: "/work/apex-crypto-exchange/gallery-2.webp",
+          width: 1344,
+          height: 756,
           alt: "Apex Crypto Exchange trading interface",
           suggestedPath: "/work/apex-crypto-exchange/gallery-2.webp",
           caption: "Structured trading interface and order workflow view",
         },
         {
           src: "/work/apex-crypto-exchange/gallery-3.webp",
+          width: 1344,
+          height: 756,
           alt: "Apex Crypto Exchange portfolio view",
           suggestedPath: "/work/apex-crypto-exchange/gallery-3.webp",
           caption: "Portfolio overview and asset allocation tracking",
