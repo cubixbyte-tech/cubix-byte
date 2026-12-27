@@ -13,6 +13,7 @@ import styles from "./site-header.module.css";
 
 // Match the desktop breakpoint in site-header.module.css.
 const desktopQuery = "(min-width: 72rem)";
+const desktopHoverQuery = `${desktopQuery} and (hover: hover) and (pointer: fine)`;
 
 function isCurrent(pathname: string, href?: string) {
   return Boolean(href && (pathname === href || pathname.startsWith(`${href}/`)));
@@ -32,24 +33,38 @@ export function SiteHeader() {
   const disclosureRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const menuToggleRef = useRef<HTMLButtonElement>(null);
   const headerRef = useRef<HTMLElement>(null);
+  const hoverCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  function cancelHoverClose() {
+    if (hoverCloseTimer.current !== null) {
+      clearTimeout(hoverCloseTimer.current);
+      hoverCloseTimer.current = null;
+    }
+  }
 
   function closeAll() {
+    cancelHoverClose();
     setOpenGroup(null);
     setMobileOpen(false);
   }
 
   // Also close on history navigation where no header link was clicked.
   useEffect(() => {
+    cancelHoverClose();
     const frame = requestAnimationFrame(() => {
       setOpenGroup(null);
       setMobileOpen(false);
     });
-    return () => cancelAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(frame);
+      cancelHoverClose();
+    };
   }, [pathname]);
 
   useEffect(() => {
     const media = window.matchMedia(desktopQuery);
     function onBreakpointChange() {
+      cancelHoverClose();
       const active = document.activeElement;
       if (active instanceof HTMLElement && headerRef.current?.contains(active)) {
         if (media.matches) {
@@ -64,12 +79,14 @@ export function SiteHeader() {
     }
     function onOutside(event: PointerEvent) {
       if (event.target instanceof Node && !headerRef.current?.contains(event.target)) {
+        cancelHoverClose();
         setOpenGroup(null);
         setMobileOpen(false);
       }
     }
     function onEscape(event: KeyboardEvent) {
       if (event.key !== "Escape" || (!openGroup && !mobileOpen)) return;
+      cancelHoverClose();
       event.preventDefault();
       if (mobileOpen) {
         menuToggleRef.current?.focus();
@@ -131,6 +148,24 @@ export function SiteHeader() {
               <div
                 className={styles.group}
                 key={item.id}
+                onPointerEnter={(event) => {
+                  if (event.pointerType !== "mouse" || !window.matchMedia(desktopHoverQuery).matches) return;
+                  cancelHoverClose();
+                  setOpenGroup(item.id);
+                }}
+                onPointerLeave={(event) => {
+                  if (event.pointerType !== "mouse" || !window.matchMedia(desktopHoverQuery).matches) return;
+                  cancelHoverClose();
+                  const group = event.currentTarget;
+                  // Allow the pointer to cross the gap between the trigger and panel.
+                  const delay = parseFloat(getComputedStyle(group).getPropertyValue("--motion-duration-normal"));
+                  hoverCloseTimer.current = setTimeout(() => {
+                    hoverCloseTimer.current = null;
+                    if (!group.contains(document.activeElement)) {
+                      setOpenGroup((current) => current === item.id ? null : current);
+                    }
+                  }, delay);
+                }}
                 onBlur={(event) => {
                   if (
                     !mobileOpen &&
@@ -148,7 +183,12 @@ export function SiteHeader() {
                   className={cn(styles.navItem, active && styles.active)}
                   aria-expanded={expanded}
                   aria-controls={`${item.id}-menu`}
-                  onClick={() => setOpenGroup(expanded ? null : item.id)}
+                  onClick={(event) => {
+                    cancelHoverClose();
+                    // A mouse click should keep the panel already opened by hover visible.
+                    const mouseClick = event.detail > 0 && window.matchMedia(desktopHoverQuery).matches;
+                    setOpenGroup(mouseClick ? item.id : expanded ? null : item.id);
+                  }}
                 >
                   {item.label}
                   <ChevronDown className={styles.chevron} size={16} aria-hidden="true" />

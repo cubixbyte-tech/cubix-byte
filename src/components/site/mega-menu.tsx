@@ -69,6 +69,8 @@ export function MegaMenu({
       aria-label={`${group.label} menu`}
       role="region"
       hidden={!expanded}
+      aria-hidden={!expanded}
+      inert={!expanded}
     >
       {group.href && (
         <div className={styles.intro}>

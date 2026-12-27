@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import type { MouseEventHandler } from "react";
 
-/** Typographic lockup used in the approved navigation reference. */
+/** Original brand artwork with the name stacked beneath it. */
 export function BrandLink({
   onClick,
 }: {
@@ -10,12 +10,13 @@ export function BrandLink({
 }) {
   return (
     <Link
-      className="inline-flex shrink-0 items-center rounded-sm font-display text-[1.75rem] leading-none font-extrabold tracking-[-0.055em] text-foreground whitespace-nowrap"
+      className="inline-flex shrink-0 flex-col items-center gap-1 rounded-sm py-1 font-display text-foreground whitespace-nowrap"
       href="/"
       aria-label="CubixByte home"
       onClick={onClick}
     >
-      <Image src="/brand/png/wordmark.png" alt="CubixByte" width={160} height={33} priority />
+      <Image src="/brand/png/logo-mark-transparent.png" alt="" width={40} height={40} priority />
+      <span className="typography-body-small font-bold leading-none">Cubix<span className="text-muted-foreground">Byte</span></span>
     </Link>
   );
 }
