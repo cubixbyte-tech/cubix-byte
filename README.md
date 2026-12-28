@@ -68,7 +68,7 @@ Use Tailwind utilities for route and component styling. Keep complex component-o
 
 ## Enquiry handling
 
-The project estimator and consultation scheduler validate their inputs in the browser and prepare an email addressed to `hello@cubixbyte.com`. They do not send or store enquiries on a server. Visitors must send the prepared email themselves. A selected consultation time is a preference, not a confirmed booking; the team confirms availability and sends any calendar invitation by reply.
+The project estimator and consultation scheduler validate their inputs in the browser and prepare an email addressed to `cubixbyte@gmail.com`. They do not send or store enquiries on a server. Visitors must send the prepared email themselves. A selected consultation time is a preference, not a confirmed booking; the team confirms availability and sends any calendar invitation by reply.
 
 ## SEO and brand assets
 

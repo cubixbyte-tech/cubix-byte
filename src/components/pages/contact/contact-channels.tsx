@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy, Mail } from "lucide-react";
+import { Check, Copy, Mail, MessageCircle, Phone } from "lucide-react";
 import { Button, ButtonLink } from "@/components/ui";
 import { directContactContent } from "@/content/contact";
 import { copyTextToClipboard } from "@/lib/enquiry-delivery";
@@ -41,24 +41,36 @@ export function ContactChannels() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <ButtonLink href={`mailto:${directContactContent.email}`}>
-            <Mail size={16} aria-hidden="true" />
-            {directContactContent.email}
-          </ButtonLink>
-          <Button variant="outline" onClick={handleCopyEmail}>
-            {copied ? (
-              <>
-                <Check size={16} aria-hidden="true" />
-                Copied
-              </>
-            ) : (
-              <>
-                <Copy size={16} aria-hidden="true" />
-                Copy Email
-              </>
-            )}
-          </Button>
+        <div className="flex min-w-0 flex-col gap-3">
+          <div className="flex flex-wrap items-center gap-3">
+            <ButtonLink href={`mailto:${directContactContent.email}`}>
+              <Mail size={16} aria-hidden="true" />
+              {directContactContent.email}
+            </ButtonLink>
+            <Button variant="outline" onClick={handleCopyEmail}>
+              {copied ? (
+                <>
+                  <Check size={16} aria-hidden="true" />
+                  Copied
+                </>
+              ) : (
+                <>
+                  <Copy size={16} aria-hidden="true" />
+                  Copy Email
+                </>
+              )}
+            </Button>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <ButtonLink href={directContactContent.phoneHref} variant="outline">
+              <Phone size={16} aria-hidden="true" />
+              {directContactContent.phone}
+            </ButtonLink>
+            <ButtonLink href={directContactContent.whatsappHref} variant="outline">
+              <MessageCircle size={16} aria-hidden="true" />
+              WhatsApp {directContactContent.whatsapp}
+            </ButtonLink>
+          </div>
         </div>
       </div>
 

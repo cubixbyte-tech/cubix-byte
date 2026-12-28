@@ -89,10 +89,14 @@ export const consultationProcessContent = {
 } as const;
 
 export const directContactContent = {
-  heading: "Prefer to write to us directly?",
+  heading: "Prefer to contact us directly?",
   description:
-    "If email works better for you, start a conversation with our team directly.",
+    "Email, call or message our team on WhatsApp to start a conversation directly.",
   email: siteConfig.email,
+  phone: siteConfig.phone,
+  phoneHref: siteConfig.phoneHref,
+  whatsapp: siteConfig.whatsapp,
+  whatsappHref: siteConfig.whatsappHref,
 } as const;
 
 export const contactFaqContent = {

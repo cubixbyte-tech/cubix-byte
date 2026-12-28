@@ -3,6 +3,7 @@ import { IBM_Plex_Mono, Inter, Manrope } from "next/font/google";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { PrivacyControls } from "@/components/shared/consent/privacy-controls";
+import { siteConfig } from "@/config/site";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -78,7 +79,9 @@ const organizationData = {
   "@type": "Organization",
   name: "CubixByte",
   url: "https://cubixbyte.com",
-  email: "hello@cubixbyte.com",
+  email: siteConfig.email,
+  telephone: siteConfig.phoneHref.slice(4),
+  sameAs: [siteConfig.linkedin, siteConfig.github, siteConfig.x, siteConfig.instagram, siteConfig.facebook],
   logo: "https://cubixbyte.com/brand/svg/logo.svg",
   address: {
     "@type": "PostalAddress",
